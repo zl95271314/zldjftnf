@@ -3,64 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>游戏库</title>
+<title>随心所欲游戏库</title>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body { background-color: #F2F2F7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; padding-bottom: 40px; color: #111; }
     
-    /* 顶部区域 */
-    .header { padding: 50px 20px 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; }
-    .title { font-size: 34px; font-weight: 900; letter-spacing: -0.5px; }
-    .subtitle { font-size: 13px; font-weight: 500; color: #888; margin-top: 4px; }
+    /* 暂用深邃星空蓝做底色，后面有图再加 */
+    body { 
+        background-color: #1a1a2e; 
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+        min-height: 100vh; 
+        padding-bottom: 40px; 
+        color: #111; 
+    }
     
-    /* 右上角视图切换按钮 */
-    .view-toggle { display: flex; gap: 8px; margin-bottom: 5px; }
-    .view-btn { width: 36px; height: 36px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 16px; color: #888; cursor: pointer; transition: all 0.2s; }
-    .view-btn.active { background: #007aff; color: #fff; } /* 选中状态变蓝 */
+    /* 顶部大标题 */
+    .header { padding: 30px 20px 15px 20px; text-align: center; }
+    .title { 
+        font-size: 36px; 
+        font-weight: 900; 
+        letter-spacing: 2px; 
+        color: #fff; 
+        text-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.3); 
+    }
+    .subtitle { font-size: 13px; font-weight: 500; color: #ddd; margin-top: 5px; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
     
+    /* 👇 核心：滚动跑马灯 👇 */
+    .marquee-container { 
+        background: rgba(255, 255, 255, 0.1); /* 半透明黑底 */
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px; 
+        margin: 0 20px 20px 20px; 
+        padding: 12px 0; 
+        overflow: hidden; /* 把超出边界的字藏起来 */
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+    }
+    .marquee-text { 
+        display: inline-block; 
+        white-space: nowrap; /* 强制不换行 */
+        animation: marquee 12s linear infinite; /* 12秒跑完一圈，无限循环 */
+        font-weight: 800; 
+        color: #ffdd57; /* 醒目的黄色字 */
+        font-size: 15px;
+    }
+    /* 定义滚动的动画 */
+    @keyframes marquee { 
+        0% { transform: translateX(100vw); } /* 从屏幕最右侧开始 */
+        100% { transform: translateX(-100%); } /* 跑到自己最左侧 */
+    }
+
     /* 搜索框 */
     .search-container { padding: 0 20px 20px 20px; }
-    .search-box { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .search-box { 
+        background: rgba(255, 255, 255, 0.9); 
+        backdrop-filter: blur(10px); 
+        border-radius: 14px; 
+        padding: 12px 16px; 
+        display: flex; 
+        align-items: center; 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    }
     .search-box span { font-size: 16px; color: #999; margin-right: 8px; }
     .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
     
-    /* =========================================
-       核心：网格视图 vs 列表视图 的 CSS 切换
-       ========================================= */
-    .game-container { padding: 0 20px; transition: all 0.3s; }
+    /* 网格列表 */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 20px; }
     
-    /* 网格模式（默认，两列大图） */
-    .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-mode .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.6); cursor: pointer; }
-    .grid-mode .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
-    .grid-mode .img-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-    .grid-mode .card-info { padding: 14px; text-align: center; }
-    .grid-mode .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* 列表模式（单列小图，图片在左边） */
-    .list-mode { display: flex; flex-direction: column; gap: 12px; }
-    .list-mode .card { display: flex; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.03); padding: 10px; align-items: center; cursor: pointer; }
-    .list-mode .img-container { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #eee; }
-    .list-mode .img-container img { width: 100%; height: 100%; object-fit: cover; }
-    .list-mode .card-info { padding: 0 15px; text-align: left; flex-grow: 1; }
-    .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* 卡片点击动画 */
-    .card:active { transform: scale(0.97); }
+    /* 毛玻璃卡片 */
+    .card { 
+        background: rgba(255, 255, 255, 0.95); 
+        backdrop-filter: blur(8px);
+        border-radius: 18px; 
+        overflow: hidden; 
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2); 
+        border: 1px solid rgba(255,255,255,0.5); 
+        transition: transform 0.2s ease; 
+        cursor: pointer; 
+    }
+    .card:active { transform: scale(0.96); }
+    .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
+    .img-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    
+    .card-info { padding: 14px; text-align: center; }
+    .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; }
     
     /* 详情页 */
-    .detail-page { display: none; position: fixed; inset: 0; background: #F2F2F7; z-index: 100; overflow-y: auto; }
-    .detail-header { padding: 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #F2F2F7 50%, transparent); z-index: 10; }
-    .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.8); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-size: 20px; font-weight: bold; cursor: pointer; }
+    .detail-page { display: none; position: fixed; inset: 0; background: #1a1a2e; z-index: 100; overflow-y: auto; }
+    .detail-header { padding: 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
+    .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; backdrop-filter: blur(5px); }
     .detail-content { padding: 0 20px 40px 20px; margin-top: -30px; }
-    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 20px; background: #eee; }
-    .detail-title { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; background: #eee; }
+    .detail-title { font-size: 24px; font-weight: 900; margin-bottom: 12px; color: #fff; }
+    .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-bottom: 16px; white-space: pre-wrap; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
     
-    /* 介绍区 */
-    .detail-text { font-size: 15px; line-height: 1.7; color: #555; background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); margin-bottom: 16px; white-space: pre-wrap;}
-    
-    /* 链接 */
-    .link-card { display: block; background: #fff; padding: 16px; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    /* 网盘链接 */
+    .link-card { display: block; background: rgba(255,255,255,0.95); padding: 16px; border-radius: 16px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
     .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;}
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
 </style>
@@ -68,15 +104,13 @@
 <body>
 
     <div class="header">
-        <div>
-            <div class="title">游戏库</div>
-            <div class="subtitle" id="stats">0 部作品</div>
-        </div>
-        <!-- 真正的视图切换按钮 -->
-        <div class="view-toggle">
-            <div class="view-btn active" id="btn-grid" onclick="changeView('grid')">田</div>
-            <div class="view-btn" id="btn-list" onclick="changeView('list')">☰</div>
-        </div>
+        <div class="title">随心所欲游戏库</div>
+        <div class="subtitle" id="stats">0 部作品</div>
+    </div>
+
+    <!-- 跑马灯，字可以在这里改 -->
+    <div class="marquee-container">
+        <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
     </div>
 
     <div class="search-container">
@@ -86,9 +120,9 @@
         </div>
     </div>
 
-    <!-- 容器初始默认是网格模式 -->
-    <div class="game-container grid-mode" id="game-container"></div>
+    <div class="grid" id="game-grid"></div>
 
+    <!-- 详情页 -->
     <div class="detail-page" id="detail-page">
         <div class="detail-header">
             <div class="back-btn" onclick="closeDetail()">←</div>
@@ -105,42 +139,35 @@
     </div>
 
 <script>
-    // ==========================================
-    // 👇 在这里填你的真实数据，不需要写文件大小了！ 👇
-    // ==========================================
+    // 暂时用假数据测试界面
     var games = [
         { 
             img: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=600&auto=format&fit=crop", 
-            title: "第一个游戏名字", 
-            content: "这里随便你写多长。\n\n按回车换行，详情页里就会自动分段。", 
+            title: "测试游戏1", 
+            content: "这是测试介绍。", 
             link: "https://pan.baidu.com/s/1abcdefg" 
         },
         { 
             img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=600&auto=format&fit=crop", 
-            title: "第二个游戏名字", 
-            content: "第二段超长介绍...", 
+            title: "测试游戏2", 
+            content: "这是测试介绍。", 
             link: "https://pan.quark.cn/s/123456789" 
         }
     ];
-    // ==========================================
     
-    var currentView = 'grid'; // 记录当前视图
-
     function updateStats() {
         document.getElementById("stats").innerText = games.length + " 部作品";
     }
 
     function renderGrid(data) {
-        var container = document.getElementById("game-container");
-        container.innerHTML = "";
-        
+        var grid = document.getElementById("game-grid");
+        grid.innerHTML = "";
         for(var i = 0; i < data.length; i++) {
             var item = data[i];
             var div = document.createElement("div");
             div.className = "card";
             div.onclick = (function(g) { return function() { openDetail(g); }; })(item);
             
-            // 统一的卡片结构，靠 CSS 去控制排版
             div.innerHTML = `
                 <div class="img-container">
                     <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
@@ -149,29 +176,9 @@
                     <div class="card-title">${item.title}</div>
                 </div>
             `;
-            container.appendChild(div);
+            grid.appendChild(div);
         }
         updateStats();
-    }
-
-    // 🎯 核心：切换视图的函数
-    function changeView(mode) {
-        currentView = mode;
-        var container = document.getElementById("game-container");
-        var btnGrid = document.getElementById("btn-grid");
-        var btnList = document.getElementById("btn-list");
-
-        if(mode === 'grid') {
-            container.className = "game-container grid-mode";
-            btnGrid.classList.add("active");
-            btnList.classList.remove("active");
-        } else {
-            container.className = "game-container list-mode";
-            btnList.classList.add("active");
-            btnGrid.classList.remove("active");
-        }
-        // 切换后重新根据搜索词渲染（保留搜索状态）
-        searchGame(); 
     }
 
     function searchGame() {
