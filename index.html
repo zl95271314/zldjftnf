@@ -7,98 +7,78 @@
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     
-    /* 星空暗黑背景 */
+    /* 纯白底色 */
     body { 
-        background-color: #1a1a2e; 
-        background-image: radial-gradient(circle at top, #2a2a4a, #1a1a2e 80%);
+        background-color: #F2F2F7; 
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
         min-height: 100vh; 
-        padding-bottom: 40px; 
+        padding-bottom: 60px; /* 给底部留点空间 */
         color: #111; 
     }
     
-    /* 顶部大标题 */
-    .header { padding: 30px 20px 15px 20px; text-align: center; }
-    .title { 
-        font-size: 36px; 
-        font-weight: 900; 
-        letter-spacing: 2px; 
-        color: #fff; 
-        text-shadow: 0 2px 10px rgba(0,0,0,0.5); 
-    }
-    .subtitle { font-size: 13px; font-weight: 500; color: #ddd; margin-top: 5px; }
+    /* 顶部区域 */
+    .header { padding: 30px 20px 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .title { font-size: 32px; font-weight: 900; letter-spacing: 1px; color: #111; }
+    .subtitle { font-size: 13px; font-weight: 500; color: #888; margin-top: 5px; }
+    
+    /* 右上角视图切换按钮 */
+    .view-toggle { display: flex; gap: 8px; margin-bottom: 5px; }
+    .view-btn { width: 36px; height: 36px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 16px; color: #888; cursor: pointer; }
+    .view-btn.active { background: #007aff; color: #fff; }
     
     /* 跑马灯 */
     .marquee-container { 
-        background: rgba(255, 255, 255, 0.1); 
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: #fff; 
+        border: 1px solid #eee;
         border-radius: 20px; 
         margin: 0 20px 15px 20px; 
         padding: 12px 0; 
         overflow: hidden; 
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+        box-shadow: 0 2px 10px rgba(0,0,0,0.03); 
     }
-    .marquee-text { 
-        display: inline-block; 
-        white-space: nowrap; 
-        animation: marquee 12s linear infinite; 
-        font-weight: 800; 
-        color: #ffdd57; 
-        font-size: 15px;
-    }
-    @keyframes marquee { 
-        0% { transform: translateX(100vw); } 
-        100% { transform: translateX(-100%); } 
-    }
+    .marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ff3b30; font-size: 15px; }
+    @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
     /* 搜索框 */
     .search-container { padding: 0 20px 20px 20px; }
-    .search-box { 
-        background: rgba(255, 255, 255, 0.9); 
-        backdrop-filter: blur(10px); 
-        border-radius: 14px; 
-        padding: 12px 16px; 
-        display: flex; 
-        align-items: center; 
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
-    }
+    .search-box { background: #fff; border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
     .search-box span { font-size: 16px; color: #999; margin-right: 8px; }
     .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
     
-    /* 网格列表 */
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 20px; }
+    /* 容器 */
+    .game-container { padding: 0 20px; transition: all 0.3s; }
     
-    /* 毛玻璃卡片 */
-    .card { 
-        background: rgba(255, 255, 255, 0.95); 
-        backdrop-filter: blur(8px);
-        border-radius: 18px; 
-        overflow: hidden; 
-        box-shadow: 0 8px 25px rgba(0,0,0,0.2); 
-        border: 1px solid rgba(255,255,255,0.5); 
-        transition: transform 0.2s ease; 
-        cursor: pointer; 
-    }
-    .card:active { transform: scale(0.96); }
-    .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
-    .img-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-    
-    .card-info { padding: 14px; text-align: center; }
-    .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; }
+    /* 网格模式（两列） */
+    .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-mode .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.04); cursor: pointer; }
+    .grid-mode .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
+    .grid-mode .img-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .grid-mode .card-info { padding: 12px; text-align: center; }
+    .grid-mode .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px; }
+    .grid-mode .card-date { font-size: 11px; color: #888; font-weight: 500; }
+
+    /* 列表模式（单列，图片在左） */
+    .list-mode { display: flex; flex-direction: column; gap: 12px; }
+    .list-mode .card { display: flex; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.03); padding: 10px; align-items: center; cursor: pointer; }
+    .list-mode .img-container { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #eee; }
+    .list-mode .img-container img { width: 100%; height: 100%; object-fit: cover; }
+    .list-mode .card-info { padding: 0 15px; text-align: left; flex-grow: 1; }
+    .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px;}
+    .list-mode .card-date { font-size: 12px; color: #888; }
+
+    .card:active { transform: scale(0.97); }
     
     /* 详情页 */
-    .detail-page { display: none; position: fixed; inset: 0; background: #1a1a2e; z-index: 100; overflow-y: auto; }
-    .detail-header { padding: 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
-    .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; backdrop-filter: blur(5px); }
+    .detail-page { display: none; position: fixed; inset: 0; background: #F2F2F7; z-index: 100; overflow-y: auto; }
+    .detail-header { padding: 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #F2F2F7 50%, transparent); z-index: 10; }
+    .back-btn { width: 40px; height: 40px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-size: 20px; font-weight: bold; cursor: pointer; color: #111; }
     .detail-content { padding: 0 20px 40px 20px; margin-top: -30px; }
-    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; background: #eee; }
-    .detail-title { font-size: 24px; font-weight: 900; margin-bottom: 12px; color: #fff; }
-    
-    /* 长篇大论介绍区 */
-    .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-bottom: 16px; white-space: pre-wrap; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
-    
-    /* 网盘链接 */
-    .link-card { display: block; background: rgba(255,255,255,0.95); padding: 16px; border-radius: 16px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 20px; background: #eee; }
+    .detail-title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
+    .detail-title { font-size: 24px; font-weight: 900; color: #111; }
+    .detail-date { font-size: 13px; color: #888; margin-bottom: 4px; }
+    .detail-text { font-size: 15px; line-height: 1.7; color: #555; background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); margin-bottom: 16px; white-space: pre-wrap;}
+    .link-card { display: block; background: #fff; padding: 16px; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
     .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;}
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
 </style>
@@ -106,8 +86,15 @@
 <body>
 
     <div class="header">
-        <div class="title">随心所欲游戏库</div>
-        <div class="subtitle" id="stats">1 部作品</div>
+        <div>
+            <div class="title">随心所欲游戏库</div>
+            <div class="subtitle" id="stats">0 部作品</div>
+        </div>
+        <!-- 切换按钮 -->
+        <div class="view-toggle">
+            <div class="view-btn active" id="btn-grid" onclick="changeView('grid')">田</div>
+            <div class="view-btn" id="btn-list" onclick="changeView('list')">☰</div>
+        </div>
     </div>
 
     <div class="marquee-container">
@@ -121,15 +108,16 @@
         </div>
     </div>
 
-    <div class="grid" id="game-grid"></div>
+    <div class="game-container grid-mode" id="game-container"></div>
 
     <div class="detail-page" id="detail-page">
-        <div class="detail-header">
-            <div class="back-btn" onclick="closeDetail()">←</div>
-        </div>
+        <div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
         <div class="detail-content">
             <img id="d-img" class="detail-img">
-            <div id="d-title" class="detail-title"></div>
+            <div class="detail-title-row">
+                <div id="d-title" class="detail-title"></div>
+                <div id="d-date" class="detail-date"></div>
+            </div>
             <div id="d-content" class="detail-text"></div>
             <a id="d-link" href="" class="link-card">
                 <div class="link-title">🔗 网盘链接（点击直达）</div>
@@ -139,28 +127,30 @@
     </div>
 
 <script>
-    // ==========================================
-    // 👇 这是给你填好真实数据的列表 👇
-    // ==========================================
+    function getToday() {
+        var d = new Date();
+        return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+    }
+
     var games = [
         { 
-            // 你的二次元封面图
             img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", 
             title: "安卓纯白禁区单机版", 
-            content: "", 
-            // 你的迅雷网盘真实链接
+            date: getToday(), 
+            content: "这里是游戏介绍。\n\n解压密码：5959", 
             link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#" 
         }
     ];
-    // ==========================================
     
+    var currentView = 'grid';
+
     function updateStats() {
         document.getElementById("stats").innerText = games.length + " 部作品";
     }
 
     function renderGrid(data) {
-        var grid = document.getElementById("game-grid");
-        grid.innerHTML = "";
+        var container = document.getElementById("game-container");
+        container.innerHTML = "";
         for(var i = 0; i < data.length; i++) {
             var item = data[i];
             var div = document.createElement("div");
@@ -173,11 +163,30 @@
                 </div>
                 <div class="card-info">
                     <div class="card-title">${item.title}</div>
+                    <div class="card-date">${item.date}</div>
                 </div>
             `;
-            grid.appendChild(div);
+            container.appendChild(div);
         }
         updateStats();
+    }
+
+    function changeView(mode) {
+        currentView = mode;
+        var container = document.getElementById("game-container");
+        var btnGrid = document.getElementById("btn-grid");
+        var btnList = document.getElementById("btn-list");
+
+        if(mode === 'grid') {
+            container.className = "game-container grid-mode";
+            btnGrid.classList.add("active");
+            btnList.classList.remove("active");
+        } else {
+            container.className = "game-container list-mode";
+            btnList.classList.add("active");
+            btnGrid.classList.remove("active");
+        }
+        searchGame(); 
     }
 
     function searchGame() {
@@ -191,6 +200,7 @@
     function openDetail(game) {
         document.getElementById("d-img").src = game.img;
         document.getElementById("d-title").innerText = game.title;
+        document.getElementById("d-date").innerText = game.date || ""; 
         document.getElementById("d-content").innerHTML = game.content.replace(/\n/g, '<br>');
         document.getElementById("d-link").href = game.link;
         document.getElementById("d-link-text").innerText = game.link; 
@@ -203,6 +213,9 @@
 
     renderGrid(games);
 </script>
+
+<!-- 👇 底部纯白遮挡块，设了最高层级，专治打包软件底标 👇 -->
+<div style="position: fixed; bottom: 0; left: 0; width: 100%; height: 60px; background-color: #F2F2F7; z-index: 2147483647;"></div>
 
 </body>
 </html>
