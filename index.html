@@ -12,9 +12,8 @@
         background-image: radial-gradient(circle at top, #2a2a4a, #1a1a2e 80%);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
         min-height: 100vh; 
-        padding-bottom: calc(80px + env(safe-area-inset-bottom)); /* 给分页条留出空间 */
+        padding-bottom: calc(80px + env(safe-area-inset-bottom));
         color: #111; 
-        overflow-x: hidden;
     }
     
     .header { 
@@ -27,9 +26,9 @@
     .top-actions { display: flex; gap: 8px; margin-bottom: 5px; }
     .view-btn { width: 36px; height: 36px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); font-size: 16px; color: #fff; cursor: pointer; backdrop-filter: blur(5px); transition: all 0.2s; }
     .view-btn.active { background: #007aff; color: #fff; }
-    .view-btn:active { transform: scale(0.9); }
+    .view-btn:active { transform: scale(0.95); }
     
-    .marquee-container { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; margin: 0 20px 15px 20px; padding: 12px 0; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .marquee-container { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; margin: 0 20px 15px 20px; padding: 12px 0; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
     .marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ffdd57; font-size: 15px; }
     @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
@@ -39,40 +38,58 @@
     .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
     .clear-btn { display: none; color: #999; font-size: 18px; cursor: pointer; padding: 0 5px; }
     
-    .tags-container { display: flex; gap: 8px; padding: 0 20px 15px 20px; overflow-x: auto; }
-    .tags-container::-webkit-scrollbar { display: none; }
-    .tag-btn { padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600; color: #ddd; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); }
+    /* 标签容器：自动换行，取消横向滚动 */
+    .tags-container { 
+        display: flex; 
+        gap: 6px; 
+        padding: 0 20px 15px 20px;
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+    /* 标签：缩小字体+缩小内边距 */
+    .tag-btn { 
+        padding: 4px 10px; 
+        background: rgba(255,255,255,0.15); 
+        border-radius: 20px; 
+        font-size: 11px; 
+        font-weight: 600; 
+        color: #ddd; 
+        white-space: nowrap; 
+        cursor: pointer; 
+        transition: all 0.2s; 
+        border: 1px solid rgba(255,255,255,0.1); 
+    }
     .tag-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
+    .tag-btn:active { transform: scale(0.96); }
     
     .game-container { padding: 0 20px; transition: all 0.3s; }
     
     .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-mode .card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); cursor: pointer; }
-    .grid-mode .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
-    .grid-mode .img-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .grid-mode .img-wrap { position: relative; width: 100%; padding-top: 75%; background: #eee; }
+    .grid-mode .img-wrap img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
     .grid-mode .card-info { padding: 12px; text-align: center; }
     .grid-mode .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px; }
     .grid-mode .card-date { font-size: 11px; color: #888; font-weight: 500; }
 
     .list-mode { display: flex; flex-direction: column; gap: 12px; }
-    .list-mode .card { display: flex; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); padding: 10px; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.5); }
-    .list-mode .img-container { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #eee; }
-    .list-mode .img-container img { width: 100%; height: 100%; object-fit: cover; }
-    .list-mode .card-info { padding: 0 15px; text-align: left; flex-grow: 1; }
+    .list-mode .card { display: flex; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.15); padding: 10px; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.5); }
+    .list-mode .img-wrap { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #eee; }
+    .list-mode .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .list-mode .card-info { padding: 0 15px; flex-grow: 1; }
     .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px;}
     .list-mode .card-date { font-size: 12px; color: #888; }
 
-    .card:active { transform: scale(0.97); }
+    .card:active { transform: scale(0.98); }
     
     .empty-state { grid-column: span 2; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
 
-    /* 分页控制条 */
     .pagination { 
         position: fixed; bottom: 0; left: 0; width: 100%; 
         background: rgba(26, 26, 46, 0.95); backdrop-filter: blur(10px);
         border-top: 1px solid rgba(255,255,255,0.1);
-        display: none; /* 默认隐藏，游戏多才显示 */
+        display: none;
         justify-content: center; align-items: center; gap: 20px; 
         padding: 15px 20px calc(15px + env(safe-area-inset-bottom)); 
         z-index: 90;
@@ -88,9 +105,9 @@
 
     .detail-page { display: none; position: fixed; inset: 0; background: #1a1a2e; z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
-    .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; backdrop-filter: blur(5px); }
+    .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; backdrop-filter: blur(5px); }
     .detail-content { padding: 0 20px calc(40px + env(safe-area-inset-bottom)) 20px; margin-top: -30px; }
-    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; background: #eee; }
+    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); margin-bottom: 20px; background: #eee; }
     .detail-title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
     .detail-title { font-size: 24px; font-weight: 900; color: #fff; }
     .detail-date { font-size: 13px; color: #aaa; margin-bottom: 4px; }
@@ -98,8 +115,8 @@
     .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
     .detail-tag { padding: 4px 10px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 12px; color: #ddd; border: 1px solid rgba(255,255,255,0.1); }
 
-    .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-bottom: 16px; white-space: pre-wrap; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
-    .link-card { display: block; background: rgba(255,255,255,0.95); padding: 16px; border-radius: 16px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 16px; white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.1); }
+    .link-card { background: rgba(255,255,255,0.95); padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); cursor: pointer; }
     .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;}
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
 </style>
@@ -134,7 +151,6 @@
 
     <div class="game-container grid-mode" id="game-container"></div>
 
-    <!-- 分页控制条 -->
     <div class="pagination" id="pagination">
         <button class="page-btn" id="prev-btn" onclick="changePage(-1)">上一页</button>
         <span class="page-info" id="page-info">第 1 / 1 页</span>
@@ -144,16 +160,16 @@
     <div class="detail-page" id="detail-page">
         <div class="detail-header"><div class="back-btn" onclick="history.back()">←</div></div>
         <div class="detail-content">
-            <img id="d-img" class="detail-img">
+            <img id="detail-img" class="detail-img">
             <div class="detail-title-row">
-                <div id="d-title" class="detail-title"></div>
-                <div id="d-date" class="detail-date"></div>
+                <div id="detail-title" class="detail-title"></div>
+                <div id="detail-date" class="detail-date"></div>
             </div>
-            <div class="detail-tags" id="d-tags"></div>
-            <div id="d-content" class="detail-text"></div>
-            <div id="d-link" class="link-card">
-                <div class="link-title">🔗 网盘链接（点击直达）</div>
-                <div id="d-link-text" class="link-url"></div>
+            <div class="detail-tags" id="detail-tags"></div>
+            <div id="detail-text" class="detail-text"></div>
+            <div class="link-card" id="link-card">
+                <div class="link-title">🔗 网盘链接（点击复制/跳转）</div>
+                <div id="link-url" class="link-url"></div>
             </div>
         </div>
     </div>
@@ -164,30 +180,51 @@
         return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
     }
 
-    var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演", "SLG", "RPG", "视觉小说", "单机", "asmr", "同人", "ACT", "柚子社", "海豹社", "竹子社",];
+    var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演", "SLG", "RPG", "视觉小说", "单机", "asmr", "同人", "ACT", "柚子社", "海豹社", "竹子社"];
 
+    // ========== 重点：这里全部替换成你【完整不带省略号】的链接 ==========
     var games = [
-        { img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", title: "安卓纯白禁区单机版", date: getToday(), tags: ["二游", "单机", ], content: "介绍", link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#" },
-        { img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop", title: "测试游戏2", date: getToday(), tags: ["动作"], content: "介绍", link: "https://pan.baidu.com/..." },
-        { img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop", title: "测试游戏3", date: getToday(), tags: ["角色扮演"], content: "介绍", link: "https://pan.quark.cn/..." }
+        { 
+            img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", 
+            title: "安卓纯白禁区单机版", 
+            date: getToday(), 
+            tags: ["二游", "单机"], 
+            content: "介绍", 
+            link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#" 
+        },
+        { 
+            img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop", 
+            title: "测试游戏2", 
+            date: getToday(), 
+            tags: ["动作"], 
+            content: "介绍", 
+            link: "https://pan.baidu.com/这里放完整链接" 
+        },
+        { 
+            img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop", 
+            title: "测试游戏3", 
+            date: getToday(), 
+            tags: ["角色扮演"], 
+            content: "介绍", 
+            link: "https://pan.quark.cn/这里放完整链接" 
+        }
     ];
     
     var currentView = 'grid';
     var currentTag = '全部';
-    
     var currentPage = 1;
     var pageSize = 10;
     var filteredGames = [...games];
 
     function toggleSearch() {
-        var searchContainer = document.getElementById("search-container");
-        var searchInput = document.getElementById("search-input");
-        if (searchContainer.style.display === "block") {
-            searchContainer.style.display = "none";
+        var box = document.getElementById("search-container");
+        var input = document.getElementById("search-input");
+        if (box.style.display === "block") {
+            box.style.display = "none";
             clearSearch();
         } else {
-            searchContainer.style.display = "block";
-            searchInput.focus();
+            box.style.display = "block";
+            input.focus();
         }
     }
 
@@ -195,14 +232,16 @@
         var val = document.getElementById("search-input").value;
         document.getElementById("clear-btn").style.display = val.length > 0 ? "block" : "none";
         currentPage = 1;
-        searchGame();
+        filterGames();
+        renderGrid();
     }
 
     function clearSearch() {
         document.getElementById("search-input").value = "";
         document.getElementById("clear-btn").style.display = "none";
         currentPage = 1;
-        searchGame();
+        filterGames();
+        renderGrid();
     }
 
     function renderTags() {
@@ -216,14 +255,25 @@
                 currentTag = tag; 
                 currentPage = 1;
                 renderTags(); 
-                searchGame(); 
+                filterGames();
+                renderGrid(); 
             };
             container.appendChild(div);
         });
     }
 
     function updateStats() {
-        document.getElementById("stats").innerText = games.length + " 部作品";
+        document.getElementById("stats").innerText = filteredGames.length + " 部作品";
+    }
+
+    function filterGames() {
+        var keyword = document.getElementById("search-input").value.toLowerCase();
+        filteredGames = games.filter(function(g) { 
+            var matchKeyword = g.title.toLowerCase().includes(keyword);
+            var matchTag = (currentTag === "全部") || (g.tags && g.tags.includes(currentTag));
+            return matchKeyword && matchTag;
+        });
+        updateStats();
     }
 
     function renderGrid() {
@@ -236,54 +286,55 @@
             return;
         }
         
+        var totalPage = Math.ceil(filteredGames.length / pageSize);
+        if(currentPage > totalPage) currentPage = totalPage;
+        if(currentPage < 1) currentPage = 1;
+
         var start = (currentPage - 1) * pageSize;
         var end = start + pageSize;
         var pageData = filteredGames.slice(start, end);
         
-        for(var i = 0; i < pageData.length; i++) {
-            var item = pageData[i];
+        pageData.forEach(function(item) {
             var div = document.createElement("div");
             div.className = "card";
-            div.onclick = (function(g) { return function() { openDetail(g); }; })(item);
+            div.onclick = function() { openDetail(item); };
             
-            div.innerHTML = `
-                <div class="img-container">
-                    <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
-                </div>
-                <div class="card-info">
-                    <div class="card-title">${item.title}</div>
-                    <div class="card-date">${item.date}</div>
-                </div>
-            `;
+            if(currentView === "grid"){
+                div.innerHTML = `
+                    <div class="img-wrap">
+                        <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">${item.title}</div>
+                        <div class="card-date">${item.date}</div>
+                    </div>
+                `;
+            }else{
+                div.innerHTML = `
+                    <div class="img-wrap">
+                        <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">${item.title}</div>
+                        <div class="card-date">${item.date}</div>
+                    </div>
+                `;
+            }
             container.appendChild(div);
+        });
+        
+        if(totalPage > 1){
+            document.getElementById("pagination").style.display = "flex";
+            document.getElementById("page-info").innerText = "第 " + currentPage + " / " + totalPage + " 页";
+            document.getElementById("prev-btn").disabled = (currentPage === 1);
+            document.getElementById("next-btn").disabled = (currentPage === totalPage);
+        }else{
+            document.getElementById("pagination").style.display = "none";
         }
-        
-        updatePagination();
-    }
-
-    function updatePagination() {
-        var totalPages = Math.ceil(filteredGames.length / pageSize);
-        var pagination = document.getElementById("pagination");
-        
-        if (totalPages <= 1) {
-            pagination.style.display = "none";
-            return;
-        }
-        
-        pagination.style.display = "flex";
-        document.getElementById("page-info").innerText = "第 " + currentPage + " / " + totalPages + " 页";
-        
-        document.getElementById("prev-btn").disabled = (currentPage === 1);
-        document.getElementById("next-btn").disabled = (currentPage === totalPages);
     }
 
     function changePage(direction) {
-        var totalPages = Math.ceil(filteredGames.length / pageSize);
         currentPage += direction;
-        
-        if(currentPage < 1) currentPage = 1;
-        if(currentPage > totalPages) currentPage = totalPages;
-        
         renderGrid();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -303,49 +354,39 @@
         renderGrid(); 
     }
 
-    function searchGame() {
-        var keyword = document.getElementById("search-input").value.toLowerCase();
-        filteredGames = games.filter(function(g) { 
-            var matchKeyword = g.title.toLowerCase().includes(keyword);
-            var matchTag = (currentTag === '全部') || (g.tags && g.tags.includes(currentTag));
-            return matchKeyword && matchTag;
-        });
-        renderGrid();
-    }
-
     function openDetail(game) {
-        document.getElementById("d-img").src = game.img;
-        document.getElementById("d-title").innerText = game.title;
-        document.getElementById("d-date").innerText = game.date || ""; 
+        document.getElementById("detail-img").src = game.img;
+        document.getElementById("detail-title").innerText = game.title;
+        document.getElementById("detail-date").innerText = game.date || ""; 
         
-        var tagContainer = document.getElementById("d-tags");
-        tagContainer.innerHTML = "";
+        var tagWrap = document.getElementById("detail-tags");
+        tagWrap.innerHTML = "";
         if (game.tags && game.tags.length > 0) {
             game.tags.forEach(function(t) {
                 var span = document.createElement("span");
                 span.className = "detail-tag";
                 span.innerText = t;
-                tagContainer.appendChild(span);
+                tagWrap.appendChild(span);
             });
         }
         
-        document.getElementById("d-content").innerHTML = game.content.replace(/\n/g, '<br>');
+        document.getElementById("detail-text").innerHTML = game.content.replace(/\n/g, '<br>');
 
-        const linkEl = document.getElementById("d-link");
-        const linkTextEl = document.getElementById("d-link-text");
+        const linkCard = document.getElementById("link-card");
+        const linkTextEl = document.getElementById("link-url");
         const url = game.link;
         linkTextEl.innerText = url;
 
-        linkEl.onclick = async function () {
+        linkCard.onclick = async function () {
             try {
                 const opened = window.open(url, "_blank");
                 if (!opened) throw new Error("拦截");
             } catch (e) {
                 try {
                     await navigator.clipboard.writeText(url);
-                    alert("链接已复制，请打开网盘APP/浏览器粘贴访问");
+                    alert("✅ 链接已复制，请打开网盘APP粘贴访问");
                 } catch {
-                    alert("复制失败，请手动复制：" + url);
+                    alert("❌ 复制失败，请手动复制：\n" + url);
                 }
             }
         };
@@ -357,14 +398,14 @@
         history.pushState({page: "detail"}, "", "#detail");
     }
 
-    window.addEventListener("popstate", function(e) {
+    window.addEventListener("popstate", function() {
         document.getElementById("detail-page").style.display = "none";
-        document.body.style.overflow = "auto";
+        document.body.style.overflow = "";
     });
 
     renderTags();
-    searchGame();
-    updateStats();
+    filterGames();
+    renderGrid();
 </script>
 
 </body>
