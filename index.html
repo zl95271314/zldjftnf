@@ -1,18 +1,22 @@
-   <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>游戏库</title>
 <style>
-    /* 纯本地 CSS，秒开 */
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body { background-color: #F2F2F7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; padding-bottom: 40px; color: #111; }
     
-    /* 顶部只有大标题 */
-    .header { padding: 50px 20px 15px 20px; }
+    /* 顶部区域 */
+    .header { padding: 50px 20px 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; }
     .title { font-size: 34px; font-weight: 900; letter-spacing: -0.5px; }
     .subtitle { font-size: 13px; font-weight: 500; color: #888; margin-top: 4px; }
+    
+    /* 右上角视图切换按钮 */
+    .view-toggle { display: flex; gap: 8px; margin-bottom: 5px; }
+    .view-btn { width: 36px; height: 36px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 16px; color: #888; cursor: pointer; transition: all 0.2s; }
+    .view-btn.active { background: #007aff; color: #fff; } /* 选中状态变蓝 */
     
     /* 搜索框 */
     .search-container { padding: 0 20px 20px 20px; }
@@ -20,17 +24,29 @@
     .search-box span { font-size: 16px; color: #999; margin-right: 8px; }
     .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
     
-    /* 网格 */
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 20px; }
-    .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.6); transition: transform 0.2s ease; cursor: pointer; }
-    .card:active { transform: scale(0.96); }
-    .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
-    .img-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* =========================================
+       核心：网格视图 vs 列表视图 的 CSS 切换
+       ========================================= */
+    .game-container { padding: 0 20px; transition: all 0.3s; }
     
-    /* 卡片信息：名字 + 大小 */
-    .card-info { padding: 14px; }
-    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-size { font-size: 12px; font-weight: 500; color: #999; }
+    /* 网格模式（默认，两列大图） */
+    .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-mode .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.6); cursor: pointer; }
+    .grid-mode .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
+    .grid-mode .img-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .grid-mode .card-info { padding: 14px; text-align: center; }
+    .grid-mode .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 列表模式（单列小图，图片在左边） */
+    .list-mode { display: flex; flex-direction: column; gap: 12px; }
+    .list-mode .card { display: flex; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.03); padding: 10px; align-items: center; cursor: pointer; }
+    .list-mode .img-container { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #eee; }
+    .list-mode .img-container img { width: 100%; height: 100%; object-fit: cover; }
+    .list-mode .card-info { padding: 0 15px; text-align: left; flex-grow: 1; }
+    .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 卡片点击动画 */
+    .card:active { transform: scale(0.97); }
     
     /* 详情页 */
     .detail-page { display: none; position: fixed; inset: 0; background: #F2F2F7; z-index: 100; overflow-y: auto; }
@@ -40,10 +56,10 @@
     .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 20px; background: #eee; }
     .detail-title { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
     
-    /* 长篇介绍 */
+    /* 介绍区 */
     .detail-text { font-size: 15px; line-height: 1.7; color: #555; background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); margin-bottom: 16px; white-space: pre-wrap;}
     
-    /* 网盘链接 */
+    /* 链接 */
     .link-card { display: block; background: #fff; padding: 16px; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
     .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;}
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
@@ -52,8 +68,15 @@
 <body>
 
     <div class="header">
-        <div class="title">游戏库</div>
-        <div class="subtitle" id="stats">0 部作品</div>
+        <div>
+            <div class="title">游戏库</div>
+            <div class="subtitle" id="stats">0 部作品</div>
+        </div>
+        <!-- 真正的视图切换按钮 -->
+        <div class="view-toggle">
+            <div class="view-btn active" id="btn-grid" onclick="changeView('grid')">田</div>
+            <div class="view-btn" id="btn-list" onclick="changeView('list')">☰</div>
+        </div>
     </div>
 
     <div class="search-container">
@@ -63,7 +86,8 @@
         </div>
     </div>
 
-    <div class="grid" id="game-grid"></div>
+    <!-- 容器初始默认是网格模式 -->
+    <div class="game-container grid-mode" id="game-container"></div>
 
     <div class="detail-page" id="detail-page">
         <div class="detail-header">
@@ -82,51 +106,72 @@
 
 <script>
     // ==========================================
-    // 👇 填你自己的游戏数据 👇
+    // 👇 在这里填你的真实数据，不需要写文件大小了！ 👇
     // ==========================================
     var games = [
         { 
-            img: "填图片的网络链接", 
+            img: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=600&auto=format&fit=crop", 
             title: "第一个游戏名字", 
-            size: "1.5 GB", 
             content: "这里随便你写多长。\n\n按回车换行，详情页里就会自动分段。", 
-            link: "https://pan.baidu.com/s/你的真实链接" 
+            link: "https://pan.baidu.com/s/1abcdefg" 
         },
         { 
-            img: "第二个游戏的图片链接", 
+            img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=600&auto=format&fit=crop", 
             title: "第二个游戏名字", 
-            size: "2.3 GB", 
             content: "第二段超长介绍...", 
-            link: "https://pan.quark.cn/s/你的真实链接" 
+            link: "https://pan.quark.cn/s/123456789" 
         }
     ];
     // ==========================================
     
+    var currentView = 'grid'; // 记录当前视图
+
     function updateStats() {
         document.getElementById("stats").innerText = games.length + " 部作品";
     }
 
     function renderGrid(data) {
-        var grid = document.getElementById("game-grid");
-        grid.innerHTML = "";
+        var container = document.getElementById("game-container");
+        container.innerHTML = "";
+        
         for(var i = 0; i < data.length; i++) {
             var item = data[i];
             var div = document.createElement("div");
             div.className = "card";
             div.onclick = (function(g) { return function() { openDetail(g); }; })(item);
             
+            // 统一的卡片结构，靠 CSS 去控制排版
             div.innerHTML = `
                 <div class="img-container">
                     <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
                 </div>
                 <div class="card-info">
                     <div class="card-title">${item.title}</div>
-                    <div class="card-size">${item.size}</div>
                 </div>
             `;
-            grid.appendChild(div);
+            container.appendChild(div);
         }
         updateStats();
+    }
+
+    // 🎯 核心：切换视图的函数
+    function changeView(mode) {
+        currentView = mode;
+        var container = document.getElementById("game-container");
+        var btnGrid = document.getElementById("btn-grid");
+        var btnList = document.getElementById("btn-list");
+
+        if(mode === 'grid') {
+            container.className = "game-container grid-mode";
+            btnGrid.classList.add("active");
+            btnList.classList.remove("active");
+        } else {
+            container.className = "game-container list-mode";
+            btnList.classList.add("active");
+            btnGrid.classList.remove("active");
+        }
+        // 切换后重新根据搜索词渲染（保留搜索状态）
+        searchGame(); 
     }
 
     function searchGame() {
