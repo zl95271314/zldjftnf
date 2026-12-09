@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>随心所欲游戏库</title>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -12,33 +12,33 @@
         background-image: radial-gradient(circle at top, #2a2a4a, #1a1a2e 80%);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
         min-height: 100vh; 
-        padding-bottom: 40px; 
+        padding-bottom: calc(80px + env(safe-area-inset-bottom)); /* 给分页条留出空间 */
         color: #111; 
+        overflow-x: hidden;
     }
     
-    /* 顶部区域 */
-    .header { padding: 30px 20px 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .header { 
+        padding: calc(30px + env(safe-area-inset-top)) 20px 15px 20px; 
+        display: flex; justify-content: space-between; align-items: flex-end; 
+    }
     .title { font-size: 32px; font-weight: 900; letter-spacing: 1px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
     .subtitle { font-size: 13px; font-weight: 500; color: #ddd; margin-top: 5px; }
     
-    /* 右上角按钮组 */
     .top-actions { display: flex; gap: 8px; margin-bottom: 5px; }
     .view-btn { width: 36px; height: 36px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); font-size: 16px; color: #fff; cursor: pointer; backdrop-filter: blur(5px); transition: all 0.2s; }
     .view-btn.active { background: #007aff; color: #fff; }
     .view-btn:active { transform: scale(0.9); }
     
-    /* 跑马灯 */
     .marquee-container { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; margin: 0 20px 15px 20px; padding: 12px 0; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
     .marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ffdd57; font-size: 15px; }
     @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
-    /* 隐藏的搜索框 */
     .search-container { display: none; padding: 0 20px 15px 20px; }
     .search-box { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
     .search-box span { font-size: 16px; color: #999; margin-right: 8px; }
     .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
+    .clear-btn { display: none; color: #999; font-size: 18px; cursor: pointer; padding: 0 5px; }
     
-    /* 标签栏（放在原本搜索框的位置） */
     .tags-container { display: flex; gap: 8px; padding: 0 20px 15px 20px; overflow-x: auto; }
     .tags-container::-webkit-scrollbar { display: none; }
     .tag-btn { padding: 6px 14px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 13px; font-weight: 600; color: #ddd; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); }
@@ -46,7 +46,6 @@
     
     .game-container { padding: 0 20px; transition: all 0.3s; }
     
-    /* 网格模式 */
     .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-mode .card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); cursor: pointer; }
     .grid-mode .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
@@ -55,7 +54,6 @@
     .grid-mode .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px; }
     .grid-mode .card-date { font-size: 11px; color: #888; font-weight: 500; }
 
-    /* 列表模式 */
     .list-mode { display: flex; flex-direction: column; gap: 12px; }
     .list-mode .card { display: flex; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); padding: 10px; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.5); }
     .list-mode .img-container { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #eee; }
@@ -66,17 +64,37 @@
 
     .card:active { transform: scale(0.97); }
     
-    /* 详情页 */
-    .detail-page { display: none; position: fixed; inset: 0; background: #1a1a2e; z-index: 100; overflow-y: auto; }
-    .detail-header { padding: 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
+    .empty-state { grid-column: span 2; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
+    .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
+
+    /* 分页控制条 */
+    .pagination { 
+        position: fixed; bottom: 0; left: 0; width: 100%; 
+        background: rgba(26, 26, 46, 0.95); backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        display: none; /* 默认隐藏，游戏多才显示 */
+        justify-content: center; align-items: center; gap: 20px; 
+        padding: 15px 20px calc(15px + env(safe-area-inset-bottom)); 
+        z-index: 90;
+    }
+    .page-btn { 
+        background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.2); 
+        padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer; 
+        transition: all 0.2s;
+    }
+    .page-btn:active { background: #007aff; border-color: #007aff; }
+    .page-btn:disabled { opacity: 0.3; cursor: not-allowed; background: transparent; }
+    .page-info { color: #ddd; font-size: 14px; font-weight: 500; }
+
+    .detail-page { display: none; position: fixed; inset: 0; background: #1a1a2e; z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; backdrop-filter: blur(5px); }
-    .detail-content { padding: 0 20px 40px 20px; margin-top: -30px; }
+    .detail-content { padding: 0 20px calc(40px + env(safe-area-inset-bottom)) 20px; margin-top: -30px; }
     .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; background: #eee; }
     .detail-title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
     .detail-title { font-size: 24px; font-weight: 900; color: #fff; }
     .detail-date { font-size: 13px; color: #aaa; margin-bottom: 4px; }
     
-    /* 详情页标签 */
     .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
     .detail-tag { padding: 4px 10px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 12px; color: #ddd; border: 1px solid rgba(255,255,255,0.1); }
 
@@ -88,7 +106,6 @@
 </head>
 <body>
 
-    <!-- 顶部：标题 + 三个按钮 -->
     <div class="header">
         <div>
             <div class="title">随心所欲游戏库</div>
@@ -101,11 +118,11 @@
         </div>
     </div>
 
-    <!-- 隐藏的搜索框 -->
     <div class="search-container" id="search-container">
         <div class="search-box">
             <span>🔍</span>
-            <input type="text" id="search-input" placeholder="搜索游戏..." oninput="searchGame()">
+            <input type="text" id="search-input" placeholder="搜索游戏..." oninput="onSearchInput()">
+            <span class="clear-btn" id="clear-btn" onclick="clearSearch()">✖</span>
         </div>
     </div>
 
@@ -113,22 +130,25 @@
         <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
     </div>
 
-    <!-- 标签栏 -->
     <div class="tags-container" id="tags-container"></div>
 
-    <!-- 游戏列表 -->
     <div class="game-container grid-mode" id="game-container"></div>
 
-    <!-- 详情页 -->
+    <!-- 分页控制条 -->
+    <div class="pagination" id="pagination">
+        <button class="page-btn" id="prev-btn" onclick="changePage(-1)">上一页</button>
+        <span class="page-info" id="page-info">第 1 / 1 页</span>
+        <button class="page-btn" id="next-btn" onclick="changePage(1)">下一页</button>
+    </div>
+
     <div class="detail-page" id="detail-page">
-        <div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
+        <div class="detail-header"><div class="back-btn" onclick="history.back()">←</div></div>
         <div class="detail-content">
             <img id="d-img" class="detail-img">
             <div class="detail-title-row">
                 <div id="d-title" class="detail-title"></div>
                 <div id="d-date" class="detail-date"></div>
             </div>
-            <!-- 详情页标签显示区 -->
             <div class="detail-tags" id="d-tags"></div>
             <div id="d-content" class="detail-text"></div>
             <a id="d-link" href="" class="link-card">
@@ -144,52 +164,59 @@
         return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
     }
 
+    var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演"];
+
+    // 💡 测试数据，你也可以复制多个看看分页效果
     var games = [
-        { 
-            img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", 
-            title: "安卓纯白禁区单机版", 
-            date: getToday(), 
-            tags: ["二游"], 
-            content: "这里是游戏介绍。\n\n解压密码：5959", 
-            link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#" 
-        }
+        { img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", title: "安卓纯白禁区单机版", date: getToday(), tags: ["二游", "NTR"], content: "介绍", link: "https://pan.xunlei.com/..." },
+        { img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop", title: "测试游戏2", date: getToday(), tags: ["动作"], content: "介绍", link: "https://pan.baidu.com/..." },
+        { img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop", title: "测试游戏3", date: getToday(), tags: ["角色扮演"], content: "介绍", link: "https://pan.quark.cn/..." }
     ];
     
     var currentView = 'grid';
     var currentTag = '全部';
+    
+    // 分页变量
+    var currentPage = 1;
+    var pageSize = 10; // 💡 每页显示多少个游戏，你可以自己改
+    var filteredGames = [...games]; // 保存过滤后的总数据
 
-    // 搜索框显示/隐藏控制
     function toggleSearch() {
         var searchContainer = document.getElementById("search-container");
         var searchInput = document.getElementById("search-input");
         if (searchContainer.style.display === "block") {
             searchContainer.style.display = "none";
-            searchInput.value = ""; // 隐藏时清空搜索
-            searchGame(); // 恢复列表
+            clearSearch();
         } else {
             searchContainer.style.display = "block";
-            searchInput.focus(); // 自动弹出键盘
+            searchInput.focus();
         }
+    }
+
+    function onSearchInput() {
+        var val = document.getElementById("search-input").value;
+        document.getElementById("clear-btn").style.display = val.length > 0 ? "block" : "none";
+        currentPage = 1; // 搜索时重置到第一页
+        searchGame();
+    }
+
+    function clearSearch() {
+        document.getElementById("search-input").value = "";
+        document.getElementById("clear-btn").style.display = "none";
+        currentPage = 1;
+        searchGame();
     }
 
     function renderTags() {
         var container = document.getElementById("tags-container");
         container.innerHTML = "";
-        var allTags = ["全部"];
-        games.forEach(function(g) {
-            if(g.tags) {
-                g.tags.forEach(function(t) {
-                    if(!allTags.includes(t)) allTags.push(t);
-                });
-            }
-        });
-
-        allTags.forEach(function(tag) {
+        allCategories.forEach(function(tag) {
             var div = document.createElement("div");
             div.className = "tag-btn" + (currentTag === tag ? " active" : "");
             div.innerText = tag;
             div.onclick = function() { 
                 currentTag = tag; 
+                currentPage = 1; // 切换标签时重置到第一页
                 renderTags(); 
                 searchGame(); 
             };
@@ -201,15 +228,24 @@
         document.getElementById("stats").innerText = games.length + " 部作品";
     }
 
-    function renderGrid(data) {
+    // 渲染游戏列表（只渲染当前页）
+    function renderGrid() {
         var container = document.getElementById("game-container");
         container.innerHTML = "";
-        if(data.length === 0) {
-            container.innerHTML = "<div style='grid-column: span 2; text-align:center; padding: 20px; color:#aaa;'>没有找到游戏</div>";
+        
+        if(filteredGames.length === 0) {
+            container.innerHTML = `<div class="empty-state"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div>没有找到符合条件的游戏</div></div>`;
+            document.getElementById("pagination").style.display = "none";
             return;
         }
-        for(var i = 0; i < data.length; i++) {
-            var item = data[i];
+        
+        // 计算当前页的数据
+        var start = (currentPage - 1) * pageSize;
+        var end = start + pageSize;
+        var pageData = filteredGames.slice(start, end);
+        
+        for(var i = 0; i < pageData.length; i++) {
+            var item = pageData[i];
             var div = document.createElement("div");
             div.className = "card";
             div.onclick = (function(g) { return function() { openDetail(g); }; })(item);
@@ -225,35 +261,67 @@
             `;
             container.appendChild(div);
         }
-        updateStats();
+        
+        // 更新分页条
+        updatePagination();
+    }
+
+    // 更新分页UI
+    function updatePagination() {
+        var totalPages = Math.ceil(filteredGames.length / pageSize);
+        var pagination = document.getElementById("pagination");
+        
+        // 如果只有一页，就不显示分页条
+        if (totalPages <= 1) {
+            pagination.style.display = "none";
+            return;
+        }
+        
+        pagination.style.display = "flex";
+        document.getElementById("page-info").innerText = "第 " + currentPage + " / " + totalPages + " 页";
+        
+        document.getElementById("prev-btn").disabled = (currentPage === 1);
+        document.getElementById("next-btn").disabled = (currentPage === totalPages);
+    }
+
+    // 翻页函数
+    function changePage(direction) {
+        var totalPages = Math.ceil(filteredGames.length / pageSize);
+        currentPage += direction;
+        
+        if(currentPage < 1) currentPage = 1;
+        if(currentPage > totalPages) currentPage = totalPages;
+        
+        renderGrid();
+        
+        // 翻页后滚动到顶部，不要停留在底部
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function changeView(mode) {
         currentView = mode;
         var container = document.getElementById("game-container");
-        var btnGrid = document.getElementById("btn-grid");
-        var btnList = document.getElementById("btn-list");
-
         if(mode === 'grid') {
             container.className = "game-container grid-mode";
-            btnGrid.classList.add("active");
-            btnList.classList.remove("active");
+            document.getElementById("btn-grid").classList.add("active");
+            document.getElementById("btn-list").classList.remove("active");
         } else {
             container.className = "game-container list-mode";
-            btnList.classList.add("active");
-            btnGrid.classList.remove("active");
+            document.getElementById("btn-list").classList.add("active");
+            document.getElementById("btn-grid").classList.remove("active");
         }
-        searchGame(); 
+        renderGrid(); 
     }
 
+    // 过滤数据并保存到 filteredGames
     function searchGame() {
         var keyword = document.getElementById("search-input").value.toLowerCase();
-        var filtered = games.filter(function(g) { 
+        filteredGames = games.filter(function(g) { 
             var matchKeyword = g.title.toLowerCase().includes(keyword);
             var matchTag = (currentTag === '全部') || (g.tags && g.tags.includes(currentTag));
             return matchKeyword && matchTag;
         });
-        renderGrid(filtered);
+        renderGrid();
     }
 
     function openDetail(game) {
@@ -261,7 +329,6 @@
         document.getElementById("d-title").innerText = game.title;
         document.getElementById("d-date").innerText = game.date || ""; 
         
-        // 渲染详情页标签
         var tagContainer = document.getElementById("d-tags");
         tagContainer.innerHTML = "";
         if (game.tags && game.tags.length > 0) {
@@ -276,16 +343,22 @@
         document.getElementById("d-content").innerHTML = game.content.replace(/\n/g, '<br>');
         document.getElementById("d-link").href = game.link;
         document.getElementById("d-link-text").innerText = game.link; 
-        document.getElementById("detail-page").style.display = "block";
+        
+        var page = document.getElementById("detail-page");
+        page.style.display = "block";
+        page.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+        history.pushState({page: "detail"}, "", "#detail");
     }
 
-    function closeDetail() {
+    window.addEventListener("popstate", function(e) {
         document.getElementById("detail-page").style.display = "none";
-    }
+        document.body.style.overflow = "auto";
+    });
 
     // 初始化
     renderTags();
-    renderGrid(games);
+    searchGame();
 </script>
 
 </body>
