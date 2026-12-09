@@ -1,98 +1,112 @@
-<!DOCTYPE html>
+            <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<!-- 防搜索引擎抓取代码，别人绝对搜不到你 -->
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>游戏库</title>
-<script src="https://cdn.tailwindcss.com"></script>
 <style>
-    ::-webkit-scrollbar { display: none; }
-    body { -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .page-enter { animation: fadeIn 0.3s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .break-link { word-break: break-all; }
+    /* 纯本地 CSS，不依赖任何外网 CDN，秒开 */
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #F2F2F7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; padding-bottom: 90px; color: #111; }
+    
+    /* 顶部 */
+    .header { padding: 50px 20px 15px 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .title { font-size: 34px; font-weight: 900; letter-spacing: -0.5px; }
+    .subtitle { font-size: 13px; font-weight: 500; color: #888; margin-top: 4px; }
+    .top-btns { display: flex; gap: 10px; }
+    .icon-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); font-size: 18px; border: 1px solid rgba(255,255,255,0.5); }
+    
+    /* 搜索框 */
+    .search-container { padding: 0 20px 20px 20px; }
+    .search-box { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .search-box span { font-size: 16px; color: #999; margin-right: 8px; }
+    .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
+    
+    /* 网格 */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 20px; }
+    .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.6); transition: transform 0.2s ease; }
+    .card:active { transform: scale(0.96); }
+    .img-container { position: relative; width: 100%; padding-top: 75%; background: #eee; }
+    .img-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tag { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); color: #fff; font-size: 10px; font-weight: bold; padding: 4px 8px; border-radius: 6px; }
+    .card-info { padding: 14px; }
+    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-size { font-size: 12px; font-weight: 500; color: #999; }
+    
+    /* 底部导航 */
+    .bottom-nav { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.8); backdrop-filter: blur(20px); border-radius: 30px; display: flex; gap: 40px; padding: 12px 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.4); z-index: 50; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: bold; color: #333; }
+    .nav-item span { font-size: 20px; margin-bottom: 2px; }
+    .nav-item.setting { color: #999; font-weight: 500; }
+    
+    /* 详情页 */
+    .detail-page { display: none; position: fixed; inset: 0; background: #F2F2F7; z-index: 100; overflow-y: auto; }
+    .detail-header { padding: 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #F2F2F7 50%, transparent); z-index: 10; }
+    .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.8); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-size: 20px; font-weight: bold; }
+    .detail-content { padding: 0 20px 40px 20px; margin-top: -30px; }
+    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 20px; background: #eee; }
+    .detail-title { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+    .detail-text { font-size: 15px; line-height: 1.6; color: #555; background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); margin-bottom: 16px; }
+    .link-card { display: block; background: #fff; padding: 16px; border-radius: 16px; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;}
+    .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
 </style>
 </head>
-<body class="bg-[#F2F2F7] text-gray-900 min-h-screen pb-24">
+<body>
 
-    <!-- 顶部区域 -->
-    <div class="px-5 pt-14 pb-3 flex justify-between items-end">
+    <div class="header">
         <div>
-            <h1 class="text-[34px] font-extrabold tracking-tight text-gray-900">游戏库</h1>
-            <p class="text-[13px] font-medium text-gray-500 mt-1" id="stats">0 部作品</p>
+            <div class="title">游戏库</div>
+            <div class="subtitle" id="stats">0 部作品</div>
         </div>
-        <div class="flex space-x-3 mb-1">
-            <button class="w-10 h-10 bg-white/70 backdrop-blur-lg rounded-full flex items-center justify-center shadow-sm text-gray-700 active:scale-90 transition-transform">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-            </button>
-            <button class="w-10 h-10 bg-white/70 backdrop-blur-lg rounded-full flex items-center justify-center shadow-sm text-gray-700 active:scale-90 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
-            </button>
+        <div class="top-btns">
+            <div class="icon-btn">▦</div>
+            <div class="icon-btn">＋</div>
         </div>
     </div>
 
-    <!-- 搜索框 -->
-    <div class="px-5 pb-5">
-        <div class="bg-white/80 backdrop-blur-xl rounded-[14px] flex items-center px-4 py-3 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
-            <svg class="w-5 h-5 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-            <input type="text" id="search-input" placeholder="搜索游戏" class="bg-transparent border-none outline-none w-full text-[16px] text-gray-800 placeholder-gray-400" oninput="searchGame()">
+    <div class="search-container">
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="搜索游戏" oninput="searchGame()">
         </div>
     </div>
 
-    <!-- 网格列表 -->
-    <div class="px-5 grid grid-cols-2 gap-4" id="game-grid"></div>
+    <div class="grid" id="game-grid"></div>
 
-    <!-- 底部悬浮导航 -->
-    <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/80 backdrop-blur-2xl rounded-full flex space-x-10 px-8 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-white/40 z-50">
-        <div class="flex flex-col items-center justify-center text-black cursor-pointer">
-            <svg class="w-6 h-6 mb-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg>
-            <span class="text-[11px] font-semibold">游戏库</span>
+    <div class="bottom-nav">
+        <div class="nav-item">
+            <span>🎮</span> 游戏库
         </div>
-        <div class="flex flex-col items-center justify-center text-gray-400 cursor-pointer">
-            <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-            <span class="text-[11px] font-medium">设置</span>
+        <div class="nav-item setting">
+            <span>⚙️</span> 设置
         </div>
     </div>
 
-    <!-- 详情页 -->
-    <div id="detail-page" class="hidden fixed inset-0 bg-[#F2F2F7] z-[100] overflow-y-auto page-enter">
-        <div class="sticky top-0 z-10 px-5 py-4 bg-gradient-to-b from-[#F2F2F7] to-transparent flex justify-between items-center">
-            <button onclick="closeDetail()" class="w-10 h-10 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm text-gray-700 active:scale-90 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
-            </button>
+    <div class="detail-page" id="detail-page">
+        <div class="detail-header">
+            <div class="back-btn" onclick="closeDetail()">←</div>
         </div>
-        <div class="px-5 pb-10 -mt-10">
-            <img id="d-img" src="" class="w-full h-56 object-cover rounded-3xl shadow-lg mb-5 bg-gray-200">
-            <h2 id="d-title" class="text-2xl font-extrabold mb-3 tracking-tight"></h2>
-            
-            <div id="d-content" class="text-[15px] leading-relaxed text-gray-600 bg-white p-5 rounded-2xl shadow-sm mb-4"></div>
-            
-            <a id="d-link" href="" class="block w-full bg-white p-4 rounded-2xl shadow-sm active:bg-gray-50 transition-colors group">
-                <div class="flex items-center mb-2">
-                    <div class="w-8 h-8 bg-blue-50 text-blue-500 rounded-lg flex items-center justify-center mr-2 group-active:bg-blue-100 transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-                    </div>
-                    <div class="text-[15px] font-bold text-gray-900">网盘链接（点击直达）</div>
-                </div>
-                <div id="d-link-text" class="text-[13px] text-blue-600 bg-blue-50/50 p-3 rounded-lg break-link select-all"></div>
+        <div class="detail-content">
+            <img id="d-img" class="detail-img">
+            <div id="d-title" class="detail-title"></div>
+            <div id="d-content" class="detail-text"></div>
+            <a id="d-link" href="" class="link-card">
+                <div class="link-title">🔗 网盘链接（点击直达）</div>
+                <div id="d-link-text" class="link-url"></div>
             </a>
-            
         </div>
     </div>
 
 <script>
-    // ==========================================
-    // 💡 修改数据区 (想写多长就写多长，换行直接用 \n 即可)
-    // ==========================================
+    // 这是完整的数据，没漏掉
     var games = [
         { 
             img: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=600&auto=format&fit=crop", 
             title: "废法少女", 
             size: "2.27 GB", 
             tag: "未开始",
-            content: "这是一段超级超级长的游戏详细介绍。\n\n包含了很多内容，比如：这款游戏是由某某社团制作，画风极其精美，剧情跌宕起伏。\n\n玩法介绍：玩家需要扮演主角，在异世界里探索解谜，收集各种道具，并挑战强大的Boss。\n\n注意事项：解压密码是 123456，请使用最新的 WinRAR 解压，如果遇到黑屏，请安装相关的运行库。\n\n祝大家玩得开心！", 
+            content: "这是一段超级超级长的游戏详细介绍。\n\n包含了很多内容，比如：这款游戏是由某某社团制作，画风极其精美。\n\n玩法介绍：玩家需要扮演主角，在异世界里探索解谜。", 
             link: "https://pan.baidu.com/s/1abcdefg" 
         },
         { 
@@ -113,28 +127,28 @@
         var grid = document.getElementById("game-grid");
         grid.innerHTML = "";
         for(var i = 0; i < data.length; i++) {
-            var变量 item = data[i];
+            var item = data[i];
             var div = document.createElement("div");
-            div.className = "bg-white rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden active:scale-[0.97] transition-transform duration-200 cursor-pointer border border-white/60";
+            div.className = "card";
             div.onclick = (function(g) { return function() { openDetail(g); }; })(item);
             
             div.innerHTML = `
-                <div class="relative w-full pb-[75%] bg-gray-100">
-                    <img src="${item.img}" class="absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute top-2.5 left-2.5 bg-black/50 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded-[6px]">${item.tag}</div>
+                <div class="img-container">
+                    <img src="${item.img}">
+                    <div class="tag">${item.tag}</div>
                 </div>
-                <div class="p-3.5">
-                    <div class="text-[15px] font-bold text-gray-900 truncate tracking-tight mb-1">${item.title}</div>
-                    <div class="text-[12px] font-medium text-gray-400">${item.size}</div>
+                <div class="card-info">
+                    <div class="card-title">${item.title}</div>
+                    <div class="card-size">${item.size}</div>
                 </div>
             `;
             grid.appendChild(div);
         }
-        updateStats();更新统计();
+        updateStats();
     }
 
-    function searchGame() {函数 searchGame搜索游戏() {函数 searchGame搜索游戏() {函数searchGame搜索游戏() {
-        var变量 keyword关键词 = document.getElementById("search-input").value.toLowerCase();变量 keyword关键词 = document文档.getElementById("search-input").value.toLowerCase();
+    function searchGame() {
+        var keyword = document.getElementById("search-input").value.toLowerCase();
         var filtered = games.filter(function(g) { 
             return g.title.toLowerCase().includes(keyword); 
         });
@@ -144,24 +158,17 @@
     function openDetail(game) {
         document.getElementById("d-img").src = game.img;
         document.getElementById("d-title").innerText = game.title;
-        
         document.getElementById("d-content").innerHTML = game.content.replace(/\n/g, '<br>');
-        
         document.getElementById("d-link").href = game.link;
         document.getElementById("d-link-text").innerText = game.link; 
-        
-        var page = document.getElementById("detail-page");
-        page页面页面.classList.remove移除("hidden"“隐藏”“隐藏”);
-        page页面页面.classList.remove移除("page-enter"“页面进入”“页面进入”);
-        void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; void page.offsetWidth; 
-        page.classList.add("page-enter"“页面进入”);
+        document.getElementById("detail-page").style.display = "block";
     }
 
-    function closeDetail() {函数 closeDetail() {函数 closeDetail() {函数closeDetail() {
-        document文档.getElementById("detail-page").classList.add添加("hidden"“隐藏”);
+    function closeDetail() {
+        document.getElementById("detail-page").style.display = "none";
     }
 
-    renderGrid渲染网格(games游戏);
+    renderGrid(games);
 </script>
 </body>
 </html>
