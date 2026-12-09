@@ -17,7 +17,6 @@
     }
     .pull-wrap {
         position: relative;
-        transition: transform 0.2s ease-out;
     }
     .pull-refresh {
         position: absolute;
@@ -245,10 +244,11 @@
     var pageSize = 10;
     var filteredGames = [...games];
 
-    // ========== 修复好的下拉刷新 ==========
+    // ========== 修改后的下拉刷新时序 ==========
     const pullWrap = document.getElementById('pullWrap');
     const loadingCircle = document.getElementById('loadingCircle');
     const threshold = 80;
+    const refreshPos = 80;
     let startY = 0;
     let pulling = false;
     let isRefreshing = false;
@@ -264,13 +264,13 @@
         pulling = true;
     })
     document.addEventListener('touchmove', (e) => {
-        if (!pulling) return;
+        if (!pulling || isRefreshing) return;
         const rawDiff = e.touches[0].clientY - startY;
         if (rawDiff < 0) return;
         const offset = getDampedOffset(rawDiff);
         pullWrap.style.transform = `translateY(${offset}px)`;
+        pullWrap.style.transition = 'none';
 
-        // 拉到阈值就加上 spinning 开始旋转
         if(offset >= threshold){
             loadingCircle.classList.add('spinning');
         }else{
@@ -278,28 +278,39 @@
         }
     })
     document.addEventListener('touchend', async () => {
-        if (!pulling) return;
+        if (!pulling || isRefreshing) return;
         pulling = false;
+        isRefreshing = true;
+
         const transformStr = pullWrap.style.transform || '';
         const match = transformStr.match(/translateY\(([\d.]+)px\)/);
         const currentY = match ? Number(match[1]) : 0;
 
         if (currentY >= threshold) {
-            isRefreshing = true;
-            // 刷新业务，就是你原来的
-            await new Promise(resolve => setTimeout(resolve, 400));
+            // 松手先固定在刷新位置，不回弹
+            pullWrap.style.transition = 'transform 0.2s ease-out';
+            pullWrap.style.transform = `translateY(${refreshPos}px)`;
+            loadingCircle.classList.add('spinning');
+
+            // 执行你的刷新逻辑
             renderTags();
             filterGames();
             renderGrid();
-        }
-        // 回弹复位
-        pullWrap.style.transition = 'transform 0.3s ease-out';
-        pullWrap.style.transform = 'translateY(0px)';
-        setTimeout(() => {
-            pullWrap.style.transition = 'transform 0.2s ease-out';
+
+            // 刷新完成，再回弹回去
+            pullWrap.style.transition = 'transform 0.3s ease-out';
+            pullWrap.style.transform = 'translateY(0px)';
+            setTimeout(() => {
+                loadingCircle.classList.remove('spinning');
+                isRefreshing = false;
+            }, 300);
+        } else {
+            // 没拉够阈值，直接回弹
+            pullWrap.style.transition = 'transform 0.3s ease-out';
+            pullWrap.style.transform = 'translateY(0px)';
             loadingCircle.classList.remove('spinning');
             isRefreshing = false;
-        }, 300);
+        }
     })
 
     function toggleSearch() {
