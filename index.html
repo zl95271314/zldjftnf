@@ -151,10 +151,10 @@
             </div>
             <div class="detail-tags" id="d-tags"></div>
             <div id="d-content" class="detail-text"></div>
-            <a id="d-link" href="" class="link-card">
+            <div id="d-link" class="link-card">
                 <div class="link-title">🔗 网盘链接（点击直达）</div>
                 <div id="d-link-text" class="link-url"></div>
-            </a>
+            </div>
         </div>
     </div>
 
@@ -166,7 +166,6 @@
 
     var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演"];
 
-    // 💡 测试数据，你也可以复制多个看看分页效果
     var games = [
         { img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", title: "安卓纯白禁区单机版", date: getToday(), tags: ["二游", "NTR"], content: "介绍", link: "https://pan.xunlei.com/..." },
         { img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop", title: "测试游戏2", date: getToday(), tags: ["动作"], content: "介绍", link: "https://pan.baidu.com/..." },
@@ -176,10 +175,9 @@
     var currentView = 'grid';
     var currentTag = '全部';
     
-    // 分页变量
     var currentPage = 1;
-    var pageSize = 10; // 💡 每页显示多少个游戏，你可以自己改
-    var filteredGames = [...games]; // 保存过滤后的总数据
+    var pageSize = 10;
+    var filteredGames = [...games];
 
     function toggleSearch() {
         var searchContainer = document.getElementById("search-container");
@@ -196,7 +194,7 @@
     function onSearchInput() {
         var val = document.getElementById("search-input").value;
         document.getElementById("clear-btn").style.display = val.length > 0 ? "block" : "none";
-        currentPage = 1; // 搜索时重置到第一页
+        currentPage = 1;
         searchGame();
     }
 
@@ -216,7 +214,7 @@
             div.innerText = tag;
             div.onclick = function() { 
                 currentTag = tag; 
-                currentPage = 1; // 切换标签时重置到第一页
+                currentPage = 1;
                 renderTags(); 
                 searchGame(); 
             };
@@ -228,7 +226,6 @@
         document.getElementById("stats").innerText = games.length + " 部作品";
     }
 
-    // 渲染游戏列表（只渲染当前页）
     function renderGrid() {
         var container = document.getElementById("game-container");
         container.innerHTML = "";
@@ -239,7 +236,6 @@
             return;
         }
         
-        // 计算当前页的数据
         var start = (currentPage - 1) * pageSize;
         var end = start + pageSize;
         var pageData = filteredGames.slice(start, end);
@@ -262,16 +258,13 @@
             container.appendChild(div);
         }
         
-        // 更新分页条
         updatePagination();
     }
 
-    // 更新分页UI
     function updatePagination() {
         var totalPages = Math.ceil(filteredGames.length / pageSize);
         var pagination = document.getElementById("pagination");
         
-        // 如果只有一页，就不显示分页条
         if (totalPages <= 1) {
             pagination.style.display = "none";
             return;
@@ -284,7 +277,6 @@
         document.getElementById("next-btn").disabled = (currentPage === totalPages);
     }
 
-    // 翻页函数
     function changePage(direction) {
         var totalPages = Math.ceil(filteredGames.length / pageSize);
         currentPage += direction;
@@ -293,8 +285,6 @@
         if(currentPage > totalPages) currentPage = totalPages;
         
         renderGrid();
-        
-        // 翻页后滚动到顶部，不要停留在底部
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -313,7 +303,6 @@
         renderGrid(); 
     }
 
-    // 过滤数据并保存到 filteredGames
     function searchGame() {
         var keyword = document.getElementById("search-input").value.toLowerCase();
         filteredGames = games.filter(function(g) { 
@@ -341,8 +330,25 @@
         }
         
         document.getElementById("d-content").innerHTML = game.content.replace(/\n/g, '<br>');
-        document.getElementById("d-link").href = game.link;
-        document.getElementById("d-link-text").innerText = game.link; 
+
+        const linkEl = document.getElementById("d-link");
+        const linkTextEl = document.getElementById("d-link-text");
+        const url = game.link;
+        linkTextEl.innerText = url;
+
+        linkEl.onclick = async function () {
+            try {
+                const opened = window.open(url, "_blank");
+                if (!opened) throw new Error("拦截");
+            } catch (e) {
+                try {
+                    await navigator.clipboard.writeText(url);
+                    alert("链接已复制，请打开网盘APP/浏览器粘贴访问");
+                } catch {
+                    alert("复制失败，请手动复制：" + url);
+                }
+            }
+        };
         
         var page = document.getElementById("detail-page");
         page.style.display = "block";
@@ -356,9 +362,9 @@
         document.body.style.overflow = "auto";
     });
 
-    // 初始化
     renderTags();
     searchGame();
+    updateStats();
 </script>
 
 </body>
