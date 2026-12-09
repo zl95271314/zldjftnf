@@ -29,20 +29,16 @@
         align-items: center;
         justify-content: center;
     }
-    /* 转圈样式 */
+    /* 转圈样式 修复动画 */
     .load-circle {
         width: 30px;
         height: 30px;
         border: 3px solid rgba(255,255,255,0.3);
         border-top-color: #fff;
         border-radius: 50%;
-        opacity: 0;
-        transform: scale(0.6);
     }
-    .load-circle.loading {
+    .load-circle.spinning {
         animation: spin 0.8s linear infinite;
-        opacity: 1;
-        transform: scale(1);
     }
     @keyframes spin {
         to { transform: rotate(360deg); }
@@ -249,7 +245,7 @@
     var pageSize = 10;
     var filteredGames = [...games];
 
-    // ========== 新版：整体下拉跟随、带阻尼、顶部判断 ==========
+    // ========== 修复好的下拉刷新 ==========
     const pullWrap = document.getElementById('pullWrap');
     const loadingCircle = document.getElementById('loadingCircle');
     const threshold = 80;
@@ -262,7 +258,6 @@
     }
 
     document.addEventListener('touchstart', (e) => {
-        // 详情页打开 / 不在页面顶部 / 正在刷新，禁止下拉
         if (document.getElementById('detail-page').style.display === 'block') return;
         if (window.scrollY !== 0 || isRefreshing) return;
         startY = e.touches[0].clientY;
@@ -275,14 +270,11 @@
         const offset = getDampedOffset(rawDiff);
         pullWrap.style.transform = `translateY(${offset}px)`;
 
-        // 进度控制圆圈透明度+缩放
-        const progress = Math.min(offset / threshold, 1);
-        loadingCircle.style.opacity = progress;
-        loadingCircle.style.transform = `scale(${0.6 + progress * 0.4})`;
-        if (offset >= threshold) {
-            loadingCircle.classList.add('loading');
-        } else {
-            loadingCircle.classList.remove('loading');
+        // 拉到阈值就加上 spinning 开始旋转
+        if(offset >= threshold){
+            loadingCircle.classList.add('spinning');
+        }else{
+            loadingCircle.classList.remove('spinning');
         }
     })
     document.addEventListener('touchend', async () => {
@@ -294,20 +286,18 @@
 
         if (currentY >= threshold) {
             isRefreshing = true;
-            // 你的原有刷新逻辑
+            // 刷新业务，就是你原来的
             await new Promise(resolve => setTimeout(resolve, 400));
             renderTags();
             filterGames();
             renderGrid();
         }
-        // 回弹
+        // 回弹复位
         pullWrap.style.transition = 'transform 0.3s ease-out';
         pullWrap.style.transform = 'translateY(0px)';
         setTimeout(() => {
             pullWrap.style.transition = 'transform 0.2s ease-out';
-            loadingCircle.classList.remove('loading');
-            loadingCircle.style.opacity = 0;
-            loadingCircle.style.transform = 'scale(0.6)';
+            loadingCircle.classList.remove('spinning');
             isRefreshing = false;
         }, 300);
     })
