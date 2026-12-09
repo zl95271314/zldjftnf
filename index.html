@@ -7,9 +7,10 @@
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     
-    /* 暂用深邃星空蓝做底色，后面有图再加 */
+    /* 星空暗黑背景 */
     body { 
         background-color: #1a1a2e; 
+        background-image: radial-gradient(circle at top, #2a2a4a, #1a1a2e 80%);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
         min-height: 100vh; 
         padding-bottom: 40px; 
@@ -23,32 +24,31 @@
         font-weight: 900; 
         letter-spacing: 2px; 
         color: #fff; 
-        text-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.3); 
+        text-shadow: 0 2px 10px rgba(0,0,0,0.5); 
     }
-    .subtitle { font-size: 13px; font-weight: 500; color: #ddd; margin-top: 5px; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+    .subtitle { font-size: 13px; font-weight: 500; color: #ddd; margin-top: 5px; }
     
-    /* 👇 核心：滚动跑马灯 👇 */
+    /* 跑马灯 */
     .marquee-container { 
-        background: rgba(255, 255, 255, 0.1); /* 半透明黑底 */
+        background: rgba(255, 255, 255, 0.1); 
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 20px; 
-        margin: 0 20px 20px 20px; 
+        margin: 0 20px 15px 20px; 
         padding: 12px 0; 
-        overflow: hidden; /* 把超出边界的字藏起来 */
+        overflow: hidden; 
         box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
     }
     .marquee-text { 
         display: inline-block; 
-        white-space: nowrap; /* 强制不换行 */
-        animation: marquee 12s linear infinite; /* 12秒跑完一圈，无限循环 */
+        white-space: nowrap; 
+        animation: marquee 12s linear infinite; 
         font-weight: 800; 
-        color: #ffdd57; /* 醒目的黄色字 */
+        color: #ffdd57; 
         font-size: 15px;
     }
-    /* 定义滚动的动画 */
     @keyframes marquee { 
-        0% { transform: translateX(100vw); } /* 从屏幕最右侧开始 */
-        100% { transform: translateX(-100%); } /* 跑到自己最左侧 */
+        0% { transform: translateX(100vw); } 
+        100% { transform: translateX(-100%); } 
     }
 
     /* 搜索框 */
@@ -93,6 +93,8 @@
     .detail-content { padding: 0 20px 40px 20px; margin-top: -30px; }
     .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; background: #eee; }
     .detail-title { font-size: 24px; font-weight: 900; margin-bottom: 12px; color: #fff; }
+    
+    /* 长篇大论介绍区 */
     .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-bottom: 16px; white-space: pre-wrap; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
     
     /* 网盘链接 */
@@ -105,10 +107,9 @@
 
     <div class="header">
         <div class="title">随心所欲游戏库</div>
-        <div class="subtitle" id="stats">0 部作品</div>
+        <div class="subtitle" id="stats">1 部作品</div>
     </div>
 
-    <!-- 跑马灯，字可以在这里改 -->
     <div class="marquee-container">
         <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
     </div>
@@ -122,7 +123,6 @@
 
     <div class="grid" id="game-grid"></div>
 
-    <!-- 详情页 -->
     <div class="detail-page" id="detail-page">
         <div class="detail-header">
             <div class="back-btn" onclick="closeDetail()">←</div>
@@ -139,21 +139,20 @@
     </div>
 
 <script>
-    // 暂时用假数据测试界面
+    // ==========================================
+    // 👇 这是给你填好真实数据的列表 👇
+    // ==========================================
     var games = [
         { 
-            img: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=600&auto=format&fit=crop", 
-            title: "测试游戏1", 
-            content: "这是测试介绍。", 
-            link: "https://pan.baidu.com/s/1abcdefg" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=600&auto=format&fit=crop", 
-            title: "测试游戏2", 
-            content: "这是测试介绍。", 
-            link: "https://pan.quark.cn/s/123456789" 
+            // 你的二次元封面图
+            img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", 
+            title: "安卓纯白禁区单机版", 
+            content: "这里是《安卓纯白禁区单机版》的游戏介绍。\n\n你可以把这个游戏的说明、解压密码（5959）或者注意事项写在这里。", 
+            // 你的迅雷网盘真实链接
+            link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#" 
         }
     ];
+    // ==========================================
     
     function updateStats() {
         document.getElementById("stats").innerText = games.length + " 部作品";
@@ -204,9 +203,6 @@
 
     renderGrid(games);
 </script>
-
-<!-- 终极防底标遮罩 -->
-<div style="position: fixed; bottom: 0; left: 0; width: 100%; height: 60px; background-color: #1a1a2e; z-index: 2147483647;"></div>
 
 </body>
 </html>
