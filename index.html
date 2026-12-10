@@ -239,16 +239,10 @@ z-index: 70;
     </div>
 
 <script>
-    function getToday(){
-  let d = new Date();
-  let y = d.getFullYear();
-  let m = String(d.getMonth()+1).padStart(2,'0');
-  let day = String(d.getDate()).padStart(2,'0');
-  let h = String(d.getHours()).padStart(2,'0');
-  let mi = String(d.getMinutes()).padStart(2,'0');
-  let s = String(d.getSeconds()).padStart(2,'0');
-  return `${y}-${m}-${day} ${h}:${mi}:${s}`;
-}
+    function getToday() {
+        var d = new Date();
+        return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+    }
 
     var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演", "SLG", "RPG", "视觉小说", "单机", "asmr", "同人", "ACT", "柚子社", "海豹社", "竹子社"];
 
