@@ -12,8 +12,12 @@
         background-image: radial-gradient(circle at top, #2a2a4a, #1a1a2e 80%);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
         min-height: 100vh; 
-        padding-bottom: calc(80px + env(safe-area-inset-bottom));
         color: #111; 
+    }
+    .main-wrap {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
     }
     
     .header { 
@@ -49,7 +53,6 @@
     .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
     .clear-btn { display: none; color: #999; font-size: 18px; cursor: pointer; padding: 0 5px; }
     
-    /* 标签容器：自动换行，取消横向滚动 */
     .tags-container { 
         display: flex; 
         gap: 6px; 
@@ -57,7 +60,6 @@
         flex-wrap: wrap;
         overflow-x: visible;
     }
-    /* 标签：缩小字体+缩小内边距 */
     .tag-btn { 
         padding: 4px 10px; 
         background: rgba(255,255,255,0.15); 
@@ -73,7 +75,7 @@
     .tag-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
     .tag-btn:active { transform: scale(0.96); }
     
-    .game-container { padding: 0 20px; transition: all 0.3s; }
+    .game-container { padding: 0 20px; transition: all 0.3s; flex-grow: 1; }
     
     .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-mode .card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); cursor: pointer; }
@@ -97,13 +99,11 @@
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
 
     .pagination { 
-        position: fixed; bottom: 0; left: 0; width: 100%; 
         background: rgba(26, 26, 46, 0.95); backdrop-filter: blur(10px);
         border-top: 1px solid rgba(255,255,255,0.1);
         display: none;
         justify-content: center; align-items: center; gap: 20px; 
         padding: 15px 20px calc(15px + env(safe-area-inset-bottom)); 
-        z-index: 90;
     }
     .page-btn { 
         background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.2); 
@@ -133,7 +133,7 @@
 </style>
 </head>
 <body>
-
+<div class="main-wrap">
     <div class="header">
         <div>
             <div class="title">随心所欲游戏库</div>
@@ -174,6 +174,7 @@
         <span class="page-info" id="page-info">第 1 / 1 页</span>
         <button class="page-btn" id="next-btn" onclick="changePage(1)">下一页</button>
     </div>
+</div>
 
     <div class="detail-page" id="detail-page">
         <div class="detail-header"><div class="back-btn" onclick="history.back()">←</div></div>
@@ -200,7 +201,6 @@
 
     var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演", "SLG", "RPG", "视觉小说", "单机", "asmr", "同人", "ACT", "柚子社", "海豹社", "竹子社"];
 
-    // ========== 重点：这里全部替换成你【完整不带省略号】的链接 ==========
     var games = [
         { 
             img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", 
@@ -243,7 +243,7 @@
             link: "https://pan.baidu.com/这里放完整链接" 
         },
         { 
-            img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400&auto=format&fit=crop", 
+            img: "https://images.unsplash.com/photo-1550745165-9bc0b352726f?q=80&w=400&auto=format&fit=crop", 
             title: "测试游戏6", 
             date: getToday(), 
             tags: ["视觉小说"], 
@@ -396,16 +396,13 @@
     var pageSize = 10;
     var filteredGames = [...games];
 
-    // 切换视图（合并后的按钮）
     function toggleView(){
         if(currentView === 'grid'){
             currentView = 'list';
             document.getElementById("btn-toggle-view").innerText = "☰";
-            document.getElementById("btn-toggle-view").classList.add("active");
         }else{
             currentView = 'grid';
             document.getElementById("btn-toggle-view").innerText = "田";
-            document.getElementById("btn-toggle-view").classList.add("active");
         }
         var container = document.getElementById("game-container");
         if(currentView === 'grid') {
