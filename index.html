@@ -485,7 +485,19 @@
     }
 
     window.addEventListener("popstate", function() {
+    var previewLayer = document.getElementById("image-preview-layer");
+    
+    if (previewLayer.style.display === "flex") {
+        previewLayer.style.display = "none";
+        document.body.style.overflow = ""; 
+        history.pushState({page: "detail"}, "", "#detail");
+    } else {
         document.getElementById("detail-page").style.display = "none";
+        document.body.style.overflow = "";
+        document.body.classList.remove("detail-open");
+        currentDetailGame = null;
+    }
+});
         document.body.style.overflow = "";
         document.body.classList.remove("detail-open");
         currentDetailGame = null;
