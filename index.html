@@ -207,447 +207,456 @@
 
 <script>
     function getToday() {
-        var d = new Date();
-        return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+}
+
+var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演", "SLG", "RPG", "视觉小说", "单机", "asmr", "同人", "ACT", "柚子社", "海豹社", "竹子社"];
+
+var games = [
+    { 
+        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", 
+        title: "[安卓]尘白禁区单机版", 
+        date: getToday(), 
+        tags: ["二游", "单机"], 
+        content: "尘白禁区单机版 安卓直装 最新版本暖风拂境\n包含之前所有版本 全皮肤 纯本地运行 免联网 全角色 武器 外观直接开放\n不用肝不用抽 内置管理工具 无限资源 live2D\n免root 下载解压即玩，免虚拟机\n亲测有效（手机预留最低40G空间）", 
+        link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop", 
+        title: "[安卓]交错战线单机版", 
+        date: getToday(), 
+        tags: ["二游", "单机"], 
+        content: "交错战线单机版 安卓直装 全皮肤 纯本地运行 免联网 全角色直接开放\n不用肝不用抽 内置管理工具 无限资源 live2D\n下载解压即玩\n亲测有效（手机预留最低15G空间）", 
+        link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏3", 
+        date: getToday(), 
+        tags: ["角色扮演"], 
+        content: "介绍", 
+        link: "https://pan.quark.cn/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏4", 
+        date: getToday(), 
+        tags: ["SLG"], 
+        content: "介绍", 
+        link: "https://pan.quark.cn/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏5", 
+        date: getToday(), 
+        tags: ["RPG"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1550745165-9bc0b352726f?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏6", 
+        date: getToday(), 
+        tags: ["视觉小说"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏7", 
+        date: getToday(), 
+        tags: ["单机"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏8", 
+        date: getToday(), 
+        tags: ["ACT"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏9", 
+        date: getToday(), 
+        tags: ["柚子社"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1559363126-7f8b3de69312?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏10", 
+        date: getToday(), 
+        tags: ["同人"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏11", 
+        date: getToday(), 
+        tags: ["NTR"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏12", 
+        date: getToday(), 
+        tags: ["asmr"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1563207153-f403bf289096?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏13", 
+        date: getToday(), 
+        tags: ["海豹社"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏14", 
+        date: getToday(), 
+        tags: ["竹子社"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏15", 
+        date: getToday(), 
+        tags: ["二游"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏16", 
+        date: getToday(), 
+        tags: ["动作"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏17", 
+        date: getToday(), 
+        tags: ["角色扮演"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏18", 
+        date: getToday(), 
+        tags: ["SLG"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏19", 
+        date: getToday(), 
+        tags: ["RPG"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏20", 
+        date: getToday(), 
+        tags: ["视觉小说"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1527613426441-4da678582568?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏21", 
+        date: getToday(), 
+        tags: ["单机"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏22", 
+        date: getToday(), 
+        tags: ["ACT"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+    { 
+        img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=400&auto=format&fit=crop", 
+        title: "测试游戏23", 
+        date: getToday(), 
+        tags: ["NTR"], 
+        content: "介绍", 
+        link: "https://pan.baidu.com/这里放完整链接" 
+    },
+];
+
+var currentView = 'grid';
+var currentTag = '全部';
+var currentPage = 1;
+var pageSize = 10;
+var filteredGames = [...games];
+
+function pushPageState(){
+    history.pushState({
+        type:"list",
+        page:currentPage,
+        tag:currentTag,
+        keyword:document.getElementById("search-input").value
+    },"");
+}
+
+function goHome(){
+    currentPage = 1;
+    pushPageState();
+    renderGrid();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpPageKey(e){
+    if(e.key !== "Enter") return;
+    const input = document.getElementById("jumpInput");
+    const val = parseInt(input.value);
+    const totalPage = Math.ceil(filteredGames.length / pageSize);
+    if(!Number.isInteger(val) || val < 1 || val > totalPage){
+        alert("超出页码范围");
+        return;
     }
+    currentPage = val;
+    pushPageState();
+    renderGrid();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    input.value = "";
+}
 
-    var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演", "SLG", "RPG", "视觉小说", "单机", "asmr", "同人", "ACT", "柚子社", "海豹社", "竹子社"];
-
-    var games = [
-        { 
-            img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg", 
-            title: "[安卓]尘白禁区单机版", 
-            date: getToday(), 
-            tags: ["二游", "单机"], 
-            content: "尘白禁区单机版 安卓直装 最新版本暖风拂境\n包含之前所有版本 全皮肤 纯本地运行 免联网 全角色 武器 外观直接开放\n不用肝不用抽 内置管理工具 无限资源 live2D\n免root 下载解压即玩，免虚拟机\n亲测有效（手机预留最低40G空间）", 
-            link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop", 
-            title: "[安卓]交错战线单机版", 
-            date: getToday(), 
-            tags: ["二游", "单机"], 
-            content: "交错战线单机版 安卓直装 全皮肤 纯本地运行 免联网 全角色直接开放\n不用肝不用抽 内置管理工具 无限资源 live2D\n下载解压即玩\n亲测有效（手机预留最低15G空间）", 
-            link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏3", 
-            date: getToday(), 
-            tags: ["角色扮演"], 
-            content: "介绍", 
-            link: "https://pan.quark.cn/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏4", 
-            date: getToday(), 
-            tags: ["SLG"], 
-            content: "介绍", 
-            link: "https://pan.quark.cn/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏5", 
-            date: getToday(), 
-            tags: ["RPG"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1550745165-9bc0b352726f?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏6", 
-            date: getToday(), 
-            tags: ["视觉小说"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏7", 
-            date: getToday(), 
-            tags: ["单机"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏8", 
-            date: getToday(), 
-            tags: ["ACT"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏9", 
-            date: getToday(), 
-            tags: ["柚子社"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1559363126-7f8b3de69312?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏10", 
-            date: getToday(), 
-            tags: ["同人"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏11", 
-            date: getToday(), 
-            tags: ["NTR"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏12", 
-            date: getToday(), 
-            tags: ["asmr"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1563207153-f403bf289096?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏13", 
-            date: getToday(), 
-            tags: ["海豹社"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏14", 
-            date: getToday(), 
-            tags: ["竹子社"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏15", 
-            date: getToday(), 
-            tags: ["二游"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏16", 
-            date: getToday(), 
-            tags: ["动作"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏17", 
-            date: getToday(), 
-            tags: ["角色扮演"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏18", 
-            date: getToday(), 
-            tags: ["SLG"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏19", 
-            date: getToday(), 
-            tags: ["RPG"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏20", 
-            date: getToday(), 
-            tags: ["视觉小说"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1527613426441-4da678582568?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏21", 
-            date: getToday(), 
-            tags: ["单机"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏22", 
-            date: getToday(), 
-            tags: ["ACT"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-        { 
-            img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=400&auto=format&fit=crop", 
-            title: "测试游戏23", 
-            date: getToday(), 
-            tags: ["NTR"], 
-            content: "介绍", 
-            link: "https://pan.baidu.com/这里放完整链接" 
-        },
-
-
-    ];
-    
-    var currentView = 'grid';
-    var currentTag = '全部';
-    var currentPage = 1;
-    var pageSize = 10;
-    var filteredGames = [...games];
-
-    function pushPageState(){
-        history.pushState({
-            type:"list",
-            page:currentPage,
-            tag:currentTag,
-            keyword:document.getElementById("search-input").value
-        },"");
+function toggleView(){
+    if(currentView === 'grid'){
+        currentView = 'list';
+        document.getElementById("btn-toggle-view").innerText = "☰";
+    }else{
+        currentView = 'grid';
+        document.getElementById("btn-toggle-view").innerText = "田";
     }
-
-    function goHome(){
-        currentPage = 1;
-        pushPageState();
-        renderGrid();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    var container = document.getElementById("game-container");
+    if(currentView === 'grid') {
+        container.className = "game-container grid-mode";
+    } else {
+        container.className = "game-container list-mode";
     }
+    renderGrid();
+}
 
-    function jumpPageKey(e){
-        if(e.key !== "Enter") return;
-        const input = document.getElementById("jumpInput");
-        const val = parseInt(input.value);
-        const totalPage = Math.ceil(filteredGames.length / pageSize);
-        if(!Number.isInteger(val) || val < 1 || val > totalPage){
-            alert("超出页码范围");
-            return;
-        }
-        currentPage = val;
-        pushPageState();
-        renderGrid();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        input.value = "";
+function toggleSearch() {
+    var box = document.getElementById("search-container");
+    var input = document.getElementById("search-input");
+    if (box.style.display === "block") {
+        box.style.display = "none";
+        clearSearch();
+    } else {
+        box.style.display = "block";
+        input.focus();
     }
+}
 
-    function toggleView(){
-        if(currentView === 'grid'){
-            currentView = 'list';
-            document.getElementById("btn-toggle-view").innerText = "☰";
-        }else{
-            currentView = 'grid';
-            document.getElementById("btn-toggle-view").innerText = "田";
-        }
-        var container = document.getElementById("game-container");
-        if(currentView === 'grid') {
-            container.className = "game-container grid-mode";
-        } else {
-            container.className = "game-container list-mode";
-        }
-        renderGrid();
-    }
-
-    function toggleSearch() {
-        var box = document.getElementById("search-container");
-        var input = document.getElementById("search-input");
-        if (box.style.display === "block") {
-            box.style.display = "none";
-            clearSearch();
-        } else {
-            box.style.display = "block";
-            input.focus();
-        }
-    }
-
-    function onSearchInput() {
-        var val = document.getElementById("search-input").value;
-        document.getElementById("clear-btn").style.display = val.length > 0 ? "block" : "none";
-        currentPage = 1;
-        filterGames();
-        renderGrid();
-    }
-
-    function clearSearch() {
-        document.getElementById("search-input").value = "";
-        document.getElementById("clear-btn").style.display = "none";
-        currentPage = 1;
-        filterGames();
-        renderGrid();
-    }
-
-    function renderTags() {
-        var container = document.getElementById("tags-container");
-        container.innerHTML = "";
-        allCategories.forEach(function(tag) {
-            var div = document.createElement("div");
-            div.className = "tag-btn" + (currentTag === tag ? " active" : "");
-            div.innerText = tag;
-            div.onclick = function() { 
-                currentTag = tag; 
-                currentPage = 1;
-                renderTags(); 
-                filterGames();
-                renderGrid(); 
-            };
-            container.appendChild(div);
-        });
-    }
-
-    function updateStats() {
-        document.getElementById("stats").innerText = filteredGames.length + " 部作品";
-    }
-
-    function filterGames() {
-        var keyword = document.getElementById("search-input").value.toLowerCase();
-        filteredGames = games.filter(function(g) { 
-            var matchKeyword = g.title.toLowerCase().includes(keyword);
-            var matchTag = (currentTag === "全部") || (g.tags && g.tags.includes(currentTag));
-            return matchKeyword && matchTag;
-        });
-        updateStats();
-    }
-
-    function renderGrid() {
-        var container = document.getElementById("game-container");
-        container.innerHTML = "";
-        
-        if(filteredGames.length === 0) {
-            container.innerHTML = `<div class="empty-state"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div>没有找到符合条件的游戏</div></div>`;
-            document.getElementById("pagination").style.display = "none";
-            return;
-        }
-        
-        var totalPage = Math.ceil(filteredGames.length / pageSize);
-        if(currentPage > totalPage) currentPage = totalPage;
-        if(currentPage < 1) currentPage = 1;
-
-        var start = (currentPage - 1) * pageSize;
-        var end = start + pageSize;
-        var pageData = filteredGames.slice(start, end);
-        
-        pageData.forEach(function(item) {
-            var div = document.createElement("div");
-            div.className = "card";
-            div.onclick = function() { openDetail(item); };
-            
-            if(currentView === "grid"){
-                div.innerHTML = `
-                    <div class="img-wrap">
-                        <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
-                    </div>
-                    <div class="card-info">
-                        <div class="card-title">${item.title}</div>
-                        <div class="card-date">${item.date}</div>
-                    </div>
-                `;
-            }else{
-                div.innerHTML = `
-                    <div class="img-wrap">
-                        <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
-                    </div>
-                    <div class="card-info">
-                        <div class="card-title">${item.title}</div>
-                        <div class="card-date">${item.date}</div>
-                    </div>
-                `;
-            }
-            container.appendChild(div);
-        });
-        
-        if(totalPage > 1){
-            document.getElementById("pagination").style.display = "flex";
-            document.getElementById("page-info").innerText = "第 " + currentPage + " / " + totalPage + " 页";
-            document.getElementById("prev-btn").disabled = (currentPage === 1);
-            document.getElementById("next-btn").disabled = (currentPage === totalPage);
-        }else{
-            document.getElementById("pagination").style.display = "none";
-        }
-    }
-
-    function changePage(direction) {
-        currentPage += direction;
-        pushPageState();
-        renderGrid();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openDetail(game) {
-        document.getElementById("detail-img").src = game.img;
-        document.getElementById("detail-title").innerText = game.title;
-        document.getElementById("detail-date").innerText = game.date || ""; 
-        
-        var tagWrap = document.getElementById("detail-tags");
-        tagWrap.innerHTML = "";
-        if (game.tags && game.tags.length > 0) {
-            game.tags.forEach(function(t) {
-                var span = document.createElement("span");
-                span.className = "detail-tag";
-                span.innerText = t;
-                tagWrap.appendChild(span);
-            });
-        }
-        
-        document.getElementById("detail-text").innerHTML = game.content.replace(/\n/g, '<br>');
-
-        const linkCard = document.getElementById("link-card");
-        const linkTextEl = document.getElementById("link-url");
-        const url = game.link;
-        linkTextEl.innerText = url;
-
-        linkCard.onclick = async function () {
-            try {
-                const opened = window.open(url, "_blank");
-                if (!opened) throw new Error("拦截");
-            } catch (e) {
-                try {
-                    await navigator.clipboard.writeText(url);
-                    alert("✅ 链接已复制，请打开网盘APP粘贴访问");
-                } catch {
-                    alert("❌ 复制失败，请手动复制：\n" + url);
-                }
-            }
-        };
-        
-        var page = document.getElementById("detail-page");
-        page.style.display = "block";
-        page.scrollTop = 0;
-        document.body.style.overflow = "hidden";
-        history.pushState({type:"detail"}, "", "#detail");
-    }
-
-    window.addEventListener("popstate", function(e) {
-        if(!e.state){
-            return;
-        }
-        if(e.state.type === "detail"){
-            document.getElementById("detail-page").style.display = "none";
-            document.body.style.overflow = "";
-        }else if(e.state.type === "list"){
-            currentPage = e.state.page;
-            currentTag = e.state.tag;
-            document.getElementById("search-input").value = e.state.keyword;
-            document.getElementById("clear-btn").style.display = e.state.keyword ? "block" : "none";
-            renderTags();
-            filterGames();
-            renderGrid();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    });
-
-    renderTags();
+function onSearchInput() {
+    var val = document.getElementById("search-input").value;
+    document.getElementById("clear-btn").style.display = val.length > 0 ? "block" : "none";
+    currentPage = 1;
     filterGames();
     renderGrid();
-</script>
+}
 
-</body>
-</html>
+function clearSearch() {
+    document.getElementById("search-input").value = "";
+    document.getElementById("clear-btn").style.display = "none";
+    currentPage = 1;
+    filterGames();
+    renderGrid();
+}
+
+function renderTags() {
+    var container = document.getElementById("tags-container");
+    container.innerHTML = "";
+    allCategories.forEach(function(tag) {
+        var div = document.createElement("div");
+        div.className = "tag-btn" + (currentTag === tag ? " active" : "");
+        div.innerText = tag;
+        div.onclick = function() { 
+            currentTag = tag; 
+            currentPage = 1;
+            renderTags(); 
+            filterGames();
+            renderGrid(); 
+        };
+        container.appendChild(div);
+    });
+}
+
+function updateStats() {
+    document.getElementById("stats").innerText = filteredGames.length + " 部作品";
+}
+
+function filterGames() {
+    var keyword = document.getElementById("search-input").value.toLowerCase();
+    filteredGames = games.filter(function(g) { 
+        var matchKeyword = g.title.toLowerCase().includes(keyword);
+        var matchTag = (currentTag === "全部") || (g.tags && g.tags.includes(currentTag));
+        return matchKeyword && matchTag;
+    });
+    updateStats();
+}
+
+function renderGrid() {
+    var container = document.getElementById("game-container");
+    container.innerHTML = "";
+    
+    if(filteredGames.length === 0) {
+        container.innerHTML = `<div class="empty-state"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div>没有找到符合条件的游戏</div></div>`;
+        document.getElementById("pagination").style.display = "none";
+        return;
+    }
+    
+    var totalPage = Math.ceil(filteredGames.length / pageSize);
+    if(currentPage > totalPage) currentPage = totalPage;
+    if(currentPage < 1) currentPage = 1;
+
+    var start = (currentPage - 1) * pageSize;
+    var end = start + pageSize;
+    var pageData = filteredGames.slice(start, end);
+    
+    pageData.forEach(function(item) {
+        var div = document.createElement("div");
+        div.className = "card";
+        div.onclick = function() { openDetail(item); };
+        
+        if(currentView === "grid"){
+            div.innerHTML = `
+                <div class="img-wrap">
+                    <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
+                </div>
+                <div class="card-info">
+                    <div class="card-title">${item.title}</div>
+                    <div class="card-date">${item.date}</div>
+                </div>
+            `;
+        }else{
+            div.innerHTML = `
+                <div class="img-wrap">
+                    <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'">
+                </div>
+                <div class="card-info">
+                    <div class="card-title">${item.title}</div>
+                    <div class="card-date">${item.date}</div>
+                </div>
+            `;
+        }
+        container.appendChild(div);
+    });
+    
+    if(totalPage > 1){
+        document.getElementById("pagination").style.display = "flex";
+        document.getElementById("page-info").innerText = "第 " + currentPage + " / " + totalPage + " 页";
+        document.getElementById("prev-btn").disabled = (currentPage === 1);
+        document.getElementById("next-btn").disabled = (currentPage === totalPage);
+    }else{
+        document.getElementById("pagination").style.display = "none";
+    }
+}
+
+function changePage(direction) {
+    currentPage += direction;
+    pushPageState();
+    renderGrid();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openDetail(game) {
+    document.getElementById("detail-img").src = game.img;
+    document.getElementById("detail-title").innerText = game.title;
+    document.getElementById("detail-date").innerText = game.date || ""; 
+    
+    var tagWrap = document.getElementById("detail-tags");
+    tagWrap.innerHTML = "";
+    if (game.tags && game.tags.length > 0) {
+        game.tags.forEach(function(t) {
+            var span = document.createElement("span");
+            span.className = "detail-tag";
+            span.innerText = t;
+            tagWrap.appendChild(span);
+        });
+    }
+    
+    document.getElementById("detail-text").innerHTML = game.content.replace(/\n/g, '<br>');
+
+    const linkCard = document.getElementById("link-card");
+    const linkTextEl = document.getElementById("link-url");
+    const url = game.link;
+    linkTextEl.innerText = url;
+
+    linkCard.onclick = async function () {
+        try {
+            const opened = window.open(url, "_blank");
+            if (!opened) throw new Error("拦截");
+        } catch (e) {
+            try {
+                await navigator.clipboard.writeText(url);
+                alert("✅ 链接已复制，请打开网盘APP粘贴访问");
+            } catch {
+                alert("❌ 复制失败，请手动复制：\n" + url);
+            }
+        }
+    };
+    
+    var page = document.getElementById("detail-page");
+    page.style.display = "block";
+    page.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    history.pushState({type:"detail"}, "", "#detail");
+}
+
+window.addEventListener("popstate", function(e) {
+    // 如果没有 state，默认回到首页列表
+    if(!e.state){
+        currentPage = 1;
+        currentTag = "全部";
+        document.getElementById("search-input").value = "";
+        document.getElementById("clear-btn").style.display = "none";
+        renderTags();
+        filterGames();
+        renderGrid();
+        return;
+    }
+    if(e.state.type === "detail"){
+        document.getElementById("detail-page").style.display = "none";
+        document.body.style.overflow = "";
+    }else if(e.state.type === "list"){
+        currentPage = e.state.page;
+        currentTag = e.state.tag;
+        document.getElementById("search-input").value = e.state.keyword;
+        document.getElementById("clear-btn").style.display = e.state.keyword ? "block" : "none";
+        renderTags();
+        filterGames();
+        renderGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+});
+
+// 页面初始化，压入第一条历史记录，保证后退链正常
+renderTags();
+filterGames();
+renderGrid();
+history.replaceState({
+    type:"list",
+    page:currentPage,
+    tag:currentTag,
+    keyword:""
+},"");
