@@ -115,7 +115,12 @@
     .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px;}
     .list-mode .card-date { font-size: 12px; color: #888; }
 
-    /* 移除卡片滑动误触的缩放 */
+    /* 列表封面禁止长按保存 */
+    .img-wrap img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
 
     .empty-state { grid-column: span 2; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
@@ -427,7 +432,6 @@ title: "测试游戏20",
             title: "测试游戏23",
             date: getToday(),
             tags: ["NTR"],
-            content: "介绍",
 link: "https://pan.baidu.com/这里放完整链接"
         }
     ];
