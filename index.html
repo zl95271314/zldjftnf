@@ -763,5 +763,15 @@ return;
     toggleTagDisplay();
 </script>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log("SW 注册成功", r))
+      .catch(err => console.error("SW 注册失败", err));
+  })
+}
+</script>
+
 </body>
 </html>
