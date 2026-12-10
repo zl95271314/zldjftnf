@@ -55,7 +55,7 @@ width:17px;
         stroke:currentColor;
     }
 
-    .marquee-container { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 18px; margin: 0 20px 12px 20px; padding: 10px 0; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .marquee-container { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 18px; margin: 12px 20px 0 20px; padding: 10px 0; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
     .marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ffdd57; font-size: 14px; }
     @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
@@ -175,8 +175,13 @@ z-index: 70;
 </head>
 <body>
 
-    <!-- 顶部吸顶栏：标题 + 搜索（滚动时吸顶） -->
+    <!-- 顶部吸顶栏：标题 + 搜索 + 跑马灯，整块一起吸顶 -->
     <div class="top-sticky" id="topSticky">
+        <!-- 跑马灯放在最上方 -->
+        <div class="marquee-container">
+            <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
+        </div>
+
         <div class="header">
             <div>
                 <div class="title">随心所欲游戏库</div>
@@ -202,10 +207,6 @@ z-index: 70;
                 <input type="text" id="search-input" placeholder="搜索游戏..." oninput="onSearchInput()">
                 <span class="clear-btn" id="clear-btn" onclick="clearSearch()">✖</span>
             </div>
-        </div>
-
-        <div class="marquee-container">
-            <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
         </div>
     </div>
 
