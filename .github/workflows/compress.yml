@@ -13,7 +13,7 @@ jobs:
       
       - name: Install WebP tools
         run: sudo apt-get update && sudo apt-get install -y webp
-        
+      
       - name: Convert Images to WebP and Remove Originals
         run: |
           find . -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) ! -path "./.git/*" | while read -r file; do
@@ -21,7 +21,7 @@ jobs:
             cwebp -q 80 "$file" -o "${file%.*}.webp"
             rm "$file"
           done
-          
+      
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
