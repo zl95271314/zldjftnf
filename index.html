@@ -77,6 +77,7 @@
         gap: 6px;
         padding: 12px 20px 15px 20px;
         flex-wrap: wrap;
+        transition: display 0.2s;
     }
     .tag-btn {
         padding: 5px 11px;
@@ -541,6 +542,7 @@ link: "https://pan.baidu.com/这里放完整链接"
         renderFavBtn();
         filterGames();
         renderGrid();
+        toggleTagDisplay();
     }
     function renderFavBtn(){
         if(!currentDetailGame) return;
@@ -552,12 +554,31 @@ link: "https://pan.baidu.com/这里放完整链接"
         }
     }
 
-    // 分享：复制标题+链接
-    function shareGame(game){
-        var text = game.title + "\n" + game.link;
-        navigator.clipboard.writeText(text).then(()=>{
-            alert("✅ 已复制标题+链接，可以分享");
-        }).catch(()=>alert("❌ 复制失败"));
+    // 控制标签显示：首页显示，收藏页隐藏
+    function toggleTagDisplay(){
+        const tagWrap = document.getElementById("tags-container");
+        if(displayMode === "fav"){
+            tagWrap.style.display = "none";
+        }else{
+            tagWrap.style.display = "flex";
+        }
+    }
+
+    // 分享：优先系统分享，传网盘链接，失败兜底复制
+    async function shareGame(game){
+        const shareData = {
+            title: game.title,
+            url: game.link
+        };
+        try {
+            await navigator.share(shareData);
+        } catch (err) {
+            // 系统分享不支持，兜底复制
+            const text = game.title + "\n" + game.link;
+            navigator.clipboard.writeText(text).then(()=>{
+                alert("✅ 分享面板不可用，已复制标题+链接");
+            }).catch(()=>alert("❌ 复制失败"));
+        }
     }
 
     // 滚动防抖函数
@@ -745,6 +766,7 @@ return;
             el.classList.add("active");
             filterGames();
             renderGrid();
+            toggleTagDisplay();
         }
     });
     document.getElementById("btn-scroll-top").onclick = ()=>{
@@ -766,6 +788,7 @@ return;
     renderTags();
     filterGames();
     renderGrid();
+    toggleTagDisplay();
 </script>
 
 </body>
