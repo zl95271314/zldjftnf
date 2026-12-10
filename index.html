@@ -127,7 +127,7 @@
     .empty-state { grid-column: span 2; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
 
-    /* 详情页操作按钮：收藏+分享，图标在上文字在下，居中 */
+    /* 详情页操作按钮：只保留收藏 */
     .detail-action-row {
         display: flex;
         justify-content: center;
@@ -245,23 +245,13 @@
             </div>
             <div class="detail-tags" id="detail-tags"></div>
             <div id="detail-text" class="detail-text"></div>
-            <!-- 收藏、分享按钮居中 -->
+            <!-- 只保留收藏按钮 -->
             <div class="detail-action-row">
                 <div class="detail-action-btn" id="btn-fav">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                     </svg>
                     <span>收藏</span>
-                </div>
-                <div class="detail-action-btn" id="btn-share">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="18" cy="5" r="3"></circle>
-                        <circle cx="6" cy="12" r="3"></circle>
-                        <circle cx="18" cy="19" r="3"></circle>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                    </svg>
-                    <span>分享</span>
                 </div>
             </div>
             <div class="link-card" id="link-card">
@@ -564,50 +554,6 @@ link: "https://pan.baidu.com/这里放完整链接"
         }
     }
 
-    // 分享：优先系统分享，传网盘链接，失败兜底复制
-    async function shareGame(game) {
-  const shareText = game.title + "\n" + game.link;
-  // 优先尝试系统分享
-  try {
-    if (navigator.share) {
-      await navigator.share({
-        title: game.title,
-        text: shareText,
-        url: game.link
-      });
-      return;
-    }
-  } catch (err) {
-    // 用户主动取消分享，安静退出
-    if (err.name === "AbortError") return;
-  }
-
-  let copyOk = false;
-  // 现代剪贴板API
-  try {
-    await navigator.clipboard.writeText(shareText);
-    copyOk = true;
-  } catch (e) {
-    // 兼容兜底方案
-    const ta = document.createElement("textarea");
-    ta.value = shareText;
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    copyOk = document.execCommand("copy");
-    ta.remove();
-  }
-
-  if (copyOk) {
-    alert("✅ 已复制标题+链接");
-  } else {
-    alert("❌ 复制失败，可以手动复制页面上的链接");
-  }
-}
-
     // 滚动防抖函数
     function debounce(fn, delay) {
         let timer;
@@ -757,7 +703,6 @@ return;
         };
         renderFavBtn();
         document.getElementById("btn-fav").onclick = ()=>toggleFav(game.id);
-        document.getElementById("btn-share").onclick = ()=>shareGame(game);
 
         var page = document.getElementById("detail-page");
         page.style.display = "block";
