@@ -545,6 +545,7 @@ return;
     }
 
     function openDetail(game) {
+    setTimeout(()=>window.getSelection()?.removeAllRanges(),30);
         document.getElementById("detail-img").src = game.img;
         document.getElementById("detail-title").innerHTML = "<span>" + game.title + "</span>";
         document.getElementById("detail-date").innerHTML = "<span>" + (game.date || "") + "</span>";
