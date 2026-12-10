@@ -1,0 +1,28 @@
+name: Convert to WebP and Delete Originals
+on:
+  push:
+    paths:
+      - '**.jpg'
+      - '**.jpeg'
+      - '**.png'
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install WebP tools
+        run: sudo apt-get update && sudo apt-get install -y webp
+        
+      - name: Convert Images to WebP and Remove Originals
+        run: |
+          find . -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) ! -path "./.git/*" | while read -r file; do
+            echo "正在转换: $file"
+            cwebp -q 80 "$file" -o "${file%.*}.webp"
+            rm "$file"
+          done
+          
+      - name: Commit changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Auto convert images to WebP and delete originals"
