@@ -212,7 +212,7 @@
         </div>
     </div>
 
-    <!-- 全屏图片预览层 (已去掉 onclick 避免手势冲突) -->
+    <!-- 全屏图片预览层 -->
     <div id="image-preview-layer">
         <img id="preview-img" src="" alt="预览">
     </div>
@@ -473,7 +473,11 @@
         page.scrollTop = 0;
         document.body.style.overflow = "hidden";
         document.body.classList.add("detail-open");
-        history.pushState({page: "detail"}, "", "#detail");
+        
+        // 打开详情页时，记录历史
+        if (location.hash !== "#detail") {
+            history.pushState({page: "detail"}, "", "#detail");
+        }
     }
 
     function closeDetail() {
@@ -481,26 +485,135 @@
         document.body.style.overflow = "";
         document.body.classList.remove("detail-open");
         currentDetailGame = null;
-        if (location.hash === "#detail") { history.back(); }
+        
+        // 如果图片开着，连退两步；如果在详情页，退一步
+        if (location.hash === "#image") {
+            history.go(-2);
+        } else if (location.hash === "#detail") {
+            history.back();
+        }
     }
 
-    window.addEventListener("popstate", function() {
+    // === 详情页图片放大预览（支持双指缩放、单指拖动、双击缩放） ===
+    var previewImg = document.getElementById("preview-img");
     var previewLayer = document.getElementById("image-preview-layer");
     
-    if (previewLayer.style.display === "flex") {
+    var currentScale = 1;
+    var startScale = 1; // <--- 修复双指乱动的关键变量
+    var startDist = 0;
+    var startX = 0, startY = 0;
+    var translateX = 0, translateY = 0;
+    
+    var lastTapTime = 0;
+    var lastTapX = 0, lastTapY = 0;
+    var doubleTapTimer = null;
+
+    function showDetailPreview() {
+        var imgSrc = document.getElementById("detail-img").src;
+        if(!imgSrc) return;
+        previewImg.src = imgSrc;
+        previewLayer.style.display = "flex";
+        
+        currentScale = 1;
+        translateX = 0; translateY = 0;
+        previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+        
+        // 打开图片时，再塞入一个历史记录
+        history.pushState({ page: "image" }, "", "#image");
+    }
+
+    function closeDetailPreview() {
         previewLayer.style.display = "none";
         document.body.style.overflow = ""; 
-        history.pushState({page: "detail"}, "", "#detail");
-    } else {
-        document.getElementById("detail-page").style.display = "none";
-        document.body.style.overflow = "";
-        document.body.classList.remove("detail-open");
-        currentDetailGame = null;
+        
+        // 点黑边关闭时，退回上一步（即退回详情页）
+        if (location.hash === "#image") {
+            history.back();
+        }
     }
-});
-        document.body.style.overflow = "";
-        document.body.classList.remove("detail-open");
-        currentDetailGame = null;
+
+    previewLayer.addEventListener('touchstart', function(e) {
+        if (e.touches.length === 2) {
+            startDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+            startScale = currentScale; // 记住按下的倍数
+        } else if (e.touches.length === 1 && currentScale > 1) {
+            startX = e.touches[0].pageX - translateX;
+            startY = e.touches[0].pageY - translateY;
+        }
+    }, {passive: false});
+
+    previewLayer.addEventListener('touchmove', function(e) {
+        e.preventDefault(); 
+        if (e.touches.length === 2) {
+            var dist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+            if (startDist > 0) {
+                var tempScale = startScale * (dist / startDist); // 按比例缩放
+                currentScale = Math.max(1, Math.min(4, tempScale));
+                if (currentScale === 1) { translateX = 0; translateY = 0; }
+                previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
+            }
+        } else if (e.touches.length === 1 && currentScale > 1) {
+            translateX = e.touches[0].pageX - startX;
+            translateY = e.touches[0].pageY - startY;
+            previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
+        }
+    }, {passive: false});
+
+    previewLayer.addEventListener('touchend', function(e) {
+        if (e.touches.length < 2) { startDist = 0; }
+        if (e.changedTouches.length === 1) {
+            var currentTime = new Date().getTime();
+            var tapX = e.changedTouches[0].pageX;
+            var tapY = e.changedTouches[0].pageY;
+            var tapLength = currentTime - lastTapTime;
+            
+            if (tapLength < 300 && tapLength > 0 && Math.abs(tapX - lastTapX) < 30 && Math.abs(tapY - lastTapY) < 30) {
+                if (currentScale > 1) {
+                    currentScale = 1; translateX = 0; translateY = 0;
+                    previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+                } else {
+                    currentScale = 2.5;
+                    previewImg.style.transform = `scale(2.5) translate(0px, 0px)`;
+                }
+                lastTapTime = 0;
+                if (doubleTapTimer) { clearTimeout(doubleTapTimer); doubleTapTimer = null; }
+                return;
+            }
+            lastTapTime = currentTime;
+            lastTapX = tapX; lastTapY = tapY;
+            
+            doubleTapTimer = setTimeout(function() {
+                if (currentScale === 1 && e.target.id === 'image-preview-layer') {
+                    closeDetailPreview();
+                }
+                doubleTapTimer = null;
+            }, 300);
+        }
+
+        if (currentScale < 1.1 && !doubleTapTimer) {
+            currentScale = 1; translateX = 0; translateY = 0;
+            previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+        }
+    });
+    // ====================================
+
+    // 处理侧滑/返回键
+    window.addEventListener("popstate", function() {
+        var previewLayer = document.getElementById("image-preview-layer");
+        
+        // 如果当前 hash 是 #detail，说明我们是从 #image 退回来的
+        if (location.hash === "#detail") {
+            if (previewLayer.style.display === "flex") {
+                previewLayer.style.display = "none";
+                document.body.style.overflow = "";
+            }
+        } else {
+            // 退到根目录，关闭详情页
+            document.getElementById("detail-page").style.display = "none";
+            document.body.style.overflow = "";
+            document.body.classList.remove("detail-open");
+            currentDetailGame = null;
+        }
     });
 
     document.querySelectorAll(".nav-item[data-view]").forEach(el=>{
@@ -522,102 +635,6 @@
         else { topSticky.classList.remove("scrolled"); }
     }, 20);
     window.addEventListener("scroll", onScroll, {passive:true});
-
-    
-    // === 详情页图片放大预览（支持双指缩放、单指拖动、双击缩放） ===
-var previewImg = document.getElementById("preview-img");
-var previewLayer = document.getElementById("image-preview-layer");
-
-var currentScale = 1;
-var startScale = 1; // 就是这行！关键修复！
-var startDist = 0;
-var startX = 0, startY = 0;
-var translateX = 0, translateY = 0;
-
-var lastTapTime = 0;
-var lastTapX = 0, lastTapY = 0;
-var doubleTapTimer = null;
-
-function showDetailPreview() {
-    var imgSrc = document.getElementById("detail-img").src;
-    if(!imgSrc) return;
-    previewImg.src = imgSrc;
-    previewLayer.style.display = "flex";
-    
-    currentScale = 1;
-    translateX = 0; translateY = 0;
-    previewImg.style.transform = `scale(1) translate(0px, 0px)`;
-}
-
-function closeDetailPreview() {
-    previewLayer.style.display = "none";
-    document.body.style.overflow = ""; 
-}
-
-previewLayer.addEventListener('touchstart', function(e) {
-    if (e.touches.length === 2) {
-        startDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
-        startScale = currentScale; // 记住按下的当前倍数
-    } else if (e.touches.length === 1 && currentScale > 1) {
-        startX = e.touches[0].pageX - translateX;
-        startY = e.touches[0].pageY - translateY;
-    }
-}, {passive: false});
-
-previewLayer.addEventListener('touchmove', function(e) {
-    e.preventDefault(); 
-    if (e.touches.length === 2) {
-        var dist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
-        if (startDist > 0) {
-            var tempScale = startScale * (dist / startDist);
-            currentScale = Math.max(1, Math.min(4, tempScale));
-            if (currentScale === 1) { translateX = 0; translateY = 0; }
-            previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
-        }
-    } else if (e.touches.length === 1 && currentScale > 1) {
-        translateX = e.touches[0].pageX - startX;
-        translateY = e.touches[0].pageY - startY;
-        previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
-    }
-}, {passive: false});
-
-previewLayer.addEventListener('touchend', function(e) {
-    if (e.touches.length < 2) { startDist = 0; }
-    if (e.changedTouches.length === 1) {
-        var currentTime = new Date().getTime();
-        var tapX = e.changedTouches[0].pageX;
-        var tapY = e.changedTouches[0].pageY;
-        var tapLength = currentTime - lastTapTime;
-        
-        if (tapLength < 300 && tapLength > 0 && Math.abs(tapX - lastTapX) < 30 && Math.abs(tapY - lastTapY) < 30) {
-            if (currentScale > 1) {
-                currentScale = 1; translateX = 0; translateY = 0;
-                previewImg.style.transform = `scale(1) translate(0px, 0px)`;
-            } else {
-                currentScale = 2.5;
-                previewImg.style.transform = `scale(2.5) translate(0px, 0px)`;
-            }
-            lastTapTime = 0;
-            if (doubleTapTimer) { clearTimeout(doubleTapTimer); doubleTapTimer = null; }
-            return;
-        }
-        lastTapTime = currentTime;
-        lastTapX = tapX; lastTapY = tapY;
-        
-        doubleTapTimer = setTimeout(function() {
-            if (currentScale === 1 && e.target.id === 'image-preview-layer') {
-                closeDetailPreview();
-            }
-            doubleTapTimer = null;
-        }, 300);
-    }
-
-    if (currentScale < 1.1 && !doubleTapTimer) {
-        currentScale = 1; translateX = 0; translateY = 0;
-        previewImg.style.transform = `scale(1) translate(0px, 0px)`;
-    }
-});
-// ====================================
 
     renderTags();
     filterGames();
