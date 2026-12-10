@@ -102,17 +102,27 @@
         background: rgba(26, 26, 46, 0.95); backdrop-filter: blur(10px);
         border-top: 1px solid rgba(255,255,255,0.1);
         display: none;
-        justify-content: center; align-items: center; gap: 20px; 
+        flex-wrap: wrap;
+        justify-content: center; align-items: center; gap: 10px; 
         padding: 15px 20px calc(15px + env(safe-area-inset-bottom)); 
     }
     .page-btn { 
         background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.2); 
-        padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer; 
+        padding: 8px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer; 
         transition: all 0.2s;
     }
     .page-btn:active { background: #007aff; border-color: #007aff; }
     .page-btn:disabled { opacity: 0.3; cursor: not-allowed; background: transparent; }
     .page-info { color: #ddd; font-size: 14px; font-weight: 500; }
+    .page-jump-input {
+        width: 70px;
+        padding: 7px 8px;
+        border-radius: 16px;
+        border: none;
+        outline: none;
+        text-align: center;
+        font-size: 14px;
+    }
 
     .detail-page { display: none; position: fixed; inset: 0; background: #1a1a2e; z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
@@ -170,9 +180,11 @@
     <div class="game-container grid-mode" id="game-container"></div>
 
     <div class="pagination" id="pagination">
+        <button class="page-btn" onclick="goHome()">首页</button>
         <button class="page-btn" id="prev-btn" onclick="changePage(-1)">上一页</button>
         <span class="page-info" id="page-info">第 1 / 1 页</span>
         <button class="page-btn" id="next-btn" onclick="changePage(1)">下一页</button>
+        <input class="page-jump-input" id="jumpInput" placeholder="跳页" onkeydown="jumpPageKey(event)">
     </div>
 </div>
 
@@ -396,6 +408,38 @@
     var pageSize = 10;
     var filteredGames = [...games];
 
+    function pushPageState(){
+        history.pushState({
+            type:"list",
+            page:currentPage,
+            tag:currentTag,
+            keyword:document.getElementById("search-input").value
+        },"");
+    }
+
+    function goHome(){
+        currentPage = 1;
+        pushPageState();
+        renderGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpPageKey(e){
+        if(e.key !== "Enter") return;
+        const input = document.getElementById("jumpInput");
+        const val = parseInt(input.value);
+        const totalPage = Math.ceil(filteredGames.length / pageSize);
+        if(!Number.isInteger(val) || val < 1 || val > totalPage){
+            alert("超出页码范围");
+            return;
+        }
+        currentPage = val;
+        pushPageState();
+        renderGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        input.value = "";
+    }
+
     function toggleView(){
         if(currentView === 'grid'){
             currentView = 'list';
@@ -532,6 +576,7 @@
 
     function changePage(direction) {
         currentPage += direction;
+        pushPageState();
         renderGrid();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -577,12 +622,26 @@
         page.style.display = "block";
         page.scrollTop = 0;
         document.body.style.overflow = "hidden";
-        history.pushState({page: "detail"}, "", "#detail");
+        history.pushState({type:"detail"}, "", "#detail");
     }
 
-    window.addEventListener("popstate", function() {
-        document.getElementById("detail-page").style.display = "none";
-        document.body.style.overflow = "";
+    window.addEventListener("popstate", function(e) {
+        if(!e.state){
+            return;
+        }
+        if(e.state.type === "detail"){
+            document.getElementById("detail-page").style.display = "none";
+            document.body.style.overflow = "";
+        }else if(e.state.type === "list"){
+            currentPage = e.state.page;
+            currentTag = e.state.tag;
+            document.getElementById("search-input").value = e.state.keyword;
+            document.getElementById("clear-btn").style.display = e.state.keyword ? "block" : "none";
+            renderTags();
+            filterGames();
+            renderGrid();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     });
 
     renderTags();
