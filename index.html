@@ -499,14 +499,19 @@ container.appendChild(div);
     }
 
     function filterGames() {
-        var keyword = document.getElementById("search-input").value.toLowerCase();
-        filteredGames = games.filter(function(g) {
-            var matchKeyword = g.title.toLowerCase().indexOf(keyword) !== -1;
-            var matchTag = (currentTag === "全部") || (g.tags && g.tags.indexOf(currentTag) !== -1);
-            return matchKeyword && matchTag;
-        });
-        updateStats();
-    }
+    var keyword = document.getElementById("search-input").value.toLowerCase();
+    filteredGames = games.filter(function(g) {
+        var matchKeyword = g.title.toLowerCase().indexOf(keyword) !== -1;
+        var matchTag = (currentTag === "全部") || (g.tags && g.tags.indexOf(currentTag) !== -1);
+        return matchKeyword && matchTag;
+    });
+    // 日期新的排在最前面
+    filteredGames.sort(function(a,b){
+        return new Date(b.date) - new Date(a.date);
+    });
+    updateStats();
+}
+
 
     function renderGrid() {
         var container = document.getElementById("game-container");
