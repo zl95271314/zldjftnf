@@ -565,21 +565,48 @@ link: "https://pan.baidu.com/这里放完整链接"
     }
 
     // 分享：优先系统分享，传网盘链接，失败兜底复制
-    async function shareGame(game){
-        const shareData = {
-            title: game.title,
-            url: game.link
-        };
-        try {
-            await navigator.share(shareData);
-        } catch (err) {
-            // 系统分享不支持，兜底复制
-            const text = game.title + "\n" + game.link;
-            navigator.clipboard.writeText(text).then(()=>{
-                alert("✅ 分享面板不可用，已复制标题+链接");
-            }).catch(()=>alert("❌ 复制失败"));
-        }
+    async function shareGame(game) {
+  const shareText = game.title + "\n" + game.link;
+  // 优先尝试系统分享
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: game.title,
+        text: shareText,
+        url: game.link
+      });
+      return;
     }
+  } catch (err) {
+    // 用户主动取消分享，安静退出
+    if (err.name === "AbortError") return;
+  }
+
+  let copyOk = false;
+  // 现代剪贴板API
+  try {
+    await navigator.clipboard.writeText(shareText);
+    copyOk = true;
+  } catch (e) {
+    // 兼容兜底方案
+    const ta = document.createElement("textarea");
+    ta.value = shareText;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    copyOk = document.execCommand("copy");
+    ta.remove();
+  }
+
+  if (copyOk) {
+    alert("✅ 已复制标题+链接");
+  } else {
+    alert("❌ 复制失败，可以手动复制页面上的链接");
+  }
+}
 
     // 滚动防抖函数
     function debounce(fn, delay) {
