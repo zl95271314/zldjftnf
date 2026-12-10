@@ -16,7 +16,7 @@
         padding-bottom: 80px;
     }
 
-    /* 顶部吸顶栏：去掉blur，纯色半透 */
+    /* 顶部吸顶栏 */
     .top-sticky {
         position: -webkit-sticky;
         position: sticky;
@@ -49,11 +49,7 @@
     .view-btn { width: 34px; height: 34px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); font-size: 15px; color: #fff; cursor: pointer; transition: all 0.2s; }
     .view-btn.active { background: #007aff; color: #fff; }
     .view-btn:active { transform: scale(0.95); }
-    .search-svg{
-        width:17px;
-        height:17px;
-        stroke:currentColor;
-    }
+    .search-svg{ width:17px; height:17px; stroke:currentColor; }
 
     .marquee-container { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 18px; margin: 12px 20px 0 20px; padding: 10px 0; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); will-change: transform; }
     .marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ffdd57; font-size: 14px; }
@@ -61,44 +57,18 @@
 
     .search-container { display: none; padding: 0 20px 12px 20px; }
     .search-box { background: rgba(255, 255, 255, 0.92); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-    .search-box-icon{
-        width:16px;
-        height:16px;
-        stroke:#999;
-        margin-right:8px;
-        flex-shrink:0;
-    }
+    .search-box-icon{ width:16px; height:16px; stroke:#999; margin-right:8px; flex-shrink:0; }
     .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
     .clear-btn { display: none; color: #999; font-size: 18px; cursor: pointer; padding: 0 5px; }
 
     /* 标签容器 */
-    .tags-container {
-        display: flex;
-        gap: 6px;
-        padding: 12px 20px 15px 20px;
-        flex-wrap: wrap;
-        transition: display 0.2s;
-    }
-    .tag-btn {
-        padding: 5px 11px;
-        background: rgba(255,255,255,0.15);
-        border-radius: 20px;
-        font-size: 11px;
-        font-weight: 600;
-        color: #ddd;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: all 0.2s;
-        border: 1px solid rgba(255,255,255,0.1);
-    }
+    .tags-container { display: flex; gap: 6px; padding: 12px 20px 15px 20px; flex-wrap: wrap; transition: display 0.2s; }
+    .tag-btn { padding: 5px 11px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 11px; font-weight: 600; color: #ddd; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); }
     .tag-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
     .tag-btn:active { transform: scale(0.96); }
 
     /* 主体内容区 */
-    .main-content {
-        padding-bottom: 90px;
-    }
-
+    .main-content { padding-bottom: 90px; }
     .game-container { padding: 0 20px; transition: all 0.3s; }
 
     .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -118,30 +88,14 @@
     .list-mode .card-date { font-size: 12px; color: #888; }
 
     /* 列表封面禁止长按保存 */
-    .img-wrap img {
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
-    }
+    .img-wrap img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
     .empty-state { grid-column: span 2; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
 
-    /* 详情页操作按钮：只保留收藏 */
-    .detail-action-row {
-        display: flex;
-        justify-content: center;
-        gap: 36px;
-        margin: 20px 0;
-    }
-    .detail-action-btn {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        color: #ddd;
-        cursor: pointer;
-    }
+    /* 详情页操作按钮 */
+    .detail-action-row { display: flex; justify-content: center; gap: 36px; margin: 20px 0; }
+    .detail-action-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #ddd; cursor: pointer; }
     .detail-action-btn svg { width:28px;height:28px; }
     .detail-action-btn.fav-active { color: #ffdd57; }
 
@@ -150,44 +104,22 @@
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; }
     .detail-content { padding: 0 20px calc(40px + env(safe-area-inset-bottom)) 20px; margin-top: -30px; }
     
-    /* 详情页大图，加了cursor pointer提示可点击 */
+    /* 详情页大图 */
     .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); margin-bottom: 20px; background: #eee; cursor: pointer; }
     
     .detail-title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
     .detail-title { font-size: 24px; font-weight: 900; color: #fff; }
     .detail-date { font-size: 13px; color: #aaa; margin-bottom: 4px; }
-
     .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
     .detail-tag { padding: 4px 10px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 12px; color: #ddd; border: 1px solid rgba(255,255,255,0.1); }
-
     .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 16px; white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.1); }
     .link-card { background: rgba(255,255,255,0.95); padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); cursor: pointer; }
     .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;}
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
 
-    /* 底部常驻导航栏 5等分 */
-    .bottom-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        display: flex;
-        background: rgba(20,20,35,0.95);
-        border-top: 1px solid rgba(255,255,255,0.08);
-        z-index: 90;
-        padding-bottom: env(safe-area-inset-bottom);
-    }
-    .nav-item {
-        flex:1;
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-        justify-content:center;
-        padding:8px 4px;
-        color:#bbb;
-        font-size:13px;
-        cursor:pointer;
-    }
+    /* 底部常驻导航栏 */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; display: flex; background: rgba(20,20,35,0.95); border-top: 1px solid rgba(255,255,255,0.08); z-index: 90; padding-bottom: env(safe-area-inset-bottom); }
+    .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; color:#bbb; font-size:13px; cursor:pointer; }
     .nav-item.active { color:#007aff; }
     .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
     body.detail-open .bottom-nav { display:none; }
@@ -201,28 +133,24 @@
         z-index: 99999;
         justify-content: center;
         align-items: center;
+        overflow: hidden;
+        touch-action: none; /* 关键：接管触摸手势 */
     }
     #image-preview-layer img {
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
-        animation: zoomIn 0.2s ease;
-    }
-    @keyframes zoomIn {
-        from { transform: scale(0.9); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
+        transition: transform 0.1s ease-out; /* 滑动回弹过渡 */
     }
 </style>
 </head>
 <body>
 
-    <!-- 顶部吸顶栏：标题 + 搜索 + 跑马灯，整块一起吸顶 -->
+    <!-- 顶部吸顶栏 -->
     <div class="top-sticky" id="topSticky">
-        <!-- 跑马灯放在最上方 -->
         <div class="marquee-container">
             <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
         </div>
-
         <div class="header">
             <div>
                 <div class="title">随心所欲游戏库</div>
@@ -232,13 +160,12 @@
                 <div class="view-btn active" id="btn-toggle-view" onclick="toggleView()">田</div>
                 <div class="view-btn" onclick="toggleSearch()">
                     <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="11" cy="11" r="7"></circle>
+                        <circle cx="11" cy="11" r="7"></circle>
                         <path d="M20 20l-3.5-3.5"></path>
                     </svg>
                 </div>
             </div>
         </div>
-
         <div class="search-container" id="search-container">
             <div class="search-box">
                 <svg class="search-box-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -251,9 +178,10 @@
         </div>
     </div>
 
-    <!-- 标签：紧跟在吸顶栏下方，正常流式排列，随页面滚动 -->
+    <!-- 标签 -->
     <div class="tags-container" id="tags-container"></div>
-<!-- 主体内容区 -->
+    
+    <!-- 主体内容区 -->
     <div class="main-content">
         <div class="game-container grid-mode" id="game-container"></div>
     </div>
@@ -262,7 +190,6 @@
     <div class="detail-page" id="detail-page">
         <div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
         <div class="detail-content">
-            <!-- 这里加了 onclick="showDetailPreview()" -->
             <img id="detail-img" class="detail-img" decoding="async" onclick="showDetailPreview()">
             <div class="detail-title-row">
                 <div id="detail-title" class="detail-title"></div>
@@ -270,7 +197,6 @@
             </div>
             <div class="detail-tags" id="detail-tags"></div>
             <div id="detail-text" class="detail-text"></div>
-            <!-- 只保留收藏按钮 -->
             <div class="detail-action-row">
                 <div class="detail-action-btn" id="btn-fav">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -286,12 +212,12 @@
         </div>
     </div>
 
-    <!-- 新增：全屏图片预览层 -->
-    <div id="image-preview-layer" onclick="closeDetailPreview()">
+    <!-- 全屏图片预览层 (已去掉 onclick 避免手势冲突) -->
+    <div id="image-preview-layer">
         <img id="preview-img" src="" alt="预览">
     </div>
 
-    <!-- 底部常驻导航 5 项 -->
+    <!-- 底部常驻导航 -->
     <div class="bottom-nav">
         <div class="nav-item" data-view="home">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -341,206 +267,37 @@
             date: getToday(),
             tags: ["二游", "单机"],
             content: "交错战线单机版 安卓直装 全皮肤 纯本地运行 免联网 全角色直接开放\n不用肝不用抽 内置管理工具 无限资源 live2D\n下载解压即玩\n亲测有效（手机预留最低15G空间）",
-link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
+            link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
         },
-        {
-            id: 3,
-            img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏3",
-            date: getToday(),
-            tags: ["角色扮演"],
-            content: "介绍",
-            link: "https://pan.quark.cn/这里放完整链接"
-        },
-        {
-            id: 4,
-            img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏4",
-            date: getToday(),
-            tags: ["SLG"],
-            content: "介绍",
-            link: "https://pan.quark.cn/这里放完整链接"
-        },
-        {
-            id: 5,
-            img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏5",
-            date: getToday(),
-            tags: ["RPG"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 6,
-            img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400&auto=format&fit=crop",
-title: "测试游戏6",
-            date: getToday(),
-            tags: ["视觉小说"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 7,
-            img: "https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏7",
-            date: getToday(),
-            tags: ["单机"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 8,
-            img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏8",
-            date: getToday(),
-            tags: ["ACT"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 9,
-            img: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏9",
-            date: getToday(),
-            tags: ["柚子社"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-},
-        {
-            id: 10,
-            img: "https://images.unsplash.com/photo-1559363126-7f8b3de69312?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏10",
-            date: getToday(),
-            tags: ["同人"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 11,
-            img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏11",
-            date: getToday(),
-            tags: ["NTR"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 12,
-            img: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏12",
-            date: getToday(),
-            tags: ["asmr"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 13,
-            img: "https://images.unsplash.com/photo-1563207153-f403bf289096?q=80&w=400&auto=format&fit=crop",
-title: "测试游戏13",
-            date: getToday(),
-            tags: ["海豹社"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 14,
-            img: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏14",
-            date: getToday(),
-            tags: ["竹子社"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 15,
-            img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏15",
-            date: getToday(),
-            tags: ["二游"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 16,
-            img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏16",
-            date: getToday(),
-            tags: ["动作"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-},
-        {
-            id: 17,
-            img: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏17",
-            date: getToday(),
-            tags: ["角色扮演"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 18,
-            img: "https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏18",
-            date: getToday(),
-            tags: ["SLG"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 19,
-            img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏19",
-            date: getToday(),
-            tags: ["RPG"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 20,
-            img: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=400&auto=format&fit=crop",
-title: "测试游戏20",
-            date: getToday(),
-            tags: ["视觉小说"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 21,
-            img: "https://images.unsplash.com/photo-1527613426441-4da678582568?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏21",
-            date: getToday(),
-            tags: ["单机"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 22,
-            img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏22",
-            date: getToday(),
-            tags: ["ACT"],
-            content: "介绍",
-            link: "https://pan.baidu.com/这里放完整链接"
-        },
-        {
-            id: 23,
-            img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=400&auto=format&fit=crop",
-            title: "测试游戏23",
-            date: getToday(),
-            tags: ["NTR"],
-            content: "介绍",
-link: "https://pan.baidu.com/这里放完整链接"
-        }
+        { id: 3, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400", title: "测试游戏3", date: getToday(), tags: ["角色扮演"], content: "介绍", link: "https://pan.quark.cn/" },
+        { id: 4, img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?q=80&w=400", title: "测试游戏4", date: getToday(), tags: ["SLG"], content: "介绍", link: "https://pan.quark.cn/" },
+        { id: 5, img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400", title: "测试游戏5", date: getToday(), tags: ["RPG"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 6, img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400", title: "测试游戏6", date: getToday(), tags: ["视觉小说"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 7, img: "https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?q=80&w=400", title: "测试游戏7", date: getToday(), tags: ["单机"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 8, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400", title: "测试游戏8", date: getToday(), tags: ["ACT"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 9, img: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?q=80&w=400", title: "测试游戏9", date: getToday(), tags: ["柚子社"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 10, img: "https://images.unsplash.com/photo-1559363126-7f8b3de69312?q=80&w=400", title: "测试游戏10", date: getToday(), tags: ["同人"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 11, img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400", title: "测试游戏11", date: getToday(), tags: ["NTR"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 12, img: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=400", title: "测试游戏12", date: getToday(), tags: ["asmr"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 13, img: "https://images.unsplash.com/photo-1563207153-f403bf289096?q=80&w=400", title: "测试游戏13", date: getToday(), tags: ["海豹社"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 14, img: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?q=80&w=400", title: "测试游戏14", date: getToday(), tags: ["竹子社"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 15, img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=400", title: "测试游戏15", date: getToday(), tags: ["二游"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 16, img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=400", title: "测试游戏16", date: getToday(), tags: ["动作"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 17, img: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=400", title: "测试游戏17", date: getToday(), tags: ["角色扮演"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 18, img: "https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?q=80&w=400", title: "测试游戏18", date: getToday(), tags: ["SLG"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 19, img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400", title: "测试游戏19", date: getToday(), tags: ["RPG"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 20, img: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=400", title: "测试游戏20", date: getToday(), tags: ["视觉小说"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 21, img: "https://images.unsplash.com/photo-1527613426441-4da678582568?q=80&w=400", title: "测试游戏21", date: getToday(), tags: ["单机"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 22, img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=400", title: "测试游戏22", date: getToday(), tags: ["ACT"], content: "介绍", link: "https://pan.baidu.com/" },
+        { id: 23, img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=400", title: "测试游戏23", date: getToday(), tags: ["NTR"], content: "介绍", link: "https://pan.baidu.com/" }
     ];
 
     var currentView = 'grid';
     var currentTag = '全部';
-    var displayMode = "home"; // home / fav
+    var displayMode = "home"; 
     var currentDetailGame = null;
     var filteredGames = games.slice();
 
-    // 收藏读取保存，存对象数组 {gameId:xxx}
     function getFavList(){
         var raw = localStorage.getItem("gameFav");
         return raw ? JSON.parse(raw) : [];
@@ -554,11 +311,7 @@ link: "https://pan.baidu.com/这里放完整链接"
     function toggleFav(gameId){
         var list = getFavList();
         var idx = list.findIndex(item=>item.gameId === gameId);
-        if(idx >= 0){
-            list.splice(idx,1);
-        }else{
-            list.push({gameId: gameId});
-        }
+        if(idx >= 0){ list.splice(idx,1); } else { list.push({gameId: gameId}); }
         saveFavList(list);
         renderFavBtn();
         filterGames();
@@ -568,24 +321,14 @@ link: "https://pan.baidu.com/这里放完整链接"
     function renderFavBtn(){
         if(!currentDetailGame) return;
         var btn = document.getElementById("btn-fav");
-        if(isFav(currentDetailGame.id)){
-            btn.classList.add("fav-active");
-        }else{
-            btn.classList.remove("fav-active");
-        }
+        if(isFav(currentDetailGame.id)){ btn.classList.add("fav-active"); } else { btn.classList.remove("fav-active"); }
     }
 
-    // 控制标签显示：首页显示，收藏页隐藏
     function toggleTagDisplay(){
         const tagWrap = document.getElementById("tags-container");
-        if(displayMode === "fav"){
-            tagWrap.style.display = "none";
-        }else{
-            tagWrap.style.display = "flex";
-        }
+        if(displayMode === "fav"){ tagWrap.style.display = "none"; } else { tagWrap.style.display = "flex"; }
     }
 
-    // 滚动防抖函数
     function debounce(fn, delay) {
         let timer;
         return function(...args) {
@@ -598,26 +341,16 @@ link: "https://pan.baidu.com/这里放完整链接"
         currentView = currentView === 'grid' ? 'list' : 'grid';
         var btn = document.getElementById("btn-toggle-view");
         var container = document.getElementById("game-container");
-        if(currentView === 'grid'){
-            btn.innerText = "田";
-            container.className = "game-container grid-mode";
-        }else{
-            btn.innerText = "☰";
-            container.className = "game-container list-mode";
-        }
+        if(currentView === 'grid'){ btn.innerText = "田"; container.className = "game-container grid-mode"; }
+        else { btn.innerText = "☰"; container.className = "game-container list-mode"; }
         renderGrid();
     }
 
     function toggleSearch() {
         var box = document.getElementById("search-container");
         var input = document.getElementById("search-input");
-        if (box.style.display === "block") {
-            box.style.display = "none";
-            clearSearch();
-        } else {
-            box.style.display = "block";
-            input.focus();
-}
+        if (box.style.display === "block") { box.style.display = "none"; clearSearch(); }
+        else { box.style.display = "block"; input.focus(); }
     }
 
     function onSearchInput() {
@@ -647,7 +380,7 @@ link: "https://pan.baidu.com/这里放完整链接"
                 filterGames();
                 renderGrid();
             };
-container.appendChild(div);
+            container.appendChild(div);
         });
     }
 
@@ -670,10 +403,7 @@ container.appendChild(div);
             return matchKeyword && matchTag;
         });
         
-        filteredGames.sort(function(a,b){
-            return new Date(b.date) - new Date(a.date);
-        });
-        
+        filteredGames.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
         updateStats();
     }
 
@@ -684,7 +414,7 @@ container.appendChild(div);
         if(filteredGames.length === 0) {
             var tip = displayMode === "fav" ? "暂无收藏内容" : "没有找到符合条件的游戏";
             container.innerHTML = '<div class="empty-state"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div><span>'+tip+'</span></div></div>';
-return;
+            return;
         }
 
         filteredGames.forEach(function(item) {
@@ -692,7 +422,7 @@ return;
             div.className = "card";
             div.onclick = function() { openDetail(item); };
             div.innerHTML =
-                '<div class="img-wrap"><img src="' + item.img + '" decoding="async" onerror="this.src=\'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop\'"></div>' +
+                '<div class="img-wrap"><img src="' + item.img + '" decoding="async" onerror="this.src=\'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400\'"></div>' +
                 '<div class="card-info">' +
                     '<div class="card-title"><span>' + item.title + '</span></div>' +
                     '<div class="card-date"><span>' + item.date + '</span></div>' +
@@ -717,7 +447,7 @@ return;
                 tagWrap.appendChild(span);
             });
         }
-        document.getElementById("detail-text").innerHTML = game.content.replace(/\n/g, '<br>');
+        document.getElementById("detail-text").innerHTML = (game.content || "暂无介绍").replace(/\n/g, '<br>');
         var linkCard = document.getElementById("link-card");
         var linkTextEl = document.getElementById("link-url");
         var url = game.link;
@@ -751,23 +481,8 @@ return;
         document.body.style.overflow = "";
         document.body.classList.remove("detail-open");
         currentDetailGame = null;
-        if (location.hash === "#detail") {
-            history.back();
-        }
+        if (location.hash === "#detail") { history.back(); }
     }
-
-    // === 新增：详情页图片放大预览功能 ===
-    function showDetailPreview() {
-        var imgSrc = document.getElementById("detail-img").src;
-        if(!imgSrc) return;
-        document.getElementById("preview-img").src = imgSrc;
-        document.getElementById("image-preview-layer").style.display = "flex";
-    }
-
-    function closeDetailPreview() {
-        document.getElementById("image-preview-layer").style.display = "none";
-    }
-    // ====================================
 
     window.addEventListener("popstate", function() {
         document.getElementById("detail-page").style.display = "none";
@@ -776,7 +491,6 @@ return;
         currentDetailGame = null;
     });
 
-    // 底部导航切换
     document.querySelectorAll(".nav-item[data-view]").forEach(el=>{
         el.onclick = ()=>{
             var v = el.dataset.view;
@@ -788,21 +502,106 @@ return;
             toggleTagDisplay();
         }
     });
-    document.getElementById("btn-scroll-top").onclick = ()=>{
-        window.scrollTo({top:0, behavior:"smooth"});
-    };
+    document.getElementById("btn-scroll-top").onclick = ()=>{ window.scrollTo({top:0, behavior:"smooth"}); };
 
-    // 滚动事件防抖，20ms
     const onScroll = debounce(function() {
         var topSticky = document.getElementById("topSticky");
-        if (window.scrollY > 60) {
-            topSticky.classList.add("scrolled");
-        } else {
-            topSticky.classList.remove("scrolled");
-        }
+        if (window.scrollY > 60) { topSticky.classList.add("scrolled"); } 
+        else { topSticky.classList.remove("scrolled"); }
     }, 20);
-
     window.addEventListener("scroll", onScroll, {passive:true});
+
+    
+    // === 详情页图片放大预览（支持双指缩放、单指拖动、双击缩放） ===
+    var previewImg = document.getElementById("preview-img");
+    var previewLayer = document.getElementById("image-preview-layer");
+    
+    var currentScale = 1;
+    var startDist = 0;
+    var startX = 0, startY = 0;
+    var translateX = 0, translateY = 0;
+    
+    var lastTapTime = 0;
+    var lastTapX = 0, lastTapY = 0;
+    var doubleTapTimer = null;
+
+    function showDetailPreview() {
+        var imgSrc = document.getElementById("detail-img").src;
+        if(!imgSrc) return;
+        previewImg.src = imgSrc;
+        previewLayer.style.display = "flex";
+        
+        currentScale = 1;
+        translateX = 0; translateY = 0;
+        previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+    }
+
+    function closeDetailPreview() {
+        previewLayer.style.display = "none";
+        document.body.style.overflow = ""; 
+    }
+
+    previewLayer.addEventListener('touchstart', function(e) {
+        if (e.touches.length === 2) {
+            startDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+        } else if (e.touches.length === 1 && currentScale > 1) {
+            startX = e.touches[0].pageX - translateX;
+            startY = e.touches[0].pageY - translateY;
+        }
+    }, {passive: false});
+
+    previewLayer.addEventListener('touchmove', function(e) {
+        e.preventDefault(); 
+        if (e.touches.length === 2) {
+            var dist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+            if (startDist > 0) {
+                currentScale = Math.max(1, Math.min(4, dist / startDist));
+                previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
+            }
+        } else if (e.touches.length === 1 && currentScale > 1) {
+            translateX = e.touches[0].pageX - startX;
+            translateY = e.touches[0].pageY - startY;
+            previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
+        }
+    }, {passive: false});
+
+    previewLayer.addEventListener('touchend', function(e) {
+        if (e.touches.length < 2) { startDist = 0; }
+        if (e.changedTouches.length === 1) {
+            var currentTime = new Date().getTime();
+            var tapX = e.changedTouches[0].pageX;
+            var tapY = e.changedTouches[0].pageY;
+            var tapLength = currentTime - lastTapTime;
+            
+            if (tapLength < 300 && tapLength > 0 && Math.abs(tapX - lastTapX) < 30 && Math.abs(tapY - lastTapY) < 30) {
+                if (currentScale > 1) {
+                    currentScale = 1; translateX = 0; translateY = 0;
+                    previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+                } else {
+                    currentScale = 2.5;
+                    previewImg.style.transform = `scale(2.5) translate(0px, 0px)`;
+                }
+                lastTapTime = 0;
+                if (doubleTapTimer) { clearTimeout(doubleTapTimer); doubleTapTimer = null; }
+                return;
+            }
+            lastTapTime = currentTime;
+            lastTapX = tapX; lastTapY = tapY;
+            
+            doubleTapTimer = setTimeout(function() {
+                if (currentScale === 1 && e.target.id === 'image-preview-layer') {
+                    closeDetailPreview();
+                }
+                doubleTapTimer = null;
+            }, 300);
+        }
+
+        if (currentScale < 1.1 && !doubleTapTimer) {
+            currentScale = 1; translateX = 0; translateY = 0;
+            previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+        }
+    });
+    // ====================================
 
     renderTags();
     filterGames();
@@ -813,9 +612,7 @@ return;
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js')
-      .then(r => console.log("SW 注册成功", r))
-      .catch(err => console.error("SW 注册失败", err));
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log(err));
   })
 }
 </script>
