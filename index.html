@@ -513,95 +513,99 @@
 
     
     // === 详情页图片放大预览（支持双指缩放、单指拖动、双击缩放） ===
-    var previewImg = document.getElementById("preview-img");
-    var previewLayer = document.getElementById("image-preview-layer");
+var previewImg = document.getElementById("preview-img");
+var previewLayer = document.getElementById("image-preview-layer");
+
+var currentScale = 1;
+var startScale = 1; // 就是这行！关键修复！
+var startDist = 0;
+var startX = 0, startY = 0;
+var translateX = 0, translateY = 0;
+
+var lastTapTime = 0;
+var lastTapX = 0, lastTapY = 0;
+var doubleTapTimer = null;
+
+function showDetailPreview() {
+    var imgSrc = document.getElementById("detail-img").src;
+    if(!imgSrc) return;
+    previewImg.src = imgSrc;
+    previewLayer.style.display = "flex";
     
-    var currentScale = 1;
-    var startDist = 0;
-    var startX = 0, startY = 0;
-    var translateX = 0, translateY = 0;
-    
-    var lastTapTime = 0;
-    var lastTapX = 0, lastTapY = 0;
-    var doubleTapTimer = null;
+    currentScale = 1;
+    translateX = 0; translateY = 0;
+    previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+}
 
-    function showDetailPreview() {
-        var imgSrc = document.getElementById("detail-img").src;
-        if(!imgSrc) return;
-        previewImg.src = imgSrc;
-        previewLayer.style.display = "flex";
-        
-        currentScale = 1;
-        translateX = 0; translateY = 0;
-        previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+function closeDetailPreview() {
+    previewLayer.style.display = "none";
+    document.body.style.overflow = ""; 
+}
+
+previewLayer.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 2) {
+        startDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+        startScale = currentScale; // 记住按下的当前倍数
+    } else if (e.touches.length === 1 && currentScale > 1) {
+        startX = e.touches[0].pageX - translateX;
+        startY = e.touches[0].pageY - translateY;
     }
+}, {passive: false});
 
-    function closeDetailPreview() {
-        previewLayer.style.display = "none";
-        document.body.style.overflow = ""; 
-    }
-
-    previewLayer.addEventListener('touchstart', function(e) {
-        if (e.touches.length === 2) {
-            startDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
-        } else if (e.touches.length === 1 && currentScale > 1) {
-            startX = e.touches[0].pageX - translateX;
-            startY = e.touches[0].pageY - translateY;
-        }
-    }, {passive: false});
-
-    previewLayer.addEventListener('touchmove', function(e) {
-        e.preventDefault(); 
-        if (e.touches.length === 2) {
-            var dist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
-            if (startDist > 0) {
-                currentScale = Math.max(1, Math.min(4, dist / startDist));
-                previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
-            }
-        } else if (e.touches.length === 1 && currentScale > 1) {
-            translateX = e.touches[0].pageX - startX;
-            translateY = e.touches[0].pageY - startY;
+previewLayer.addEventListener('touchmove', function(e) {
+    e.preventDefault(); 
+    if (e.touches.length === 2) {
+        var dist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+        if (startDist > 0) {
+            var tempScale = startScale * (dist / startDist);
+            currentScale = Math.max(1, Math.min(4, tempScale));
+            if (currentScale === 1) { translateX = 0; translateY = 0; }
             previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
         }
-    }, {passive: false});
+    } else if (e.touches.length === 1 && currentScale > 1) {
+        translateX = e.touches[0].pageX - startX;
+        translateY = e.touches[0].pageY - startY;
+        previewImg.style.transform = `scale(${currentScale}) translate(${translateX / currentScale}px, ${translateY / currentScale}px)`;
+    }
+}, {passive: false});
 
-    previewLayer.addEventListener('touchend', function(e) {
-        if (e.touches.length < 2) { startDist = 0; }
-        if (e.changedTouches.length === 1) {
-            var currentTime = new Date().getTime();
-            var tapX = e.changedTouches[0].pageX;
-            var tapY = e.changedTouches[0].pageY;
-            var tapLength = currentTime - lastTapTime;
-            
-            if (tapLength < 300 && tapLength > 0 && Math.abs(tapX - lastTapX) < 30 && Math.abs(tapY - lastTapY) < 30) {
-                if (currentScale > 1) {
-                    currentScale = 1; translateX = 0; translateY = 0;
-                    previewImg.style.transform = `scale(1) translate(0px, 0px)`;
-                } else {
-                    currentScale = 2.5;
-                    previewImg.style.transform = `scale(2.5) translate(0px, 0px)`;
-                }
-                lastTapTime = 0;
-                if (doubleTapTimer) { clearTimeout(doubleTapTimer); doubleTapTimer = null; }
-                return;
+previewLayer.addEventListener('touchend', function(e) {
+    if (e.touches.length < 2) { startDist = 0; }
+    if (e.changedTouches.length === 1) {
+        var currentTime = new Date().getTime();
+        var tapX = e.changedTouches[0].pageX;
+        var tapY = e.changedTouches[0].pageY;
+        var tapLength = currentTime - lastTapTime;
+        
+        if (tapLength < 300 && tapLength > 0 && Math.abs(tapX - lastTapX) < 30 && Math.abs(tapY - lastTapY) < 30) {
+            if (currentScale > 1) {
+                currentScale = 1; translateX = 0; translateY = 0;
+                previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+            } else {
+                currentScale = 2.5;
+                previewImg.style.transform = `scale(2.5) translate(0px, 0px)`;
             }
-            lastTapTime = currentTime;
-            lastTapX = tapX; lastTapY = tapY;
-            
-            doubleTapTimer = setTimeout(function() {
-                if (currentScale === 1 && e.target.id === 'image-preview-layer') {
-                    closeDetailPreview();
-                }
-                doubleTapTimer = null;
-            }, 300);
+            lastTapTime = 0;
+            if (doubleTapTimer) { clearTimeout(doubleTapTimer); doubleTapTimer = null; }
+            return;
         }
+        lastTapTime = currentTime;
+        lastTapX = tapX; lastTapY = tapY;
+        
+        doubleTapTimer = setTimeout(function() {
+            if (currentScale === 1 && e.target.id === 'image-preview-layer') {
+                closeDetailPreview();
+            }
+            doubleTapTimer = null;
+        }, 300);
+    }
 
-        if (currentScale < 1.1 && !doubleTapTimer) {
-            currentScale = 1; translateX = 0; translateY = 0;
-            previewImg.style.transform = `scale(1) translate(0px, 0px)`;
-        }
-    });
-    // ====================================
+    if (currentScale < 1.1 && !doubleTapTimer) {
+        currentScale = 1; translateX = 0; translateY = 0;
+        previewImg.style.transform = `scale(1) translate(0px, 0px)`;
+    }
+});
+// ====================================
 
     renderTags();
     filterGames();
