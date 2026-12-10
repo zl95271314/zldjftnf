@@ -15,19 +15,6 @@
         color: #111;
     }
 
-    /* 跑马灯放最顶部，不进吸顶栏 */
-    .marquee-container {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 18px;
-        margin: 12px 20px 0 20px;
-        padding: 10px 0;
-        overflow: hidden;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-    .marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ffdd57; font-size: 14px; }
-    @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
-
     /* 顶部吸顶栏：改用 sticky，天然占据文档流高度，不会压住下方标签 */
     .top-sticky {
         position: -webkit-sticky;
@@ -67,6 +54,10 @@ width:17px;
         height:17px;
         stroke:currentColor;
     }
+
+    .marquee-container { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 18px; margin: 0 20px 12px 20px; padding: 10px 0; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ffdd57; font-size: 14px; }
+    @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
     .search-container { display: none; padding: 0 20px 12px 20px; }
     .search-box { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
@@ -184,11 +175,6 @@ z-index: 70;
 </head>
 <body>
 
-    <!-- 跑马灯，页面最顶端 -->
-    <div class="marquee-container">
-        <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
-    </div>
-
     <!-- 顶部吸顶栏：标题 + 搜索（滚动时吸顶） -->
     <div class="top-sticky" id="topSticky">
         <div class="header">
@@ -216,6 +202,10 @@ z-index: 70;
                 <input type="text" id="search-input" placeholder="搜索游戏..." oninput="onSearchInput()">
                 <span class="clear-btn" id="clear-btn" onclick="clearSearch()">✖</span>
             </div>
+        </div>
+
+        <div class="marquee-container">
+            <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
         </div>
     </div>
 
@@ -473,7 +463,7 @@ link: "https://pan.baidu.com/这里放完整链接"
     }
 
     function onSearchInput() {
-        var val = document.getElementById("search-input").value.toLowerCase();
+        var val = document.getElementById("search-input").value;
         document.getElementById("clear-btn").style.display = val.length > 0 ? "block" : "none";
         filterGames();
         renderGrid();
