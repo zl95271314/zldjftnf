@@ -239,10 +239,16 @@ z-index: 70;
     </div>
 
 <script>
-    function getToday() {
-        var d = new Date();
-        return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
-    }
+    function getToday(){
+  let d = new Date();
+  let y = d.getFullYear();
+  let m = String(d.getMonth()+1).padStart(2,'0');
+  let day = String(d.getDate()).padStart(2,'0');
+  let h = String(d.getHours()).padStart(2,'0');
+  let mi = String(d.getMinutes()).padStart(2,'0');
+  let s = String(d.getSeconds()).padStart(2,'0');
+  return `${y}-${m}-${day} ${h}:${mi}:${s}`;
+}
 
     var allCategories = ["全部", "二游", "NTR", "动作", "角色扮演", "SLG", "RPG", "视觉小说", "单机", "asmr", "同人", "ACT", "柚子社", "海豹社", "竹子社"];
 
@@ -260,7 +266,7 @@ z-index: 70;
             title: "[安卓]交错战线单机版",
             date: getToday(),
             tags: ["二游", "单机"],
-            content: "交错战线单机版 安卓直装 全皮肤 纯本地运行 免联网 全角色直接开放\n 内置管理工具 无限资源 live2D\n下载解压即玩\n亲测有效（手机预留最低15G空间）",
+            content: "交错战线单机版 安卓直装 全皮肤 纯本地运行 免联网 全角色直接开放\n不用肝不用抽 内置管理工具 无限资源 live2D\n下载解压即玩\n亲测有效（手机预留最低15G空间）",
 link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
         },
         {
