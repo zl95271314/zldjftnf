@@ -126,21 +126,23 @@
     .empty-state { grid-column: span 2; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
 
-    /* 详情收藏按钮 */
-    .detail-fav-row {
-        margin: 18px 0;
-        text-align: center;
+    /* 详情页操作按钮：收藏+分享，图标在上文字在下，居中 */
+    .detail-action-row {
+        display: flex;
+        justify-content: center;
+        gap: 36px;
+        margin: 20px 0;
     }
-    .detail-fav-btn {
-        display: inline-flex;
+    .detail-action-btn {
+        display: flex;
         flex-direction: column;
         align-items: center;
-        gap:4px;
-        color:#ddd;
-        cursor:pointer;
+        gap: 6px;
+        color: #ddd;
+        cursor: pointer;
     }
-    .detail-fav-btn.fav-yes { color:#ffdd57; }
-    .detail-fav-btn svg { width:30px;height:30px; }
+    .detail-action-btn svg { width:28px;height:28px; }
+    .detail-action-btn.fav-active { color: #ffdd57; }
 
     .detail-page { display: none; position: fixed; inset: 0; background: #1a1a2e; z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
@@ -159,16 +161,16 @@
     .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;}
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
 
-    /* 底部导航 */
+    /* 底部常驻导航栏 5等分 */
     .bottom-nav {
         position: fixed;
-        bottom:0;
-        left:0;
-        width:100%;
-        display:flex;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
         background: rgba(20,20,35,0.95);
-        border-top:1px solid rgba(255,255,255,0.08);
-        z-index:90;
+        border-top: 1px solid rgba(255,255,255,0.08);
+        z-index: 90;
         padding-bottom: env(safe-area-inset-bottom);
     }
     .nav-item {
@@ -242,12 +244,23 @@
             </div>
             <div class="detail-tags" id="detail-tags"></div>
             <div id="detail-text" class="detail-text"></div>
-            <div class="detail-fav-row">
-                <div class="detail-fav-btn" id="detailFavBtn">
+            <!-- 收藏、分享按钮居中 -->
+            <div class="detail-action-row">
+                <div class="detail-action-btn" id="btn-fav">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                     </svg>
                     <span>收藏</span>
+                </div>
+                <div class="detail-action-btn" id="btn-share">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span>分享</span>
                 </div>
             </div>
             <div class="link-card" id="link-card">
@@ -257,20 +270,28 @@
         </div>
     </div>
 
-    <!-- 底部导航 -->
+    <!-- 底部常驻导航 5 项 -->
     <div class="bottom-nav">
-        <div class="nav-item active" data-mode="home">
+        <div class="nav-item" data-view="home">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                 <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
             <span>首页</span>
         </div>
-        <div class="nav-item" data-mode="fav">
+        <div class="nav-item" data-view="fav">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
             </svg>
             <span>收藏</span>
+        </div>
+        <div class="nav-item"></div>
+        <div class="nav-item"></div>
+        <div class="nav-item" id="btn-scroll-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+            <span>顶部</span>
         </div>
     </div>
 
@@ -284,7 +305,7 @@
 
     var games = [
         {
-            id:1,
+            id: 1,
             img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/cbjq.jpg",
             title: "[安卓]纯白禁区单机版",
             date: getToday(),
@@ -293,7 +314,7 @@
             link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#"
         },
         {
-            id:2,
+            id: 2,
             img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop",
             title: "[安卓]交错战线单机版",
             date: getToday(),
@@ -302,7 +323,7 @@
 link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
         },
         {
-            id:3,
+            id: 3,
             img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏3",
             date: getToday(),
@@ -311,7 +332,7 @@ link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
             link: "https://pan.quark.cn/这里放完整链接"
         },
         {
-            id:4,
+            id: 4,
             img: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏4",
             date: getToday(),
@@ -320,7 +341,7 @@ link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
             link: "https://pan.quark.cn/这里放完整链接"
         },
         {
-            id:5,
+            id: 5,
             img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏5",
             date: getToday(),
@@ -329,7 +350,7 @@ link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:6,
+            id: 6,
             img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400&auto=format&fit=crop",
 title: "测试游戏6",
             date: getToday(),
@@ -338,7 +359,7 @@ title: "测试游戏6",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:7,
+            id: 7,
             img: "https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏7",
             date: getToday(),
@@ -347,7 +368,7 @@ title: "测试游戏6",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:8,
+            id: 8,
             img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏8",
             date: getToday(),
@@ -356,7 +377,7 @@ title: "测试游戏6",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:9,
+            id: 9,
             img: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏9",
             date: getToday(),
@@ -365,7 +386,7 @@ title: "测试游戏6",
             link: "https://pan.baidu.com/这里放完整链接"
 },
         {
-            id:10,
+            id: 10,
             img: "https://images.unsplash.com/photo-1559363126-7f8b3de69312?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏10",
             date: getToday(),
@@ -374,7 +395,7 @@ title: "测试游戏6",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:11,
+            id: 11,
             img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏11",
             date: getToday(),
@@ -383,7 +404,7 @@ title: "测试游戏6",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:12,
+            id: 12,
             img: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏12",
             date: getToday(),
@@ -392,7 +413,7 @@ title: "测试游戏6",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:13,
+            id: 13,
             img: "https://images.unsplash.com/photo-1563207153-f403bf289096?q=80&w=400&auto=format&fit=crop",
 title: "测试游戏13",
             date: getToday(),
@@ -401,7 +422,7 @@ title: "测试游戏13",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:14,
+            id: 14,
             img: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏14",
             date: getToday(),
@@ -410,7 +431,7 @@ title: "测试游戏13",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:15,
+            id: 15,
             img: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏15",
             date: getToday(),
@@ -419,7 +440,7 @@ title: "测试游戏13",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:16,
+            id: 16,
             img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏16",
             date: getToday(),
@@ -428,7 +449,7 @@ title: "测试游戏13",
             link: "https://pan.baidu.com/这里放完整链接"
 },
         {
-            id:17,
+            id: 17,
             img: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏17",
             date: getToday(),
@@ -437,7 +458,7 @@ title: "测试游戏13",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:18,
+            id: 18,
             img: "https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏18",
             date: getToday(),
@@ -446,7 +467,7 @@ title: "测试游戏13",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:19,
+            id: 19,
             img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏19",
             date: getToday(),
@@ -455,7 +476,7 @@ title: "测试游戏13",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:20,
+            id: 20,
             img: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=400&auto=format&fit=crop",
 title: "测试游戏20",
             date: getToday(),
@@ -464,7 +485,7 @@ title: "测试游戏20",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:21,
+            id: 21,
             img: "https://images.unsplash.com/photo-1527613426441-4da678582568?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏21",
             date: getToday(),
@@ -473,7 +494,7 @@ title: "测试游戏20",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:22,
+            id: 22,
             img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏22",
             date: getToday(),
@@ -482,7 +503,7 @@ title: "测试游戏20",
             link: "https://pan.baidu.com/这里放完整链接"
         },
         {
-            id:23,
+            id: 23,
             img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=400&auto=format&fit=crop",
             title: "测试游戏23",
             date: getToday(),
@@ -497,7 +518,7 @@ link: "https://pan.baidu.com/这里放完整链接"
     var currentDetailGame = null;
     var filteredGames = games.slice();
 
-    // 收藏存储
+    // 收藏读取保存，存对象数组 {gameId:xxx}
     function getFavList(){
         var raw = localStorage.getItem("gameFav");
         return raw ? JSON.parse(raw) : [];
@@ -506,15 +527,15 @@ link: "https://pan.baidu.com/这里放完整链接"
         localStorage.setItem("gameFav", JSON.stringify(list));
     }
     function isFav(gameId){
-        return getFavList().includes(gameId);
+        return getFavList().some(item=>item.gameId === gameId);
     }
     function toggleFav(gameId){
         var list = getFavList();
-        var idx = list.indexOf(gameId);
+        var idx = list.findIndex(item=>item.gameId === gameId);
         if(idx >= 0){
             list.splice(idx,1);
         }else{
-            list.push(gameId);
+            list.push({gameId: gameId});
         }
         saveFavList(list);
         renderFavBtn();
@@ -523,12 +544,20 @@ link: "https://pan.baidu.com/这里放完整链接"
     }
     function renderFavBtn(){
         if(!currentDetailGame) return;
-        var btn = document.getElementById("detailFavBtn");
+        var btn = document.getElementById("btn-fav");
         if(isFav(currentDetailGame.id)){
-            btn.classList.add("fav-yes");
+            btn.classList.add("fav-active");
         }else{
-            btn.classList.remove("fav-yes");
+            btn.classList.remove("fav-active");
         }
+    }
+
+    // 分享：复制标题+链接
+    function shareGame(game){
+        var text = game.title + "\n" + game.link;
+        navigator.clipboard.writeText(text).then(()=>{
+            alert("✅ 已复制标题+链接，可以分享");
+        }).catch(()=>alert("❌ 复制失败"));
     }
 
     // 滚动防抖函数
@@ -583,8 +612,6 @@ link: "https://pan.baidu.com/这里放完整链接"
     function renderTags() {
         var container = document.getElementById("tags-container");
         container.innerHTML = "";
-        // 收藏模式隐藏标签
-        if(displayMode === "fav") return;
         allCategories.forEach(function(tag) {
             var div = document.createElement("div");
             div.className = "tag-btn" + (currentTag === tag ? " active" : "");
@@ -600,16 +627,12 @@ container.appendChild(div);
     }
 
     function updateStats() {
-        if(displayMode === "fav"){
-            document.getElementById("stats").innerText = filteredGames.length + " 个收藏";
-        }else{
-            document.getElementById("stats").innerText = filteredGames.length + " 部作品";
-        }
+        document.getElementById("stats").innerText = filteredGames.length + " 部作品";
     }
 
     function filterGames() {
         if(displayMode === "fav"){
-            var favIds = getFavList();
+            var favIds = getFavList().map(i=>i.gameId);
             filteredGames = games.filter(g => favIds.includes(g.id));
         }else{
             var keyword = document.getElementById("search-input").value.toLowerCase();
@@ -631,11 +654,9 @@ container.appendChild(div);
         container.innerHTML = "";
 
         if(filteredGames.length === 0) {
-            var tip = displayMode === "fav"
-                ? "暂无收藏，快去首页添加喜欢的游戏吧"
-                : "没有找到符合条件的游戏";
+            var tip = displayMode === "fav" ? "暂无收藏内容" : "没有找到符合条件的游戏";
             container.innerHTML = '<div class="empty-state"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div><span>'+tip+'</span></div></div>';
-            return;
+return;
         }
 
         filteredGames.forEach(function(item) {
@@ -668,16 +689,11 @@ container.appendChild(div);
                 tagWrap.appendChild(span);
             });
         }
-
         document.getElementById("detail-text").innerHTML = game.content.replace(/\n/g, '<br>');
-        document.getElementById("detailFavBtn").onclick = ()=>toggleFav(game.id);
-        renderFavBtn();
-
         var linkCard = document.getElementById("link-card");
         var linkTextEl = document.getElementById("link-url");
         var url = game.link;
         linkTextEl.innerText = url;
-
         linkCard.onclick = async function () {
             try {
                 var opened = window.open(url, "_blank");
@@ -691,6 +707,9 @@ container.appendChild(div);
                 }
             }
         };
+        renderFavBtn();
+        document.getElementById("btn-fav").onclick = ()=>toggleFav(game.id);
+        document.getElementById("btn-share").onclick = ()=>shareGame(game);
 
         var page = document.getElementById("detail-page");
         page.style.display = "block";
@@ -718,16 +737,19 @@ container.appendChild(div);
     });
 
     // 底部导航切换
-    document.querySelectorAll(".nav-item[data-mode]").forEach(el=>{
+    document.querySelectorAll(".nav-item[data-view]").forEach(el=>{
         el.onclick = ()=>{
-            displayMode = el.dataset.mode;
+            var v = el.dataset.view;
+            displayMode = v;
             document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
             el.classList.add("active");
-            renderTags();
             filterGames();
             renderGrid();
         }
-    })
+    });
+    document.getElementById("btn-scroll-top").onclick = ()=>{
+        window.scrollTo({top:0, behavior:"smooth"});
+    };
 
     // 滚动事件防抖，20ms
     const onScroll = debounce(function() {
