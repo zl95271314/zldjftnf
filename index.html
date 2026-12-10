@@ -149,7 +149,10 @@
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; }
     .detail-content { padding: 0 20px calc(40px + env(safe-area-inset-bottom)) 20px; margin-top: -30px; }
-    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); margin-bottom: 20px; background: #eee; }
+    
+    /* 详情页大图，加了cursor pointer提示可点击 */
+    .detail-img { width: 100%; height: 220px; object-fit: cover; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); margin-bottom: 20px; background: #eee; cursor: pointer; }
+    
     .detail-title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
     .detail-title { font-size: 24px; font-weight: 900; color: #fff; }
     .detail-date { font-size: 13px; color: #aaa; margin-bottom: 4px; }
@@ -188,6 +191,27 @@
     .nav-item.active { color:#007aff; }
     .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
     body.detail-open .bottom-nav { display:none; }
+
+    /* ======== 新增大图预览层样式 ======== */
+    #image-preview-layer {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 99999;
+        justify-content: center;
+        align-items: center;
+    }
+    #image-preview-layer img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        animation: zoomIn 0.2s ease;
+    }
+    @keyframes zoomIn {
+        from { transform: scale(0.9); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
 </style>
 </head>
 <body>
@@ -238,7 +262,8 @@
     <div class="detail-page" id="detail-page">
         <div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
         <div class="detail-content">
-            <img id="detail-img" class="detail-img" decoding="async">
+            <!-- 这里加了 onclick="showDetailPreview()" -->
+            <img id="detail-img" class="detail-img" decoding="async" onclick="showDetailPreview()">
             <div class="detail-title-row">
                 <div id="detail-title" class="detail-title"></div>
                 <div id="detail-date" class="detail-date"></div>
@@ -259,6 +284,11 @@
                 <div id="link-url" class="link-url"></div>
             </div>
         </div>
+    </div>
+
+    <!-- 新增：全屏图片预览层 -->
+    <div id="image-preview-layer" onclick="closeDetailPreview()">
+        <img id="preview-img" src="" alt="预览">
     </div>
 
     <!-- 底部常驻导航 5 项 -->
@@ -625,28 +655,27 @@ container.appendChild(div);
         document.getElementById("stats").innerText = filteredGames.length + " 部作品";
     }
 
-function filterGames() {
-    var keyword = document.getElementById("search-input").value.toLowerCase();
-    var baseList = games;
-    
-    if(displayMode === "fav"){
-        var favIds = getFavList().map(i=>i.gameId);
-        baseList = games.filter(g => favIds.includes(g.id));
+    function filterGames() {
+        var keyword = document.getElementById("search-input").value.toLowerCase();
+        var baseList = games;
+        
+        if(displayMode === "fav"){
+            var favIds = getFavList().map(i=>i.gameId);
+            baseList = games.filter(g => favIds.includes(g.id));
+        }
+        
+        filteredGames = baseList.filter(function(g) {
+            var matchKeyword = g.title.toLowerCase().indexOf(keyword) !== -1;
+            var matchTag = (currentTag === "全部") || (g.tags && g.tags.indexOf(currentTag) !== -1);
+            return matchKeyword && matchTag;
+        });
+        
+        filteredGames.sort(function(a,b){
+            return new Date(b.date) - new Date(a.date);
+        });
+        
+        updateStats();
     }
-    
-    filteredGames = baseList.filter(function(g) {
-        var matchKeyword = g.title.toLowerCase().indexOf(keyword) !== -1;
-        var matchTag = (currentTag === "全部") || (g.tags && g.tags.indexOf(currentTag) !== -1);
-        return matchKeyword && matchTag;
-    });
-    
-    filteredGames.sort(function(a,b){
-        return new Date(b.date) - new Date(a.date);
-    });
-    
-    updateStats();
-}
-
 
     function renderGrid() {
         var container = document.getElementById("game-container");
@@ -726,6 +755,19 @@ return;
             history.back();
         }
     }
+
+    // === 新增：详情页图片放大预览功能 ===
+    function showDetailPreview() {
+        var imgSrc = document.getElementById("detail-img").src;
+        if(!imgSrc) return;
+        document.getElementById("preview-img").src = imgSrc;
+        document.getElementById("image-preview-layer").style.display = "flex";
+    }
+
+    function closeDetailPreview() {
+        document.getElementById("image-preview-layer").style.display = "none";
+    }
+    // ====================================
 
     window.addEventListener("popstate", function() {
         document.getElementById("detail-page").style.display = "none";
