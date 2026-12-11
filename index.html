@@ -706,12 +706,23 @@ function renderDetailContent(game) {
     // 👇 核心修改：使用 innerHTML 并保留 \n 的换行，这样可以插入图片了 👇
     document.getElementById("detail-text").innerHTML = (game.content || "暂无介绍").replace(/\n/g, '<br>');
 
-    const url = game.link || "";
-    document.getElementById("link-url").textContent = url;
+const url = game.link || "";
+document.getElementById("link-url").textContent = url;
 
-    document.querySelectorAll('.dl-btn').forEach(btn => {
-        btn.classList.remove('active');
-    });
+// 👇 新增：智能判断，如果没有填网盘链接，就隐藏下载面板 👇
+const resBox = document.querySelector(".resource-box");
+const linkCard = document.getElementById("link-card");
+if (!url) {
+    if (resBox) resBox.style.display = "none";
+    if (linkCard) linkCard.style.display = "none";
+} else {
+    if (resBox) resBox.style.display = "block";
+    if (linkCard) linkCard.style.display = "block";
+}
+
+document.querySelectorAll('.dl-btn').forEach(btn => {
+    btn.classList.remove('active');
+});
 
     let activeType = '';
     if (url.includes("quark.cn")) activeType = 'quark';
