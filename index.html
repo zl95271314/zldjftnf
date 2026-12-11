@@ -69,15 +69,29 @@
     .grid-mode .img-wrap { position: relative; width: 100%; padding-top: 75%; background: #eee; }
     .grid-mode .img-wrap img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
     .grid-mode .card-info { padding: 12px; text-align: center; }
-    .grid-mode .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px; display: flex; justify-content: center; align-items: center; gap: 4px; }
+    
+    /* 👇 修复：标题恢复普通文本单行截断，不再从两边切字 👇 */
+    .grid-mode .card-title { 
+        font-size: 15px; font-weight: 800; color: #111; margin-bottom: 4px; 
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+        text-align: center; padding: 0 4px;
+    }
+    
     .grid-mode .card-date { font-size: 11px; color: #888; font-weight: 500; }
 
     .list-mode { display: flex; flex-direction: column; gap: 12px; }
     .list-mode .card { display: flex; background: rgba(255, 255, 255, 0.95); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.15); padding: 10px; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.5); position: relative; }
     .list-mode .img-wrap { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #eee; }
     .list-mode .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .list-mode .card-info { padding: 0 15px; flex-grow: 1; }
-    .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+    .list-mode .card-info { padding: 0 15px; flex-grow: 1; min-width: 0; }
+    
+    /* 👇 修复：列表标题同样恢复单行截断 👇 */
+    .list-mode .card-title { 
+        font-size: 16px; font-weight: 800; color: #111; margin-bottom: 4px; 
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+        text-align: left; 
+    }
+
     .list-mode .card-date { font-size: 12px; color: #888; }
 
     .img-wrap img { 
@@ -87,26 +101,21 @@
         pointer-events: none;
     }
 
-    /* 收藏小星标 */
-    .fav-star { color: #ffb800; font-size: 14px; line-height: 1; flex-shrink: 0; }
-
     .empty-state { grid-column: 1 / -1; width: 100%; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
 
-    .detail-action-row { display: flex; justify-content: center; gap: 36px; margin: 20px 0; }
-    .detail-action-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #ddd; cursor: pointer; }
-    .detail-action-btn svg { width:28px;height:28px; }
+    /* 👇 详情页收藏按钮缩小一半 👇 */
+    .detail-action-row { display: flex; justify-content: center; gap: 24px; margin: 15px 0; }
+    .detail-action-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #ddd; cursor: pointer; }
+    .detail-action-btn svg { width: 16px; height: 16px; } /* 原28px，缩小一半 */
+    .detail-action-btn span { font-size: 11px; } /* 缩小字体 */
     .detail-action-btn.fav-active { color: #ffdd57; }
+    /* 👇 让星星在收藏后变成实心 👇 */
+    .detail-action-btn.fav-active svg { fill: currentColor; } 
 
     .detail-page { 
-        display: none; 
-        position: fixed; 
-        inset: 0; 
-        background: #1a1a2e; 
-        z-index: 100; 
-        overflow-y: auto; 
-        -webkit-overflow-scrolling: touch; 
-        overscroll-behavior-y: contain; 
+        display: none; position: fixed; inset: 0; background: #1a1a2e; 
+        z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; 
     }
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; }
@@ -123,34 +132,19 @@
     .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 16px; white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.1); }
     
     .detail-text img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 8px;
-        margin: 10px 0;
-        display: block;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0;
+        display: block; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     }
 
     .resource-box {
-        position: relative;
-        border: 1px dashed rgba(255, 255, 255, 0.3);
-        border-radius: 16px;
-        padding: 24px 15px 15px;
-        margin-bottom: 16px;
+        position: relative; border: 1px dashed rgba(255, 255, 255, 0.3);
+        border-radius: 16px; padding: 24px 15px 15px; margin-bottom: 16px;
         background: rgba(255, 255, 255, 0.03);
     }
     .resource-title {
-        position: absolute;
-        top: -12px;
-        left: 15px;
-        background: #1a1a2e;
-        padding: 0 10px;
-        color: #ffdd57;
-        font-weight: 800;
-        font-size: 14px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
+        position: absolute; top: -12px; left: 15px; background: #1a1a2e;
+        padding: 0 10px; color: #ffdd57; font-weight: 800; font-size: 14px;
+        display: flex; align-items: center; gap: 6px;
     }
     .resource-content { display: flex; gap: 10px; }
     .dl-col { display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -279,6 +273,8 @@
             </div>
 
             <div id="detail-text" class="detail-text"></div>
+            
+            <!-- 详情页收藏按钮（大小已缩小，实心由 CSS 控制） -->
             <div class="detail-action-row">
                 <div class="detail-action-btn" id="btn-fav">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -287,6 +283,7 @@
                     <span>收藏</span>
                 </div>
             </div>
+            
             <div class="link-card" id="link-card">
                 <div class="link-title"><span>🔗 网盘链接（点击复制/跳转）</span></div>
                 <div id="link-url" class="link-url"></div>
@@ -331,8 +328,6 @@
 
 /* ========== 工具 ========== */
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400";
-
-// 👇 核心优化：图片公用前缀（你以后只需要在 games.js 里写 cbjq.webp 就行了！）
 const IMG_BASE_URL = "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/";
 
 function debounce(fn, delay) {
@@ -354,7 +349,6 @@ function showToast(msg) {
 }
 
 /* ========== 数据 ========== */
-// 💡 优化：直接全自动提取所有标签，彻底解决 NRT/NTR 拼写和漏标签问题！
 const allCategories = [...new Set(games.flatMap(g => g.tags || []))];
 const selectedTagSet = new Set();
 
@@ -368,11 +362,11 @@ function getFavList() {
     try {
         const raw = localStorage.getItem("gameFav");
         const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : []; // 防错：如果不是数组返回空
+        return Array.isArray(list) ? list : []; 
     } catch { return []; }
 }
 function saveFavList(list) {
-    try { // 💡 优化：加上 try-catch 兜底，防止部分 WebView 禁止存储导致报错崩溃
+    try { 
         localStorage.setItem("gameFav", JSON.stringify(list));
     } catch (e) {
         console.warn("本地存储失败，可能是WebView限制", e);
@@ -402,7 +396,6 @@ function renderFavBtn() {
 function toggleTagDisplay() {
     const tagWrap = document.getElementById("tags-container");
     const searchBox = document.getElementById("search-container");
-    // 💡 优化：如果搜索框开着，或者有选中的标签，就显示标签栏（让你知道为什么游戏变少了）
     const show = displayMode !== "fav" && (searchBox.classList.contains("open") || selectedTagSet.size > 0);
     tagWrap.classList.toggle("show", show);
 }
@@ -472,7 +465,7 @@ function renderTags() {
             renderTags();
             filterGames();
             renderGrid();
-            toggleTagDisplay(); // 选中/取消后刷新显示状态
+            toggleTagDisplay();
         };
         container.appendChild(div);
     });
@@ -533,7 +526,6 @@ function renderGrid() {
         img.decoding = "async";
         img.loading = "lazy";
         
-        // 💡 核心优化：自动判断是短名字还是完整链接
         const finalImgSrc = (item.img || "").includes('http') ? item.img : IMG_BASE_URL + item.img;
         img.src = finalImgSrc;
 
@@ -552,21 +544,17 @@ function renderGrid() {
         const titleEl = document.createElement("div");
         titleEl.className = "card-title";
         
-        // 💡 优化：如果是已收藏的游戏，在标题旁边加一个亮黄色的小星星
-        if (isFav(item.id)) {
-            const star = document.createElement("span");
-            star.className = "fav-star";
-            star.textContent = "⭐";
-            titleEl.appendChild(star);
-        }
-
         const titleSpan = document.createElement("span");
         titleSpan.textContent = item.title;
         titleEl.appendChild(titleSpan);
+        
         const dateEl = document.createElement("div");
         dateEl.className = "card-date";
+        
+        // 👇 修复：把星星移到日期文字旁边 👇
         const dateSpan = document.createElement("span");
-        dateSpan.textContent = item.date;
+        dateSpan.textContent = item.date + (isFav(item.id) ? ' ⭐' : '');
+        
         dateEl.appendChild(dateSpan);
         info.appendChild(titleEl);
         info.appendChild(dateEl);
@@ -594,7 +582,7 @@ function renderDetailTags(game) {
             renderTags();
             filterGames();
             renderGrid();
-            toggleTagDisplay(); // 刷新显示状态
+            toggleTagDisplay();
         };
         wrap.appendChild(span);
     });
@@ -604,7 +592,6 @@ function renderDetailContent(game) {
     const detailImg = document.getElementById("detail-img");
     detailImg.dataset.fallback = "";
     
-    // 💡 核心优化：详情页封面图也自动判断前缀
     const finalImgSrc = (game.img || "").includes('http') ? game.img : IMG_BASE_URL + game.img;
     detailImg.src = finalImgSrc;
 
@@ -933,7 +920,6 @@ window.addEventListener("scroll", onScroll, { passive: true });
 function loadTagParam() {
     const params = new URLSearchParams(location.search);
     const t = params.get("tag");
-    // 💡 修复：加上了 allCategories.includes(t) 校验，防止乱传参数导致卡死
     if (t && allCategories.includes(t)) {
         selectedTagSet.add(t);
         document.getElementById("search-container").classList.add("open");
