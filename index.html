@@ -14,6 +14,7 @@
         min-height: 100vh;
         color: #111;
         padding-bottom: 80px;
+        overscroll-behavior-y: none; /* 阻止主页原生下拉刷新 */
     }
 
     /* 顶部吸顶栏 */
@@ -79,7 +80,13 @@
     .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px;}
     .list-mode .card-date { font-size: 12px; color: #888; }
 
-    .img-wrap img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    /* 列表封面禁止长按保存（终极物理屏蔽） */
+    .img-wrap img { 
+        -webkit-touch-callout: none; 
+        -webkit-user-select: none; 
+        user-select: none; 
+        pointer-events: none;
+    }
 
     .empty-state { grid-column: 1 / -1; width: 100%; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
@@ -89,7 +96,16 @@
     .detail-action-btn svg { width:28px;height:28px; }
     .detail-action-btn.fav-active { color: #ffdd57; }
 
-    .detail-page { display: none; position: fixed; inset: 0; background: #1a1a2e; z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .detail-page { 
+        display: none; 
+        position: fixed; 
+        inset: 0; 
+        background: #1a1a2e; 
+        z-index: 100; 
+        overflow-y: auto; 
+        -webkit-overflow-scrolling: touch; 
+        overscroll-behavior-y: contain; /* 阻止详情页原生下拉刷新 */
+    }
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; }
     .detail-content { padding: 0 20px calc(40px + env(safe-area-inset-bottom)) 20px; margin-top: -30px; }
@@ -103,6 +119,84 @@
     .detail-tag { padding: 4px 10px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 12px; color: #ddd; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
     .detail-tag.active { background: #007aff; color: #fff; border-color: #007aff; }
     .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 16px; white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.1); }
+    
+    /* 👇 全新资源下载面板样式 👇 */
+    .resource-box {
+        position: relative;
+        border: 1px dashed rgba(255, 255, 255, 0.3);
+        border-radius: 16px;
+        padding: 24px 15px 15px;
+        margin-bottom: 16px;
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .resource-title {
+        position: absolute;
+        top: -12px;
+        left: 15px;
+        background: #1a1a2e;
+        padding: 0 10px;
+        color: #ffdd57;
+        font-weight: 800;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .resource-content {
+        display: flex;
+        gap: 10px;
+    }
+    .dl-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+    }
+    .tips-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+    }
+    .dl-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #888;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        flex: 1;
+    }
+    .dl-btn.active {
+        background: linear-gradient(135deg, #00a1ff, #007aff);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+        border: 1px solid transparent;
+    }
+    .dl-btn:active { transform: scale(0.96); }
+    
+    .tip-box {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 12px;
+        color: #999;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        line-height: 1.5;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        flex: 1;
+    }
+
     .link-card { background: rgba(255,255,255,0.95); padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); cursor: pointer; }
     .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
@@ -186,6 +280,31 @@
                 <div id="detail-date" class="detail-date"></div>
             </div>
             <div class="detail-tags" id="detail-tags"></div>
+            
+            <!-- 👇 资源下载面板（去掉了UC） 👇 -->
+            <div class="resource-box">
+                <div class="resource-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    资源下载
+                </div>
+                <div class="resource-content">
+                    <div class="dl-col">
+                        <div class="dl-btn" data-type="quark" onclick="handleDlClick('quark')">夸克下载</div>
+                        <div class="dl-btn" data-type="xunlei" onclick="handleDlClick('xunlei')">迅雷下载</div>
+                        <div class="dl-btn" data-type="baidu" onclick="handleDlClick('baidu')">百度下载</div>
+                    </div>
+                    <div class="tips-col">
+                        <div class="tip-box">有问题看网站首页<br>教程排查</div>
+                        <div class="tip-box">全站统一解压密码：<br><span style="color:#ffdd57;font-weight:bold;font-size:15px;margin-top:4px;">5959</span></div>
+                    </div>
+                </div>
+            </div>
+            <!-- 👆 资源下载面板结束 👆 -->
+
             <div id="detail-text" class="detail-text"></div>
             <div class="detail-action-row">
                 <div class="detail-action-btn" id="btn-fav">
@@ -459,6 +578,10 @@ function renderGrid() {
         img.decoding = "async";
         img.loading = "lazy";
         img.src = item.img;
+        // 👇 终极防长按菜单拦截 👇
+        img.oncontextmenu = function() { return false; };
+        img.draggable = false;
+        
         img.onerror = () => {
             if (img.dataset.fallback) return;
             img.dataset.fallback = "1";
@@ -526,20 +649,49 @@ function renderDetailContent(game) {
 
     document.getElementById("detail-text").textContent = game.content || "暂无介绍";
 
-    const url = game.link;
+    const url = game.link || "";
     document.getElementById("link-url").textContent = url;
-    document.getElementById("link-card").onclick = async () => {
+
+    // 👇 智能识别当前链接属于哪个网盘 👇
+    document.querySelectorAll('.dl-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    let activeType = '';
+    if (url.includes("quark.cn")) activeType = 'quark';
+    else if (url.includes("xunlei.com")) activeType = 'xunlei';
+    else if (url.includes("baidu.com")) activeType = 'baidu';
+
+    if (activeType) {
+        const targetBtn = document.querySelector(`.dl-btn[data-type="${activeType}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+    }
+
+    // 共用的下载点击逻辑
+    const doDownload = async (targetUrl) => {
         let opened = null;
-        try { opened = window.open(url, "_blank"); } catch (_) {}
+        try { opened = window.open(targetUrl, "_blank"); } catch (_) {}
         if (!opened) {
             try {
-                await navigator.clipboard.writeText(url);
+                await navigator.clipboard.writeText(targetUrl);
                 alert("✅ 链接已复制，请打开网盘APP访问");
             } catch (_) {
                 alert("❌ 复制失败，请手动复制");
             }
         }
     };
+
+    // 绑定全局点击事件
+    window.handleDlClick = function(type) {
+        if (type === activeType) {
+            doDownload(url);
+        } else {
+            const map = { quark: '夸克', xunlei: '迅雷', baidu: '百度' };
+            alert(`😅 本游戏暂未提供${map[type]}网盘链接，请点击亮起的按钮下载。`);
+        }
+    };
+
+    document.getElementById("link-card").onclick = () => doDownload(url);
 
     renderFavBtn();
 }
