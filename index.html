@@ -228,6 +228,36 @@
     #image-preview-layer img.smooth {
         transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1);
     }
+
+    /* 👇 新增：自定义轻提示（防暴露网址） 👇 */
+    #custom-toast {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        background: rgba(30, 30, 50, 0.95);
+        color: #fff;
+        padding: 14px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        text-align: center;
+        z-index: 999999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s ease;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255,255,255,0.1);
+        pointer-events: none;
+        max-width: 80vw;
+        word-break: break-word;
+    }
+    #custom-toast.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+    }
 </style>
 </head>
 <body>
@@ -281,7 +311,7 @@
             </div>
             <div class="detail-tags" id="detail-tags"></div>
             
-            <!-- 👇 资源下载面板（去掉了UC） 👇 -->
+            <!-- 资源下载面板 -->
             <div class="resource-box">
                 <div class="resource-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
@@ -303,7 +333,6 @@
                     </div>
                 </div>
             </div>
-            <!-- 👆 资源下载面板结束 👆 -->
 
             <div id="detail-text" class="detail-text"></div>
             <div class="detail-action-row">
@@ -325,6 +354,9 @@
     <div id="image-preview-layer">
         <img id="preview-img" src="" alt="预览">
     </div>
+
+    <!-- 自定义提示框 -->
+    <div id="custom-toast"></div>
 
     <!-- 底部常驻导航栏 -->
     <div class="bottom-nav">
@@ -370,6 +402,17 @@ function debounce(fn, delay) {
         clearTimeout(timer);
         timer = setTimeout(() => fn.apply(this, args), delay);
     };
+}
+
+// 👇 新增：自定义提示框显示逻辑 👇
+function showToast(msg) {
+    const toast = document.getElementById("custom-toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    if (window.toastTimer) clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2000); // 2秒后自动消失
 }
 
 /* ========== 数据 ========== */
@@ -674,9 +717,9 @@ function renderDetailContent(game) {
         if (!opened) {
             try {
                 await navigator.clipboard.writeText(targetUrl);
-                alert("✅ 链接已复制，请打开网盘APP访问");
+                showToast("✅ 链接已复制，请打开网盘APP访问"); // 👈 改这里
             } catch (_) {
-                alert("❌ 复制失败，请手动复制");
+                showToast("❌ 复制失败，请手动复制"); // 👈 改这里
             }
         }
     };
@@ -687,7 +730,7 @@ function renderDetailContent(game) {
             doDownload(url);
         } else {
             const map = { quark: '夸克', xunlei: '迅雷', baidu: '百度' };
-            alert(`😅 本游戏暂未提供${map[type]}网盘链接，请点击亮起的按钮下载。`);
+            showToast(`😅 本游戏暂未提供${map[type]}网盘链接`); // 👈 改这里
         }
     };
 
