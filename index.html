@@ -174,6 +174,43 @@
     .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
     body.detail-open .bottom-nav { display:none; }
 
+    /* 新增的悬浮返回顶部按钮 */
+    #floating-top-btn {
+        position: fixed;
+        bottom: 80px; /* 在底部导航栏上方 */
+        right: 20px;
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.15); /* 半透明圆圈 */
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 85;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        cursor: pointer;
+    }
+    #floating-top-btn.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    #floating-top-btn svg {
+        width: 22px;
+        height: 22px;
+        stroke: #fff;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    #floating-top-btn:active {
+        transform: scale(0.9);
+        background: rgba(255, 255, 255, 0.25);
+    }
+
     #image-preview-layer {
         display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
         background: rgba(0, 0, 0, 0.95); z-index: 99999; justify-content: center;
@@ -333,7 +370,15 @@
 
     <div id="custom-toast"></div>
 
+    <!-- 悬浮返回顶部按钮 -->
+    <div id="floating-top-btn" onclick="scrollToTop()">
+        <svg viewBox="0 0 24 24" fill="none">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
+
     <div class="bottom-nav">
+        <!-- 1. 首页 -->
         <div class="nav-item active" data-view="home">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -341,19 +386,8 @@
             </svg>
             <span>首页</span>
         </div>
-        <div class="nav-item" data-view="fav">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-            </svg>
-            <span>收藏</span>
-        </div>
-        <div class="nav-item" onclick="toggleSearch()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20l-3.5-3.5"></path>
-            </svg>
-            <span>搜索</span>
-        </div>
+        
+        <!-- 2. 关于 -->
         <div class="nav-item" onclick="showAbout()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -362,11 +396,22 @@
             </svg>
             <span>关于</span>
         </div>
-        <div class="nav-item" id="btn-scroll-top">
+
+        <!-- 3. 搜索 -->
+        <div class="nav-item" onclick="toggleSearch()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="18 15 12 9 6 15"></polyline>
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
             </svg>
-            <span>顶部</span>
+            <span>搜索</span>
+        </div>
+
+        <!-- 4. 收藏 -->
+        <div class="nav-item" data-view="fav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span>收藏</span>
         </div>
     </div>
 
@@ -916,6 +961,32 @@ window.addEventListener("popstate", e => {
     const hash = location.hash;
     const state = e.state || {};
 
+    // 处理底部导航“收藏”和“首页”的返回逻辑
+    if (hash === "#fav") {
+        displayMode = "fav";
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+        const favBtn = document.querySelector('.nav-item[data-view="fav"]');
+        if (favBtn) favBtn.classList.add("active");
+        filterGames();
+        renderGrid();
+        toggleTagDisplay();
+        
+        previewLayer.style.display = "none";
+        document.getElementById("detail-page").style.display = "none";
+        document.getElementById("about-layer").style.display = "none";
+        setBodyDetailOpen(false);
+        return;
+    } else if (!hash) {
+        // 退回到没有 hash 时，重置为首页状态
+        displayMode = "home";
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+        const homeBtn = document.querySelector('.nav-item[data-view="home"]');
+        if (homeBtn) homeBtn.classList.add("active");
+        filterGames();
+        renderGrid();
+        toggleTagDisplay();
+    }
+
     if (hash === "#about") {
         previewLayer.style.display = "none"; 
         document.getElementById("about-layer").style.display = "flex"; 
@@ -984,27 +1055,43 @@ window.addEventListener("popstate", e => {
 /* ========== 底部导航 ========== */
 document.querySelectorAll(".nav-item[data-view]").forEach(el => {
     el.addEventListener("click", () => {
-        displayMode = el.dataset.view;
+        const view = el.dataset.view;
+        if (displayMode === view) return; // 如果点的是当前页面，不触发历史记录
+
+        displayMode = view;
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
         el.classList.add("active");
         filterGames();
         renderGrid();
         toggleTagDisplay();
+
+        // 给底部导航加入历史记录，防止返回直接退出 APP
+        if (view === "fav" && location.hash !== "#fav") {
+            history.pushState({ layer: "fav" }, "", "#fav");
+        } else if (view === "home" && location.hash === "#fav") {
+            // 从收藏点回首页时，压入一个空 hash 记录
+            history.pushState({ layer: "home" }, "", location.pathname + location.search);
+        }
     });
 });
 
-document.getElementById("btn-scroll-top").onclick = () => {
+/* ========== 悬浮返回顶部 ========== */
+function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
-};
+}
 
-document.getElementById("btn-fav").addEventListener("click", () => {
-    if (currentDetailGame) toggleFav(currentDetailGame.id);
-});
-
-/* ========== 顶部吸顶 ========== */
+/* ========== 顶部吸顶与悬浮按钮显示 ========== */
 const onScroll = debounce(() => {
     const topSticky = document.getElementById("topSticky");
     topSticky.classList.toggle("scrolled", window.scrollY > 60);
+
+    // 控制悬浮按钮显示/隐藏：滑动超过300像素时显示
+    const floatBtn = document.getElementById("floating-top-btn");
+    if (window.scrollY > 300) {
+        floatBtn.classList.add("show");
+    } else {
+        floatBtn.classList.remove("show");
+    }
 }, 20);
 window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -1022,7 +1109,7 @@ function loadTagParam() {
 }
 
 /* ========== 初始化 ========== */
-if (location.hash === "#detail" || location.hash === "#image" || location.hash === "#about") {
+if (location.hash === "#detail" || location.hash === "#image" || location.hash === "#about" || location.hash === "#fav") {
     history.replaceState(null, "", location.pathname + location.search);
 }
 
