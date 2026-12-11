@@ -14,7 +14,7 @@
         min-height: 100vh;
         color: #111;
         padding-bottom: 80px;
-        overscroll-behavior-y: none; /* 阻止主页原生下拉刷新 */
+        overscroll-behavior-y: none; 
     }
 
     /* 顶部吸顶栏 */
@@ -55,7 +55,6 @@
     .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
     .clear-btn { display: none; color: #999; font-size: 18px; cursor: pointer; padding: 0 5px; }
 
-    /* 标签容器移入吸顶栏内部 */
     .tags-container { display: none; gap: 6px; padding: 0 20px 12px 20px; flex-wrap: wrap; }
     .tags-container.show { display: flex; }
     .tag-btn { padding: 5px 11px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 11px; font-weight: 600; color: #ddd; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); }
@@ -66,19 +65,19 @@
     .game-container { padding: 0 20px; transition: all 0.3s; }
 
     .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-mode .card { background: rgba(255, 255, 255, 0.95); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); cursor: pointer; }
+    .grid-mode .card { background: rgba(255, 255, 255, 0.95); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); cursor: pointer; position: relative; }
     .grid-mode .img-wrap { position: relative; width: 100%; padding-top: 75%; background: #eee; }
     .grid-mode .img-wrap img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
     .grid-mode .card-info { padding: 12px; text-align: center; }
-    .grid-mode .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px; }
+    .grid-mode .card-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px; display: flex; justify-content: center; align-items: center; gap: 4px; }
     .grid-mode .card-date { font-size: 11px; color: #888; font-weight: 500; }
 
     .list-mode { display: flex; flex-direction: column; gap: 12px; }
-    .list-mode .card { display: flex; background: rgba(255, 255, 255, 0.95); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.15); padding: 10px; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.5); }
+    .list-mode .card { display: flex; background: rgba(255, 255, 255, 0.95); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.15); padding: 10px; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.5); position: relative; }
     .list-mode .img-wrap { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #eee; }
     .list-mode .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .list-mode .card-info { padding: 0 15px; flex-grow: 1; }
-    .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px;}
+    .list-mode .card-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
     .list-mode .card-date { font-size: 12px; color: #888; }
 
     .img-wrap img { 
@@ -87,6 +86,9 @@
         user-select: none; 
         pointer-events: none;
     }
+
+    /* 收藏小星标 */
+    .fav-star { color: #ffb800; font-size: 14px; line-height: 1; flex-shrink: 0; }
 
     .empty-state { grid-column: 1 / -1; width: 100%; text-align: center; padding: 50px 20px; color: #aaa; display: flex; flex-direction: column; align-items: center; }
     .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
@@ -150,59 +152,26 @@
         align-items: center;
         gap: 6px;
     }
-    .resource-content {
-        display: flex;
-        gap: 10px;
-    }
-    .dl-col {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        flex: 1;
-    }
-    .tips-col {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        flex: 1;
-    }
+    .resource-content { display: flex; gap: 10px; }
+    .dl-col { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .tips-col { display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .dl-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 12px 0;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 600;
-        color: #888;
-        cursor: pointer;
-        transition: all 0.2s;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        flex: 1;
+        display: flex; align-items: center; justify-content: center; padding: 12px 0;
+        border-radius: 8px; font-size: 14px; font-weight: 600; color: #888;
+        cursor: pointer; transition: all 0.2s; background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.05); flex: 1;
     }
     .dl-btn.active {
-        background: linear-gradient(135deg, #00a1ff, #007aff);
-        color: #fff;
-        box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
-        border: 1px solid transparent;
+        background: linear-gradient(135deg, #00a1ff, #007aff); color: #fff;
+        box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3); border: 1px solid transparent;
     }
     .dl-btn:active { transform: scale(0.96); }
     
     .tip-box {
-        background: rgba(255, 255, 255, 0.06);
-        border-radius: 8px;
-        padding: 12px;
-        font-size: 12px;
-        color: #999;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        line-height: 1.5;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        flex: 1;
+        background: rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 12px;
+        font-size: 12px; color: #999; text-align: center; display: flex;
+        flex-direction: column; justify-content: center; align-items: center;
+        line-height: 1.5; border: 1px solid rgba(255, 255, 255, 0.05); flex: 1;
     }
 
     .link-card { background: rgba(255,255,255,0.95); padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); cursor: pointer; }
@@ -216,60 +185,30 @@
     body.detail-open .bottom-nav { display:none; }
 
     #image-preview-layer {
-        display: none;
-        position: fixed;
-        top: 0; left: 0; width: 100vw; height: 100vh;
-        background: rgba(0, 0, 0, 0.95);
-        z-index: 99999;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        touch-action: none;
+        display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background: rgba(0, 0, 0, 0.95); z-index: 99999; justify-content: center;
+        align-items: center; overflow: hidden; touch-action: none;
     }
     #image-preview-layer img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-        will-change: transform;
-        transition: none;
+        max-width: 100%; max-height: 100%; object-fit: contain;
+        will-change: transform; transition: none;
     }
-    #image-preview-layer img.smooth {
-        transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1);
-    }
+    #image-preview-layer img.smooth { transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1); }
 
     #custom-toast {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.9);
-        background: rgba(30, 30, 50, 0.95);
-        color: #fff;
-        padding: 14px 20px;
-        border-radius: 12px;
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1.5;
-        text-align: center;
-        z-index: 999999;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.25s ease;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        border: 1px solid rgba(255,255,255,0.1);
-        pointer-events: none;
-        max-width: 80vw;
+        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
+        background: rgba(30, 30, 50, 0.95); color: #fff; padding: 14px 20px;
+        border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.5;
+        text-align: center; z-index: 999999; opacity: 0; visibility: hidden;
+        transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255,255,255,0.1); pointer-events: none; max-width: 80vw;
         word-break: break-word;
     }
-    #custom-toast.show {
-        opacity: 1;
-        visibility: visible;
-        transform: translate(-50%, -50%) scale(1);
-    }
+    #custom-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 </style>
 </head>
 <body>
 
-    <!-- 顶部吸顶栏 -->
     <div class="top-sticky" id="topSticky">
         <div class="marquee-container">
             <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
@@ -317,7 +256,6 @@
             </div>
             <div class="detail-tags" id="detail-tags"></div>
             
-            <!-- 资源下载面板 -->
             <div class="resource-box">
                 <div class="resource-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
@@ -356,15 +294,12 @@
         </div>
     </div>
 
-    <!-- 全屏图片预览层 -->
     <div id="image-preview-layer">
         <img id="preview-img" src="" alt="预览">
     </div>
 
-    <!-- 自定义提示框 -->
     <div id="custom-toast"></div>
 
-    <!-- 底部常驻导航栏 -->
     <div class="bottom-nav">
         <div class="nav-item active" data-view="home">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -389,15 +324,16 @@
         </div>
     </div>
 
-<!-- 👇 核心：先引入数据文件 👇 -->
 <script src="games.js"></script>
 
-<!-- 👇 下面是你的主程序代码 👇 -->
 <script>
 'use strict';
 
 /* ========== 工具 ========== */
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400";
+
+// 👇 核心优化：图片公用前缀（你以后只需要在 games.js 里写 cbjq.webp 就行了！）
+const IMG_BASE_URL = "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/";
 
 function debounce(fn, delay) {
     let timer;
@@ -417,8 +353,9 @@ function showToast(msg) {
     }, 2000);
 }
 
-/* ========== 分类标签 ========== */
-const allCategories = ["手游", "同人", "3D", "AVG", "SLG", "RPG", "视觉小说", "单机", "asmr", "NRT", "ACT", "柚子社", "海豹社", "竹子社"];
+/* ========== 数据 ========== */
+// 💡 优化：直接全自动提取所有标签，彻底解决 NRT/NTR 拼写和漏标签问题！
+const allCategories = [...new Set(games.flatMap(g => g.tags || []))];
 const selectedTagSet = new Set();
 
 let currentView = "grid";
@@ -430,11 +367,16 @@ let filteredGames = games.slice();
 function getFavList() {
     try {
         const raw = localStorage.getItem("gameFav");
-        return raw ? JSON.parse(raw) : [];
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : []; // 防错：如果不是数组返回空
     } catch { return []; }
 }
 function saveFavList(list) {
-    localStorage.setItem("gameFav", JSON.stringify(list));
+    try { // 💡 优化：加上 try-catch 兜底，防止部分 WebView 禁止存储导致报错崩溃
+        localStorage.setItem("gameFav", JSON.stringify(list));
+    } catch (e) {
+        console.warn("本地存储失败，可能是WebView限制", e);
+    }
 }
 function isFav(gameId) {
     return getFavList().some(item => item.gameId === gameId);
@@ -460,7 +402,8 @@ function renderFavBtn() {
 function toggleTagDisplay() {
     const tagWrap = document.getElementById("tags-container");
     const searchBox = document.getElementById("search-container");
-    const show = displayMode !== "fav" && searchBox.classList.contains("open");
+    // 💡 优化：如果搜索框开着，或者有选中的标签，就显示标签栏（让你知道为什么游戏变少了）
+    const show = displayMode !== "fav" && (searchBox.classList.contains("open") || selectedTagSet.size > 0);
     tagWrap.classList.toggle("show", show);
 }
 
@@ -529,6 +472,7 @@ function renderTags() {
             renderTags();
             filterGames();
             renderGrid();
+            toggleTagDisplay(); // 选中/取消后刷新显示状态
         };
         container.appendChild(div);
     });
@@ -588,7 +532,11 @@ function renderGrid() {
         const img = document.createElement("img");
         img.decoding = "async";
         img.loading = "lazy";
-        img.src = item.img;
+        
+        // 💡 核心优化：自动判断是短名字还是完整链接
+        const finalImgSrc = (item.img || "").includes('http') ? item.img : IMG_BASE_URL + item.img;
+        img.src = finalImgSrc;
+
         img.oncontextmenu = function() { return false; };
         img.draggable = false;
         
@@ -603,6 +551,15 @@ function renderGrid() {
         info.className = "card-info";
         const titleEl = document.createElement("div");
         titleEl.className = "card-title";
+        
+        // 💡 优化：如果是已收藏的游戏，在标题旁边加一个亮黄色的小星星
+        if (isFav(item.id)) {
+            const star = document.createElement("span");
+            star.className = "fav-star";
+            star.textContent = "⭐";
+            titleEl.appendChild(star);
+        }
+
         const titleSpan = document.createElement("span");
         titleSpan.textContent = item.title;
         titleEl.appendChild(titleSpan);
@@ -637,6 +594,7 @@ function renderDetailTags(game) {
             renderTags();
             filterGames();
             renderGrid();
+            toggleTagDisplay(); // 刷新显示状态
         };
         wrap.appendChild(span);
     });
@@ -645,7 +603,11 @@ function renderDetailTags(game) {
 function renderDetailContent(game) {
     const detailImg = document.getElementById("detail-img");
     detailImg.dataset.fallback = "";
-    detailImg.src = game.img;
+    
+    // 💡 核心优化：详情页封面图也自动判断前缀
+    const finalImgSrc = (game.img || "").includes('http') ? game.img : IMG_BASE_URL + game.img;
+    detailImg.src = finalImgSrc;
+
     detailImg.onerror = () => {
         if (detailImg.dataset.fallback) return;
         detailImg.dataset.fallback = "1";
@@ -971,6 +933,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
 function loadTagParam() {
     const params = new URLSearchParams(location.search);
     const t = params.get("tag");
+    // 💡 修复：加上了 allCategories.includes(t) 校验，防止乱传参数导致卡死
     if (t && allCategories.includes(t)) {
         selectedTagSet.add(t);
         document.getElementById("search-container").classList.add("open");
