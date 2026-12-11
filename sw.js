@@ -1,5 +1,5 @@
 const CACHE_NAME = "game-lib-cache-v1";
-const SKIP_HOST = ["pan.xunlei.com", "pan.quark.cn", "pan.baidu.com"];
+const SKIP_HOST = ["pan.xunlei.com", "pan.quark.cn", "pan.baidu.com", "abacus.jasoncameron.dev"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
@@ -16,7 +16,6 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // html 文件：网络优先，网络失败才读缓存兜底
   if (url.pathname.endsWith(".html") || url.pathname === "/") {
     e.respondWith(
       fetch(req)
@@ -29,7 +28,6 @@ self.addEventListener("fetch", (e) => {
         .catch(() => caches.match(req))
     );
   } else {
-    // 其余资源（图片等）：缓存优先
     e.respondWith(
       caches.match(req).then(async cached => {
         if (cached) return cached;
