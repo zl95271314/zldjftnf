@@ -12,28 +12,36 @@
     };
 })();
 
+const API_BASE = "https://abacus.jasoncameron.dev";
+const NAMESPACE = "zl95271314";
+
 function trackView(gameId) {
     const viewEl = document.getElementById("stat-views");
     const dlEl = document.getElementById("stat-downloads");
     if (!viewEl) return;
     
-    fetch(`https://api.counterapi.dev/v1/zl95271314/game_views_${gameId}/up`)
+    const t = Date.now();
+    
+    fetch(`${API_BASE}/hit/${NAMESPACE}/game_views_${gameId}?t=${t}`)
         .then(res => res.json())
-        .then(data => { viewEl.textContent = data.value; })
-        .catch(() => { viewEl.textContent = "999+"; });
+        .then(data => { viewEl.textContent = data.value || 0; })
+        .catch(() => { viewEl.textContent = "0"; });
         
     if (dlEl) {
-        fetch(`https://api.counterapi.dev/v1/zl95271314/game_dls_${gameId}`)
+        fetch(`${API_BASE}/get/${NAMESPACE}/game_dls_${gameId}?t=${t}`)
             .then(res => res.json())
             .then(data => { dlEl.textContent = data.value || 0; })
-            .catch(() => { dlEl.textContent = "50+"; });
+            .catch(() => { dlEl.textContent = "0"; });
     }
 }
 
 function trackDownload(gameId) {
     const dlEl = document.getElementById("stat-downloads");
-    fetch(`https://api.counterapi.dev/v1/zl95271314/game_dls_${gameId}/up`)
+    if (!dlEl) return;
+    
+    const t = Date.now();
+    fetch(`${API_BASE}/hit/${NAMESPACE}/game_dls_${gameId}?t=${t}`)
         .then(res => res.json())
-        .then(data => { if (dlEl) dlEl.textContent = data.value; })
+        .then(data => { dlEl.textContent = data.value || 0; })
         .catch(() => {});
 }
