@@ -216,19 +216,6 @@
     .about-content p { margin-bottom: 10px; }
     .about-highlight span { color: #ffdd57; font-weight: bold; font-size: 16px; }
     .about-disclaimer { font-size: 12px; color: #999; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px; }
-    .about-group-text { text-align: center; margin-top: 15px !important; color: #fff; }
-    #about-qrcode {
-        width: 160px; 
-        height: auto; 
-        object-fit: contain; 
-        border-radius: 8px;
-        margin: 15px auto 0; 
-        display: block; 
-        background: #fff; 
-        padding: 6px; 
-        border: 1px solid rgba(255,255,255,0.2);
-        cursor: pointer;
-    }
 </style>
 </head>
 <body>
@@ -280,10 +267,10 @@
             </div>
             <div class="detail-tags" id="detail-tags"></div>
             
-            <!-- 浏览和下载统计框 -->
+            <!-- 浏览和下载统计框（已去除图标） -->
             <div style="font-size: 12px; color: #999; margin-bottom: 15px; display: flex; gap: 16px; align-items: center;">
-                <span>👀 浏览: <span id="stat-views" style="color: #007aff; font-weight: bold;">...</span></span>
-                <span>⬇️ 下载: <span id="stat-downloads" style="color: #00c3ff; font-weight: bold;">...</span></span>
+                <span>浏览: <span id="stat-views" style="color: #007aff; font-weight: bold;">...</span></span>
+                <span>下载: <span id="stat-downloads" style="color: #00c3ff; font-weight: bold;">...</span></span>
             </div>
             
             <div class="resource-box">
@@ -326,7 +313,7 @@
         </div>
     </div>
 
-    <!-- 关于本站弹窗 -->
+    <!-- 关于本站弹窗（已净化，无加群和二维码） -->
     <div id="about-layer">
         <div class="about-card">
             <div class="about-close" onclick="closeAbout()">×</div>
@@ -336,8 +323,6 @@
                 <p>本站致力于为大家提供各类精品单机与特色游戏资源，主打纯净、便捷的下载体验。</p>
                 <p class="about-highlight">【解压说明】<br>全站所有资源统一解压密码为：<span>5959</span>。</p>
                 <p class="about-disclaimer">【免责声明】<br>本APP内所有资源均收集于互联网，仅供学习和交流使用，请于下载后24小时内删除。严禁用于任何商业用途！如需长期使用，请支持正版。</p>
-                <p class="about-group-text">【加群交流】<br>遇到链接失效、解压问题或想催更，欢迎扫描下方二维码加入官方QQ群！</p>
-                <img id="about-qrcode" src="" alt="QQ群二维码" onclick="previewQRCode()">
             </div>
         </div>
     </div>
@@ -416,8 +401,7 @@ function showToast(msg) {
 /* ========== 关于弹窗逻辑 ========== */
 function showAbout() {
     const layer = document.getElementById("about-layer");
-    const img = document.getElementById("about-qrcode");
-    img.src = IMG_BASE_URL + "qq_group.webp"; 
+    document.body.style.overflow = "hidden"; // 阻止底部背景滑动
     layer.style.display = "flex";
     
     if (location.hash !== "#about") {
@@ -426,6 +410,7 @@ function showAbout() {
 }
 
 function closeAbout() {
+    document.body.style.overflow = ""; // 恢复背景滑动
     if (location.hash === "#about") {
         history.back();
     } else {
@@ -438,19 +423,6 @@ document.getElementById("about-layer").addEventListener("click", (e) => {
         closeAbout();
     }
 });
-
-function previewQRCode() {
-    const qrSrc = document.getElementById("about-qrcode").src;
-    if (!qrSrc) return;
-    
-    previewImg.src = qrSrc;
-    resetZoom();
-    previewLayer.style.display = "flex";
-    
-    if (location.hash !== "#qr") {
-        history.pushState({ layer: "qr" }, "", "#qr");
-    }
-}
 
 /* ========== 数据 ========== */
 const allCategories = [...new Set(games.flatMap(g => g.tags || []))];
@@ -868,7 +840,7 @@ function showDetailPreview() {
 }
 
 function closePreview() {
-    if (location.hash === "#image" || location.hash === "#qr") history.back();
+    if (location.hash === "#image") history.back();
     else previewLayer.style.display = "none";
 }
 
@@ -944,15 +916,10 @@ window.addEventListener("popstate", e => {
     const hash = location.hash;
     const state = e.state || {};
 
-    if (hash === "#qr") {
-        document.getElementById("about-layer").style.display = "none"; 
-        previewLayer.style.display = "flex"; 
-        return;
-    }
-    
     if (hash === "#about") {
         previewLayer.style.display = "none"; 
         document.getElementById("about-layer").style.display = "flex"; 
+        document.body.style.overflow = "hidden";
         return;
     } else {
         document.getElementById("about-layer").style.display = "none";
@@ -1055,7 +1022,7 @@ function loadTagParam() {
 }
 
 /* ========== 初始化 ========== */
-if (location.hash === "#detail" || location.hash === "#image" || location.hash === "#about" || location.hash === "#qr") {
+if (location.hash === "#detail" || location.hash === "#image" || location.hash === "#about") {
     history.replaceState(null, "", location.pathname + location.search);
 }
 
