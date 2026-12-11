@@ -120,6 +120,16 @@
     .detail-tag.active { background: #007aff; color: #fff; border-color: #007aff; }
     .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 16px; white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.1); }
     
+    /* 👇 新增：详情页内插入图片的自适应样式 👇 */
+    .detail-text img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 10px 0;
+        display: block;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
     .resource-box {
         position: relative;
         border: 1px dashed rgba(255, 255, 255, 0.3);
@@ -290,7 +300,6 @@
                 <span class="clear-btn" id="clear-btn" onclick="clearSearch()">✖</span>
             </div>
         </div>
-        <!-- 👇 将标签移入吸顶栏 👇 -->
         <div class="tags-container" id="tags-container"></div>
     </div>
 
@@ -515,22 +524,19 @@ function toggleView() {
     renderGrid();
 }
 
-// 👇 修复：加入历史记录控制，防侧滑退出 👇
 function toggleSearch() {
     const box = document.getElementById("search-container");
     const input = document.getElementById("search-input");
     
     if (box.classList.contains("open")) {
-        // 如果已打开，尝试关闭
         if (location.hash === "#search") {
-            history.back(); // 触发 popstate 去接管关闭逻辑
+            history.back(); 
         } else {
             box.classList.remove("open");
             clearSearch();
             toggleTagDisplay();
         }
     } else {
-        // 如果未打开，尝试展开
         box.classList.add("open");
         input.focus();
         toggleTagDisplay();
@@ -697,7 +703,8 @@ function renderDetailContent(game) {
 
     renderDetailTags(game);
 
-    document.getElementById("detail-text").textContent = game.content || "暂无介绍";
+    // 👇 核心修改：使用 innerHTML 并保留 \n 的换行，这样可以插入图片了 👇
+    document.getElementById("detail-text").innerHTML = (game.content || "暂无介绍").replace(/\n/g, '<br>');
 
     const url = game.link || "";
     document.getElementById("link-url").textContent = url;
@@ -896,25 +903,22 @@ previewImg.addEventListener("touchend", e => {
     }
 });
 
-/* ========== 历史状态拦截（核心修复） ========== */
+/* ========== 历史状态拦截 ========== */
 window.addEventListener("popstate", e => {
     const hash = location.hash;
     const state = e.state || {};
 
-    // 1. 优先处理搜索框状态
     const searchBox = document.getElementById("search-container");
     if (hash === "#search") {
         searchBox.classList.add("open");
     } else {
-        // 如果是回退到了非搜索状态，且搜索框是打开的，就关掉它
         if (searchBox.classList.contains("open")) {
             searchBox.classList.remove("open");
-            clearSearch(); // 调用现成的清空渲染方法
+            clearSearch();
         }
     }
-    toggleTagDisplay(); // 刷新标签栏的显示
+    toggleTagDisplay();
 
-    // 2. 处理大图预览状态
     if (hash === "#image") {
         const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
         if (!game) {
@@ -933,7 +937,6 @@ window.addEventListener("popstate", e => {
         return;
     }
 
-    // 3. 处理详情页状态
     if (hash === "#detail") {
         const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
         if (!game) {
@@ -954,7 +957,6 @@ window.addEventListener("popstate", e => {
         return;
     }
 
-    // 4. 处理回到主页（无 hash）
     previewLayer.style.display = "none";
     resetZoom();
     document.getElementById("detail-page").style.display = "none";
