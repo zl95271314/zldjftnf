@@ -12,7 +12,7 @@ function getToday() {
 
 const games = [
     {
-        id: 24,
+        id: 1,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "【必看】网站解压详细说明及注意事项",
         date: "2999-12-31",
@@ -21,7 +21,7 @@ const games = [
         link: ""
     },
     {
-        id: 1,
+        id: 2,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/cbjq.webp",
         title: "[安卓]尘白禁区单机版",
         date: "2026-12-09",
@@ -30,7 +30,7 @@ const games = [
         link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#"
     },
     {
-        id: 2,
+        id: 3,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/jczx.webp",
         title: "[安卓]交错战线单机版",
         date: "2026-12-09",
@@ -39,7 +39,7 @@ const games = [
         link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
     },
     {
-        id: 3,
+        id: 4,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/fshx.webp",
         title: "[安卓]绯色回响内购单机版",
         date: "2026-12-10",
@@ -48,7 +48,7 @@ const games = [
         link: "https://pan.xunlei.com/s/VP8_CXsHhGgqo85b4YRwhWl9A1?pwd=siwq#"
     },
     {
-        id: 4,
+        id: 5,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "[PC]魔法少女的魔女审判",
         date: "2026-12-11",
@@ -58,7 +58,7 @@ const games = [
         link: "https://pan.xunlei.com/s/VP8dYwpm4srKtaqXQwmUS2hBA1?pwd=6ixx#"
     },
     {
-        id: 5,
+        id: 6,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏5",
         date: getToday(),
@@ -67,7 +67,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 6,
+        id: 7,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏6",
         date: getToday(),
@@ -76,7 +76,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 7,
+        id: 8,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏7",
         date: getToday(),
@@ -85,7 +85,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 8,
+        id: 9,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏8",
         date: getToday(),
@@ -94,7 +94,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 9,
+        id: 10,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏9",
         date: getToday(),
@@ -103,7 +103,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 10,
+        id: 11,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏10",
         date: getToday(),
@@ -112,7 +112,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 11,
+        id: 12,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏11",
         date: getToday(),
@@ -121,7 +121,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 12,
+        id: 13,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏12",
         date: getToday(),
@@ -130,7 +130,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 13,
+        id: 14,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏13",
         date: getToday(),
@@ -139,7 +139,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 14,
+        id: 15,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏14",
         date: getToday(),
@@ -148,7 +148,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 15,
+        id: 16,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏15",
         date: getToday(),
@@ -157,7 +157,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 16,
+        id: 17,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏16",
         date: getToday(),
@@ -166,7 +166,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 17,
+        id: 18,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏17",
         date: getToday(),
@@ -175,7 +175,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 18,
+        id: 19,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏18",
         date: getToday(),
@@ -184,7 +184,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 19,
+        id: 20,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏19",
         date: getToday(),
@@ -193,7 +193,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 20,
+        id: 21,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏20",
         date: getToday(),
@@ -202,7 +202,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 21,
+        id: 22,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏21",
         date: getToday(),
@@ -211,7 +211,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 22,
+        id: 23,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏22",
         date: getToday(),
@@ -220,7 +220,7 @@ const games = [
         link: "https://pan.baidu.com/"
     },
     {
-        id: 23,
+        id: 24,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
         title: "测试游戏23",
         date: getToday(),
