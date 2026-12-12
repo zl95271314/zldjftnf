@@ -716,7 +716,7 @@ function renderGrid() {
         img.decoding = "async";
         img.loading = "lazy";
         
-        const finalImgSrc = (item.img || "").includes('http') ? item.img : IMG_BASE_URL + item.img;
+        const finalImgSrc = resolveImgSrc(item.img);
         img.src = finalImgSrc;
 
         img.oncontextmenu = function() { return false; };
@@ -777,22 +777,37 @@ function renderDetailTags(game) {
     });
 }
 
+function resolveImgSrc(imgPath) {
+    return (imgPath || "").includes('http') ? imgPath : IMG_BASE_URL + imgPath;
+}
+
 function renderDetailContent(game) {
     const detailImg = document.getElementById("detail-img");
     detailImg.dataset.fallback = "";
-    
-    const finalImgSrc = (game.img || "").includes('http') ? game.img : IMG_BASE_URL + game.img;
-    detailImg.src = finalImgSrc;
 
-    detailImg.onload = ()=>{
+    const finalImgSrc = resolveImgSrc(game.img);
+
+    // 【修复1】重置图片状态：清掉旧图残留 + 移除 loaded，防止上一部游戏封面闪现
+    detailImg.onload = null;
+    detailImg.onerror = null;
+    detailImg.removeAttribute("src");
+    detailImg.classList.remove("loaded");
+
+    // 先绑事件再赋 src（缓存命中时 load 也是异步派发，绑定在前更稳）
+    detailImg.onload = () => {
         detailImg.classList.add("loaded");
-    }
+    };
     detailImg.onerror = () => {
-        if (detailImg.dataset.fallback) return;
+        if (detailImg.dataset.fallback) {
+            detailImg.classList.add("loaded");
+            return;
+        }
         detailImg.dataset.fallback = "1";
         detailImg.src = FALLBACK_IMG;
         detailImg.classList.add("loaded");
     };
+
+    detailImg.src = finalImgSrc;
 
     document.getElementById("detail-title").textContent = game.title;
     document.getElementById("detail-date").textContent = game.date;
@@ -883,6 +898,10 @@ function setBodyDetailOpen(open) {
 
 /* 【修改点4】：优化打开详情页的渲染逻辑，消除闪烁 */
 function openDetail(game) {
+    // 【修复2】提前加载详情图，命中缓存后打开即显示，缩短占位空窗
+    const preload = new Image();
+    preload.src = resolveImgSrc(game.img);
+
     setTimeout(() => {
         try { window.getSelection().removeAllRanges(); } catch (_) {}
     }, 30);
@@ -1102,7 +1121,7 @@ window.addEventListener("popstate", e => {
             currentDetailGame = game;
             renderDetailContent(game);
         }
-        previewImg.src = game.img;
+        previewImg.src = resolveImgSrc(game.img);
         resetZoom();
         previewLayer.style.display = "flex";
         document.getElementById("detail-page").style.display = "block";
