@@ -61,24 +61,6 @@
     .tag-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
     .tag-btn:active { transform: scale(0.96); }
 
-    /* 顶部游戏类型按钮（横排大按钮，整排可左右滑动） */
-    .filter-bar {
-        display: flex; gap: 10px; padding: 0 20px 12px 20px;
-        overflow-x: auto; overflow-y: hidden; white-space: nowrap;
-        -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    }
-    .filter-bar::-webkit-scrollbar { display: none; }
-    .filter-btn {
-        flex: 0 0 auto; min-width: 92px; padding: 10px 20px;
-        font-family: inherit; font-size: 14px; font-weight: 700;
-        color: #ddd; background: rgba(255,255,255,0.14);
-        border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
-        white-space: nowrap; cursor: pointer; transition: all 0.2s;
-        -webkit-appearance: none; appearance: none;
-    }
-    .filter-btn.active { background: #007aff; color: #fff; border-color: #007aff; box-shadow: 0 4px 12px rgba(0,122,255,0.4); }
-    .filter-btn:active { transform: scale(0.96); }
-
     .main-content { padding-bottom: 90px; }
     .game-container { padding: 0 20px; transition: all 0.3s; }
 
@@ -109,10 +91,6 @@
     }
 
     .list-mode .card-date { font-size: 12px; color: #888; }
-
-    .card-stats { display: flex; justify-content: flex-end; gap: 8px; margin-top: 5px; font-size: 10px; color: #888; font-weight: 500; line-height: 1.2; }
-    .card-stats span { white-space: nowrap; }
-    .list-mode .card-stats { margin-top: 3px; }
 
     .img-wrap img { 
         -webkit-touch-callout: none; 
@@ -308,13 +286,6 @@
                 <span class="clear-btn" id="clear-btn" onclick="clearSearch()">✖</span>
             </div>
         </div>
-        <div class="filter-bar" id="filter-bar">
-            <button type="button" class="filter-btn" data-filter="pc" onclick="toggleCategory('pc')">电脑游戏</button>
-            <button type="button" class="filter-btn" data-filter="android" onclick="toggleCategory('android')">安卓游戏</button>
-            <button type="button" class="filter-btn" data-filter="mod" onclick="toggleCategory('mod')">MOD</button>
-            <button type="button" class="filter-btn" data-filter="aux" onclick="toggleCategory('aux')">辅助</button>
-            <button type="button" class="filter-btn welfare-btn" data-filter="welfare" onclick="goWelfare()">福利游戏</button>
-        </div>
         <div class="tags-container" id="tags-container"></div>
     </div>
 
@@ -451,39 +422,8 @@
 'use strict';
 
 /* ========== 工具 ========== */
-const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#2a2a4a"/><text x="50%" y="50%" fill="#888888" font-size="20" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif">暂无封面</text></svg>');
+const FALLBACK_IMG = "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400";
 const IMG_BASE_URL = "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/";
-
-function parseCreateTime(value) {
-    if (value === undefined || value === null || value === "") return 0;
-    if (typeof value === "number") return value;
-    const raw = String(value).trim();
-    let time = Date.parse(raw);
-    if (isNaN(time)) time = Date.parse(raw.replace(/-/g, "/"));
-    if (isNaN(time)) time = Number(raw) || 0;
-    return time;
-}
-
-function getDisplayDate(game) {
-    const value = game.createTime !== undefined && game.createTime !== null ? game.createTime : game.date;
-    if (value === undefined || value === null || value === "") return "";
-    if (typeof value === "number" || /^\d{10,13}$/.test(String(value))) {
-        const d = new Date(Number(value));
-        if (!isNaN(d.getTime())) {
-            const mm = d.getMonth() + 1 < 10 ? "0" + (d.getMonth() + 1) : "" + (d.getMonth() + 1);
-            const dd = d.getDate() < 10 ? "0" + d.getDate() : "" + d.getDate();
-            return d.getFullYear() + "-" + mm + "-" + dd;
-        }
-    }
-    return String(value);
-}
-
-function resolveImgSrc(src) {
-    if (!src) return FALLBACK_IMG;
-    if (/^(https?:)?\/\//.test(src) || /^(data:|file:|blob:)/.test(src)) return src;
-    if (src.indexOf("/") !== -1) return src;
-    return IMG_BASE_URL + src;
-}
 
 function debounce(fn, delay) {
     let timer;
@@ -530,58 +470,13 @@ document.getElementById("about-layer").addEventListener("click", (e) => {
 });
 
 /* ========== 数据 ========== */
-const allCategories = [];
-games.forEach(function(g) {
-    (g.tags || []).forEach(function(t) {
-        if (allCategories.indexOf(t) === -1) allCategories.push(t);
-    });
-});
+const allCategories = [...new Set(games.flatMap(g => g.tags || []))];
 const selectedTagSet = new Set();
 
 let currentView = "grid";
 let displayMode = "home";
 let currentDetailGame = null;
 let filteredGames = games.slice();
-let activeCategory = null;
-
-const CATEGORY_RULES = {
-    pc: ["[PC]", "[电脑]"],
-    android: ["[安卓]", "[AZ]"],
-    mod: ["[MOD]"],
-    aux: ["[科技]", "[辅助]"]
-};
-
-function matchesCategory(title, category) {
-    const rules = CATEGORY_RULES[category];
-    if (!rules) return true;
-    const text = String(title || "").toUpperCase();
-    for (let i = 0; i < rules.length; i++) {
-        if (text.indexOf(rules[i].toUpperCase()) !== -1) return true;
-    }
-    return false;
-}
-
-function toggleCategory(category) {
-    if (category === "welfare") return;
-    activeCategory = activeCategory === category ? null : category;
-    updateFilterButtons();
-    filterGames();
-    renderGrid();
-}
-
-function updateFilterButtons() {
-    const buttons = document.querySelectorAll(".filter-btn[data-filter]");
-    for (let i = 0; i < buttons.length; i++) {
-        const btn = buttons[i];
-        const isActive = activeCategory !== null && btn.getAttribute("data-filter") === activeCategory;
-        if (isActive) btn.classList.add("active");
-        else btn.classList.remove("active");
-    }
-}
-
-function goWelfare() {
-    window.location.href = "welfare.html";
-}
 
 /* ========== 收藏 ========== */
 function getFavList() {
@@ -589,7 +484,7 @@ function getFavList() {
         const raw = localStorage.getItem("gameFav");
         const list = raw ? JSON.parse(raw) : [];
         return Array.isArray(list) ? list : []; 
-    } catch (e) { return []; }
+    } catch { return []; }
 }
 function saveFavList(list) {
     try { 
@@ -707,22 +602,16 @@ function filterGames() {
         baseList = games.filter(g => favIds.has(g.id));
     }
 
-    filteredGames = baseList.filter(function(g) {
-        if (String(g.title || "").toLowerCase().indexOf(keyword) === -1) return false;
-        if (activeCategory && !matchesCategory(g.title, activeCategory)) return false;
-        if (displayMode !== "fav") {
-            for (const t of selectedTagSet) {
-                if (!g.tags || g.tags.indexOf(t) === -1) return false;
-            }
+    filteredGames = baseList.filter(g => {
+        if (!g.title.toLowerCase().includes(keyword)) return false;
+        if (displayMode === "fav") return true;
+        for (const t of selectedTagSet) {
+            if (!g.tags.includes(t)) return false;
         }
         return true;
     });
 
-    filteredGames.sort(function(a, b) {
-        const aTime = a.createTime !== undefined ? a.createTime : a.date;
-        const bTime = b.createTime !== undefined ? b.createTime : b.date;
-        return parseCreateTime(bTime) - parseCreateTime(aTime);
-    });
+    filteredGames.sort((a, b) => b.date.localeCompare(a.date));
     document.getElementById("stats").innerText = filteredGames.length + " 部作品";
 }
 
@@ -747,23 +636,24 @@ function renderGrid() {
     }
 
     const frag = document.createDocumentFragment();
-    filteredGames.forEach(function(item) {
+    filteredGames.forEach(item => {
         const card = document.createElement("div");
         card.className = "card";
-        card.setAttribute("data-game-id", item.id);
-        card.onclick = function() { openDetail(item); };
+        card.onclick = () => openDetail(item);
 
         const imgWrap = document.createElement("div");
         imgWrap.className = "img-wrap";
         const img = document.createElement("img");
         img.decoding = "async";
         img.loading = "lazy";
-        img.src = resolveImgSrc(item.img);
+        
+        const finalImgSrc = (item.img || "").includes('http') ? item.img : IMG_BASE_URL + item.img;
+        img.src = finalImgSrc;
 
         img.oncontextmenu = function() { return false; };
         img.draggable = false;
         
-        img.onerror = function() {
+        img.onerror = () => {
             if (img.dataset.fallback) return;
             img.dataset.fallback = "1";
             img.src = FALLBACK_IMG;
@@ -783,33 +673,17 @@ function renderGrid() {
         dateEl.className = "card-date";
         
         const dateSpan = document.createElement("span");
-        dateSpan.textContent = getDisplayDate(item) + (isFav(item.id) ? ' ⭐' : '');
+        dateSpan.textContent = item.date + (isFav(item.id) ? ' ⭐' : '');
         
         dateEl.appendChild(dateSpan);
-
-        const statsEl = document.createElement("div");
-        statsEl.className = "card-stats";
-        const viewSpan = document.createElement("span");
-        viewSpan.className = "stat-view-count";
-        viewSpan.textContent = "浏览 " + (typeof getCachedStat === "function" ? getCachedStat("v_" + item.id, "0") : "0");
-        const dlSpan = document.createElement("span");
-        dlSpan.className = "stat-download-count";
-        dlSpan.textContent = "下载 " + (typeof getCachedStat === "function" ? getCachedStat("d_" + item.id, "0") : "0");
-        statsEl.appendChild(viewSpan);
-        statsEl.appendChild(dlSpan);
-
         info.appendChild(titleEl);
         info.appendChild(dateEl);
-        info.appendChild(statsEl);
 
         card.appendChild(imgWrap);
         card.appendChild(info);
         frag.appendChild(card);
     });
     container.appendChild(frag);
-    if (typeof initCardStats === "function") {
-        initCardStats(container);
-    }
 }
 
 /* ========== 详情页 ========== */
@@ -837,30 +711,27 @@ function renderDetailTags(game) {
 function renderDetailContent(game) {
     const detailImg = document.getElementById("detail-img");
     detailImg.dataset.fallback = "";
-    detailImg.src = resolveImgSrc(game.img);
+    
+    const finalImgSrc = (game.img || "").includes('http') ? game.img : IMG_BASE_URL + game.img;
+    detailImg.src = finalImgSrc;
 
-    detailImg.onerror = function() {
+    detailImg.onerror = () => {
         if (detailImg.dataset.fallback) return;
         detailImg.dataset.fallback = "1";
         detailImg.src = FALLBACK_IMG;
     };
 
     document.getElementById("detail-title").textContent = game.title;
-    document.getElementById("detail-date").textContent = getDisplayDate(game);
-
-    if (typeof showCachedDetailStats === "function") {
-        showCachedDetailStats(game.id);
-    }
+    document.getElementById("detail-date").textContent = game.date;
 
     renderDetailTags(game);
 
     document.getElementById("detail-text").innerHTML = (game.content || "暂无介绍").replace(/\n/g, '<br>');
 
     const contentImages = document.querySelectorAll("#detail-text img");
-    for (let i = 0; i < contentImages.length; i++) {
-        const contentImg = contentImages[i];
-        contentImg.style.cursor = "pointer";
-        contentImg.onclick = function() {
+    contentImages.forEach(img => {
+        img.style.cursor = "pointer";
+        img.onclick = function() {
             previewImg.src = this.src;
             resetZoom();
             previewLayer.style.display = "flex";
@@ -868,7 +739,7 @@ function renderDetailContent(game) {
                 history.pushState({ layer: "image", gameId: currentDetailGame.id }, "", "#image");
             }
         };
-    }
+    });
 
     const url = game.link || "";
     document.getElementById("link-url").textContent = url;
@@ -883,36 +754,32 @@ function renderDetailContent(game) {
         if (linkCard) linkCard.style.display = "block";
     }
 
-    const dlButtons = document.querySelectorAll('.dl-btn');
-    for (let i = 0; i < dlButtons.length; i++) {
-        dlButtons[i].classList.remove('active');
-    }
+    document.querySelectorAll('.dl-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
 
     let activeType = '';
-    if (url.indexOf("quark.cn") !== -1) activeType = 'quark';
-    else if (url.indexOf("xunlei.com") !== -1) activeType = 'xunlei';
-    else if (url.indexOf("baidu.com") !== -1) activeType = 'baidu';
+    if (url.includes("quark.cn")) activeType = 'quark';
+    else if (url.includes("xunlei.com")) activeType = 'xunlei';
+    else if (url.includes("baidu.com")) activeType = 'baidu';
 
     if (activeType) {
         const targetBtn = document.querySelector(`.dl-btn[data-type="${activeType}"]`);
         if (targetBtn) targetBtn.classList.add('active');
     }
 
-    const doDownload = function(targetUrl, countDownload) {
-        if (countDownload && typeof trackDownload === 'function') {
+    const doDownload = async (targetUrl) => {
+        if (typeof trackDownload === 'function') {
             trackDownload(currentDetailGame.id);
         }
 
         let opened = null;
-        try { opened = window.open(targetUrl, "_blank"); } catch (e) {}
+        try { opened = window.open(targetUrl, "_blank"); } catch (_) {}
         if (!opened) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(targetUrl).then(function() {
-                    showToast("✅ 链接已复制，请打开网盘APP访问");
-                }).catch(function() {
-                    showToast("❌ 复制失败，请手动复制");
-                });
-            } else {
+            try {
+                await navigator.clipboard.writeText(targetUrl);
+                showToast("✅ 链接已复制，请打开网盘APP访问");
+            } catch (_) {
                 showToast("❌ 复制失败，请手动复制");
             }
         }
@@ -920,14 +787,18 @@ function renderDetailContent(game) {
 
     window.handleDlClick = function(type) {
         if (type === activeType) {
-            doDownload(url, true);
+            doDownload(url);
         } else {
             const map = { quark: '夸克', xunlei: '迅雷', baidu: '百度' };
             showToast(`😅 本游戏暂未提供${map[type]}网盘链接`);
         }
     };
 
-    document.getElementById("link-card").onclick = function() { doDownload(url, false); };
+    document.getElementById("link-card").onclick = () => doDownload(url);
+
+    if (typeof trackView === 'function') {
+        trackView(game.id);
+    }
 
     renderFavBtn();
 }
@@ -944,9 +815,6 @@ function openDetail(game) {
 
     currentDetailGame = game;
     renderDetailContent(game);
-    if (typeof trackView === "function") {
-        trackView(game.id);
-    }
 
     const page = document.getElementById("detail-page");
     page.style.display = "block";
@@ -1149,10 +1017,7 @@ window.addEventListener("popstate", e => {
             currentDetailGame = game;
             renderDetailContent(game);
         }
-        if (typeof loadGameStats === "function") {
-            loadGameStats(game.id);
-        }
-        previewImg.src = resolveImgSrc(game.img);
+        previewImg.src = game.img;
         resetZoom();
         previewLayer.style.display = "flex";
         document.getElementById("detail-page").style.display = "block";
@@ -1172,9 +1037,6 @@ window.addEventListener("popstate", e => {
         if (!currentDetailGame || currentDetailGame.id !== game.id) {
             currentDetailGame = game;
             renderDetailContent(game);
-        }
-        if (typeof loadGameStats === "function") {
-            loadGameStats(game.id);
         }
         previewLayer.style.display = "none";
         resetZoom();
@@ -1237,7 +1099,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
 function loadTagParam() {
     const params = new URLSearchParams(location.search);
     const t = params.get("tag");
-    if (t && allCategories.indexOf(t) !== -1) {
+    if (t && allCategories.includes(t)) {
         selectedTagSet.add(t);
         document.getElementById("search-container").classList.add("open");
         if (location.hash !== "#search") {
@@ -1253,7 +1115,6 @@ if (location.hash === "#detail" || location.hash === "#image" || location.hash =
 
 loadTagParam();
 renderTags();
-updateFilterButtons();
 filterGames();
 renderGrid();
 toggleTagDisplay();
