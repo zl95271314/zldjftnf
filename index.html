@@ -32,7 +32,8 @@
     body.detail-open .top-sticky { display: none; }
 
     .header {
-        padding: calc(16px + env(safe-area-inset-top)) 20px 10px 20px;
+        /* 【修改点】：只改了这里的 padding，去掉了安全区代码，消除了大缝隙 */
+        padding: 10px 20px 10px 20px;
         display: flex; justify-content: space-between; align-items: flex-end;
     }
     .title { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
