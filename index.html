@@ -30,7 +30,6 @@
     }
     .top-sticky.scrolled { background: rgba(26, 26, 46, 0.98); }
     
-    /* 【修改点1】：防止底层页面瞬间重排导致视觉抖动 */
     body.detail-open .top-sticky { visibility: hidden; }
 
     .header {
@@ -153,15 +152,9 @@
     .detail-action-btn.fav-active { color: #ffdd57; }
     .detail-action-btn.fav-active svg { fill: currentColor; } 
 
-    /* 【修改点2】：去掉带有位移的fadeUp，改用纯透明度渐变的fadeIn，防止漏出底部缝隙 */
     .detail-page { 
         display: none; position: fixed; inset: 0; background: #1a1a2e; 
         z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
-        /* 动画交由 JS 动态控制 */
-    }
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
     }
 
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
@@ -238,17 +231,15 @@
     .nav-item.active { color:#007aff; }
     .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
     
-    /* 【修改点3】：与顶部同理，改为 visibility 防止重排 */
     body.detail-open .bottom-nav { visibility: hidden; }
 
-    /* 新增的悬浮返回顶部按钮 */
     #floating-top-btn {
         position: fixed;
-        bottom: 80px; /* 在底部导航栏上方 */
+        bottom: 80px;
         right: 20px;
         width: 44px;
         height: 44px;
-        background: rgba(255, 255, 255, 0.15); /* 半透明圆圈 */
+        background: rgba(255, 255, 255, 0.15);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 50%;
         display: flex;
@@ -300,7 +291,6 @@
     }
     #custom-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 
-    /* 关于弹窗样式 */
     #about-layer {
         display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
         z-index: 999999; justify-content: center; align-items: center; backdrop-filter: blur(5px);
@@ -360,7 +350,6 @@
         <div class="game-container grid-mode" id="game-container"></div>
     </div>
 
-    <!-- 详情页 -->
     <div class="detail-page" id="detail-page">
         <div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
         <div class="detail-content">
@@ -419,7 +408,6 @@
         </div>
     </div>
 
-    <!-- 关于本站弹窗 -->
     <div id="about-layer">
         <div class="about-card">
             <div class="about-close" onclick="closeAbout()">×</div>
@@ -439,7 +427,6 @@
 
     <div id="custom-toast"></div>
 
-    <!-- 悬浮返回顶部按钮 -->
     <div id="floating-top-btn" onclick="scrollToTop()">
         <svg viewBox="0 0 24 24" fill="none">
             <polyline points="18 15 12 9 6 15"></polyline>
@@ -447,7 +434,6 @@
     </div>
 
     <div class="bottom-nav">
-        <!-- 1. 首页 -->
         <div class="nav-item active" data-view="home">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -456,7 +442,6 @@
             <span>首页</span>
         </div>
         
-        <!-- 2. 关于 -->
         <div class="nav-item" onclick="showAbout()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -466,7 +451,6 @@
             <span>关于</span>
         </div>
 
-        <!-- 3. 搜索 -->
         <div class="nav-item" onclick="toggleSearch()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -475,7 +459,6 @@
             <span>搜索</span>
         </div>
 
-        <!-- 4. 收藏 -->
         <div class="nav-item" data-view="fav">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -490,7 +473,6 @@
 <script>
 'use strict';
 
-/* ========== 工具 ========== */
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400";
 const IMG_BASE_URL = "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/";
 
@@ -512,10 +494,9 @@ function showToast(msg) {
     }, 2000);
 }
 
-/* ========== 关于弹窗逻辑 ========== */
 function showAbout() {
     const layer = document.getElementById("about-layer");
-    document.body.style.overflow = "hidden"; // 阻止底部背景滑动
+    document.body.style.overflow = "hidden";
     layer.style.display = "flex";
     
     if (location.hash !== "#about") {
@@ -524,7 +505,7 @@ function showAbout() {
 }
 
 function closeAbout() {
-    document.body.style.overflow = ""; // 恢复背景滑动
+    document.body.style.overflow = "";
     if (location.hash === "#about") {
         history.back();
     } else {
@@ -538,7 +519,6 @@ document.getElementById("about-layer").addEventListener("click", (e) => {
     }
 });
 
-/* ========== 数据 ========== */
 const allCategories = [...new Set(games.flatMap(g => g.tags || []))];
 const selectedTagSet = new Set();
 
@@ -547,7 +527,6 @@ let displayMode = "home";
 let currentDetailGame = null;
 let filteredGames = games.slice();
 
-/* ========== 收藏 ========== */
 function getFavList() {
     try {
         const raw = localStorage.getItem("gameFav");
@@ -582,7 +561,6 @@ function renderFavBtn() {
     btn.classList.toggle("fav-active", isFav(currentDetailGame.id));
 }
 
-/* ========== 视图切换 ========== */
 function toggleTagDisplay() {
     const tagWrap = document.getElementById("tags-container");
     const searchBox = document.getElementById("search-container");
@@ -641,7 +619,6 @@ function clearSearch() {
     renderGrid();
 }
 
-/* ========== 标签 ========== */
 function renderTags() {
     const container = document.getElementById("tags-container");
     container.innerHTML = "";
@@ -661,7 +638,6 @@ function renderTags() {
     });
 }
 
-/* ========== 过滤 ========== */
 function filterGames() {
     const keyword = document.getElementById("search-input").value.trim().toLowerCase();
     let baseList = games;
@@ -684,7 +660,6 @@ function filterGames() {
     document.getElementById("stats").innerText = filteredGames.length + " 部作品";
 }
 
-/* ========== 渲染列表 ========== */
 function renderGrid() {
     const container = document.getElementById("game-container");
     container.innerHTML = "";
@@ -755,7 +730,6 @@ function renderGrid() {
     container.appendChild(frag);
 }
 
-/* ========== 详情页 ========== */
 function renderDetailTags(game) {
     const wrap = document.getElementById("detail-tags");
     wrap.innerHTML = "";
@@ -787,13 +761,11 @@ function renderDetailContent(game) {
 
     const finalImgSrc = resolveImgSrc(game.img);
 
-    // 【修复1】重置图片状态：清掉旧图残留 + 移除 loaded，防止上一部游戏封面闪现
     detailImg.onload = null;
     detailImg.onerror = null;
     detailImg.removeAttribute("src");
     detailImg.classList.remove("loaded");
 
-    // 先绑事件再赋 src（缓存命中时 load 也是异步派发，绑定在前更稳）
     detailImg.onload = () => {
         detailImg.classList.add("loaded");
     };
@@ -896,9 +868,7 @@ function setBodyDetailOpen(open) {
     document.body.classList.toggle("detail-open", open);
 }
 
-/* 【修改点4】：优化打开详情页的渲染逻辑，消除闪烁 */
 function openDetail(game) {
-    // 【修复2】提前加载详情图，命中缓存后打开即显示，缩短占位空窗
     const preload = new Image();
     preload.src = resolveImgSrc(game.img);
 
@@ -910,19 +880,9 @@ function openDetail(game) {
     renderDetailContent(game);
 
     const page = document.getElementById("detail-page");
-    
-    // 1. 先去掉旧动画并显示页面
-    page.style.animation = 'none';
     page.style.display = "block";
     page.scrollTop = 0;
     
-    // 2. 使用 rAF 等待下一帧渲染完毕，再执行丝滑的淡入
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            page.style.animation = 'fadeIn 0.2s ease forwards';
-        });
-    });
-
     setBodyDetailOpen(true);
 
     if (location.hash !== "#detail") {
@@ -940,7 +900,6 @@ function closeDetail() {
     }
 }
 
-/* ========== 大图预览 ========== */
 const previewImg = document.getElementById("preview-img");
 const previewLayer = document.getElementById("image-preview-layer");
 
@@ -1060,12 +1019,10 @@ previewImg.addEventListener("touchend", e => {
     }
 });
 
-/* ========== 历史状态拦截 ========== */
 window.addEventListener("popstate", e => {
     const hash = location.hash;
     const state = e.state || {};
 
-    // 处理底部导航“收藏”和“首页”的返回逻辑
     if (hash === "#fav") {
         displayMode = "fav";
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
@@ -1081,7 +1038,6 @@ window.addEventListener("popstate", e => {
         setBodyDetailOpen(false);
         return;
     } else if (!hash) {
-        // 退回到没有 hash 时，重置为首页状态
         displayMode = "home";
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
         const homeBtn = document.querySelector('.nav-item[data-view="home"]');
@@ -1156,11 +1112,10 @@ window.addEventListener("popstate", e => {
     currentDetailGame = null;
 });
 
-/* ========== 底部导航 ========== */
 document.querySelectorAll(".nav-item[data-view]").forEach(el => {
     el.addEventListener("click", () => {
         const view = el.dataset.view;
-        if (displayMode === view) return; // 如果点的是当前页面，不触发历史记录
+        if (displayMode === view) return;
 
         displayMode = view;
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
@@ -1169,27 +1124,22 @@ document.querySelectorAll(".nav-item[data-view]").forEach(el => {
         renderGrid();
         toggleTagDisplay();
 
-        // 给底部导航加入历史记录，防止返回直接退出 APP
         if (view === "fav" && location.hash !== "#fav") {
             history.pushState({ layer: "fav" }, "", "#fav");
         } else if (view === "home" && location.hash === "#fav") {
-            // 从收藏点回首页时，压入一个空 hash 记录
             history.pushState({ layer: "home" }, "", location.pathname + location.search);
         }
     });
 });
 
-/* ========== 悬浮返回顶部 ========== */
 function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ========== 顶部吸顶与悬浮按钮显示 ========== */
 const onScroll = debounce(() => {
     const topSticky = document.getElementById("topSticky");
     topSticky.classList.toggle("scrolled", window.scrollY > 60);
 
-    // 控制悬浮按钮显示/隐藏：滑动超过300像素时显示
     const floatBtn = document.getElementById("floating-top-btn");
     if (window.scrollY > 300) {
         floatBtn.classList.add("show");
@@ -1199,7 +1149,6 @@ const onScroll = debounce(() => {
 }, 20);
 window.addEventListener("scroll", onScroll, { passive: true });
 
-/* ========== URL 参数 ========== */
 function loadTagParam() {
     const params = new URLSearchParams(location.search);
     const t = params.get("tag");
@@ -1212,7 +1161,6 @@ function loadTagParam() {
     }
 }
 
-/* ========== 初始化 ========== */
 if (location.hash === "#detail" || location.hash === "#image" || location.hash === "#about" || location.hash === "#fav") {
     history.replaceState(null, "", location.pathname + location.search);
 }
