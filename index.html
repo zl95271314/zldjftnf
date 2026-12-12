@@ -299,16 +299,18 @@
         <div class="detail-content">
             <img id="detail-img" class="detail-img" decoding="async" onclick="showDetailPreview()">
             <div class="detail-title-row">
-                <div id="detail-title" class="detail-title"></div>
-                <div id="detail-date" class="detail-date"></div>
-            </div>
+    <div id="detail-title" class="detail-title"></div>
+</div>
+
             <div class="detail-tags" id="detail-tags"></div>
             
-            <!-- 浏览和下载统计框（已去除图标） -->
-            <div style="font-size: 12px; color: #999; margin-bottom: 15px; display: flex; gap: 16px; align-items: center;">
-                <span>浏览: <span id="stat-views" style="color: #007aff; font-weight: bold;">...</span></span>
-                <span>下载: <span id="stat-downloads" style="color: #00c3ff; font-weight: bold;">...</span></span>
-            </div>
+            <div style="font-size: 12px; color: #999; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+    <div style="display:flex; gap:16px;">
+        <span>浏览: <span id="stat-views" style="color: #007aff; font-weight: bold;">...</span></span>
+        <span>下载: <span id="stat-downloads" style="color: #00c3ff; font-weight: bold;">...</span></span>
+    </div>
+    <span id="detail-date" class="detail-date"></span>
+</div>
             
             <div class="resource-box">
                 <div class="resource-title">
