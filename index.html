@@ -9,7 +9,7 @@
 
     body {
         background-color: #121224;
-background-image: radial-gradient(circle at top, #22223b, #121224 80%);
+        background-image: radial-gradient(circle at top, #22223b, #121224 80%);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         min-height: 100vh;
         color: #111;
@@ -29,10 +29,11 @@ background-image: radial-gradient(circle at top, #22223b, #121224 80%);
         will-change: background;
     }
     .top-sticky.scrolled { background: rgba(26, 26, 46, 0.98); }
-    body.detail-open .top-sticky { display: none; }
+    
+    /* 【修改点1】：防止底层页面瞬间重排导致视觉抖动 */
+    body.detail-open .top-sticky { visibility: hidden; }
 
     .header {
-        /* 【修改点】：只改了这里的 padding，去掉了安全区代码，消除了大缝隙 */
         padding: 10px 20px 10px 20px;
         display: flex; justify-content: space-between; align-items: flex-end;
     }
@@ -152,15 +153,16 @@ background-image: radial-gradient(circle at top, #22223b, #121224 80%);
     .detail-action-btn.fav-active { color: #ffdd57; }
     .detail-action-btn.fav-active svg { fill: currentColor; } 
 
+    /* 【修改点2】：去掉带有位移的fadeUp，改用纯透明度渐变的fadeIn，防止漏出底部缝隙 */
     .detail-page { 
-    display: none; position: fixed; inset: 0; background: #1a1a2e; 
-    z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
-    animation: fadeUp 0.35s ease;
-}
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+        display: none; position: fixed; inset: 0; background: #1a1a2e; 
+        z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+        /* 动画交由 JS 动态控制 */
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
 
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; }
@@ -235,7 +237,9 @@ background-image: radial-gradient(circle at top, #22223b, #121224 80%);
     .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; color:#bbb; font-size:13px; cursor:pointer; }
     .nav-item.active { color:#007aff; }
     .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
-    body.detail-open .bottom-nav { display:none; }
+    
+    /* 【修改点3】：与顶部同理，改为 visibility 防止重排 */
+    body.detail-open .bottom-nav { visibility: hidden; }
 
     /* 新增的悬浮返回顶部按钮 */
     #floating-top-btn {
@@ -415,7 +419,7 @@ background-image: radial-gradient(circle at top, #22223b, #121224 80%);
         </div>
     </div>
 
-    <!-- 关于本站弹窗（已净化，无加群和二维码） -->
+    <!-- 关于本站弹窗 -->
     <div id="about-layer">
         <div class="about-card">
             <div class="about-close" onclick="closeAbout()">×</div>
@@ -877,6 +881,7 @@ function setBodyDetailOpen(open) {
     document.body.classList.toggle("detail-open", open);
 }
 
+/* 【修改点4】：优化打开详情页的渲染逻辑，消除闪烁 */
 function openDetail(game) {
     setTimeout(() => {
         try { window.getSelection().removeAllRanges(); } catch (_) {}
@@ -886,11 +891,19 @@ function openDetail(game) {
     renderDetailContent(game);
 
     const page = document.getElementById("detail-page");
+    
+    // 1. 先去掉旧动画并显示页面
     page.style.animation = 'none';
-    page.offsetHeight;
-    page.style.animation = 'fadeUp 0.35s ease';
     page.style.display = "block";
     page.scrollTop = 0;
+    
+    // 2. 使用 rAF 等待下一帧渲染完毕，再执行丝滑的淡入
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            page.style.animation = 'fadeIn 0.2s ease forwards';
+        });
+    });
+
     setBodyDetailOpen(true);
 
     if (location.hash !== "#detail") {
