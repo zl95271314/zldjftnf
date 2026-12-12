@@ -24,7 +24,7 @@ const games = [
         id: 1,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/cbjq.webp",
         title: "[安卓]尘白禁区单机版",
-        date: "2026-12-9",
+        date: "2026-12-09",
         tags: ["手游", "单机"],
         content: "尘白禁区单机版 安卓直装    最新版本暖风拂境\n未和谐版本\n包含之前所有版本 全皮肤 纯本地运行 免联网 全角色 武器 外观直接开放\n内置管理工具 无限资源 live2D\n免root 下载解压即玩，免虚拟机\n亲测有效（手机预留最低40G空间）",
         link: "https://pan.xunlei.com/s/VP8QddhzEMNYQrWk__bWs4PgA1?pwd=fd77#"
@@ -33,7 +33,7 @@ const games = [
         id: 2,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/jczx.webp",
         title: "[安卓]交错战线单机版",
-        date: "2026-12-9",
+        date: "2026-12-09",
         tags: ["手游", "单机"],
         content: "交错战线单机版 安卓直装 \n未和谐版本全皮肤 纯本地运行\n\n<img src='https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/jczx1.webp'>\n\n 免联网 全角色直接开放\n内置管理工具 无限资源 live2D\n下载解压即玩\n亲测有效（手机预留最低15G空间）",
         link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
