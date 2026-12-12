@@ -155,7 +155,7 @@ background-image: radial-gradient(circle at top, #22223b, #121224 80%);
     .detail-page { 
     display: none; position: fixed; inset: 0; background: #1a1a2e; 
     z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
-    animation: fadeUp 0.25s ease;
+    animation: fadeUp 0.35s ease;
 }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(12px); }
@@ -870,7 +870,7 @@ function openDetail(game) {
     const page = document.getElementById("detail-page");
     page.style.animation = 'none';
     page.offsetHeight;
-    page.style.animation = 'fadeUp 0.25s ease';
+    page.style.animation = 'fadeUp 0.35s ease';
     page.style.display = "block";
     page.scrollTop = 0;
     setBodyDetailOpen(true);
