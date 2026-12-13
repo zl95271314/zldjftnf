@@ -49,7 +49,7 @@ const games = [
     },
     {
         id: 5,
-        img: "wzlsy.webp",
+        img: "mfsndmnsp.webp",
         title: "[PC]魔法少女的魔女审判",
         date: "2026-12-11",
         tags: ["电脑", "SLG"],
