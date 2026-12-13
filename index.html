@@ -796,9 +796,9 @@ function renderDetailContent(game) {
 
     // 先拿到内容，再自动补详情里图片地址
 let rawContent = game.content || "暂无介绍";
-rawContent = rawContent.replace(/<img\s+src="([^"]+\.(webp|jpg|png))"/g, (m, filename) => {
-    if (filename.startsWith("http")) return m;
-    return `<img src="${IMG_BASE_URL}${filename}"`;
+rawContent = rawContent.replace(/<img\s+src="([^"]+)"/g, (match, srcVal) => {
+  if (srcVal.startsWith("http")) return match;
+  return match.replace(srcVal, IMG_BASE_URL + srcVal);
 });
 document.getElementById("detail-text").innerHTML = rawContent.replace(/\n/g, '<br>');
 
