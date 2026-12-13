@@ -225,7 +225,14 @@
     .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; color:#bbb; font-size:13px; cursor:pointer; }
     .nav-item.active { color:#007aff; }
     .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
-    
+    .nav-item.mid-icon {
+  flex: none;
+  transform: translateY(-10px);
+}
+.nav-item.mid-icon svg {
+  width: 44px !important;
+  height: 44px !important;
+}
     body.detail-open .bottom-nav { visibility: hidden; }
 
     #floating-top-btn {
@@ -446,11 +453,11 @@
         <span>关于</span>
     </div>
 
-    <div class="nav-item" onclick="location.href='flyx.html'">
-        <svg width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="#b81c1c" stroke-width="3">
-            <path d="M12 3 L15 8 L12 10 L9 8 Z M12 14 L15 21 L12 18 L9 21 Z M3 12 L9 12 L12 7 L15 12 L21 12"/>
-        </svg>
-    </div>
+    <div class="nav-item mid-icon" onclick="location.href='flyx.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#b81c1c" stroke-width="3">
+        <path d="M12 3 L15 8 L12 10 L9 8 Z M12 14 L15 21 L12 18 L9 21 Z M3 12 L9 12 L12 7 L15 12 L21 12"/>
+    </svg>
+</div>
 
     <div class="nav-item" onclick="toggleSearch()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
