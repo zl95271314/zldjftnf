@@ -789,6 +789,38 @@ const finalImgSrc = resolveImgSrc(item.img);
         dateSpan.textContent = item.date + (isFav(item.id) ? ' ⭐' : '');
 dateEl.appendChild(dateSpan);
         info.appendChild(titleEl);
+info.appendChild(dateEl);
+
+        card.appendChild(imgWrap);
+        card.appendChild(info);
+        frag.appendChild(card);
+    });
+    container.appendChild(frag);
+}
+
+function renderDetailTags(game) {
+    const wrap = document.getElementById("detail-tags");
+    wrap.innerHTML = "";
+    if (!game.tags || game.tags.length === 0) return;
+    game.tags.forEach(t => {
+        const span = document.createElement("span");
+        span.className = "detail-tag" + (selectedTagSet.has(t) ? " active" : "");
+        span.textContent = t;
+        span.onclick = () => {
+            if (selectedTagSet.has(t)) selectedTagSet.delete(t);
+            else selectedTagSet.add(t);
+            span.classList.toggle("active", selectedTagSet.has(t));
+            renderTags();
+            filterGames();
+            renderGrid();
+            toggleTagDisplay();
+        };
+        wrap.appendChild(span);
+    });
+}
+
+function resolveImgSrc(imgPath) {
+return (imgPath || "").includes('http') ? imgPath : IMG_BASE_URL + imgPath;
 }
 
 /* ===== 正文图片统一处理 =====
