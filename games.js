@@ -13,7 +13,7 @@ function getToday() {
 const games = [
     {
         id: 1,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "wzlsy.webp",
         title: "【必看】网站解压详细说明及注意事项",
         date: "2999-12-31",
         tags: [],
@@ -22,7 +22,7 @@ const games = [
     },
     {
         id: 2,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/cbjq.webp",
+        img: "cbjq.webp",
         title: "[安卓]尘白禁区单机版",
         date: "2026-12-13",
         tags: ["安卓", "手游", "二游"],
@@ -31,11 +31,11 @@ const games = [
     },
     {
         id: 3,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/jczx.webp",
+        img: "jczx.webp",
         title: "[安卓]交错战线单机版",
         date: "2026-12-13",
         tags: ["安卓", "手游", "二游"],
-        content: "交错战线单机版 安卓直装 \n未和谐版本全皮肤 纯本地运行\n\n<img src='https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/jczx1.webp'>\n\n 免联网 全角色直接开放\n内置管理工具 无限资源 live2D\n下载解压即玩\n亲测有效（手机预留最低15G空间）",
+        content: "交错战线单机版 安卓直装 \n未和谐版本全皮肤 纯本地运行\n\n<img src='jczx1.webp'>\n\n 免联网 全角色直接开放\n内置管理工具 无限资源 live2D\n下载解压即玩\n亲测有效（手机预留最低15G空间）",
         link: "https://pan.xunlei.com/s/VP8TlTtEa3Wl3drVSt0va95RA1?pwd=7fkb#"
     },
     {
@@ -44,7 +44,7 @@ const games = [
         title: "[安卓]绯色回响内购单机版",
         date: "2026-12-10",
         tags: ["安卓", "手游", "二游"],
-        content: "绯色回响内购单机版安卓直装 资源一键端\n未和谐版本 全皮肤 纯本地运行\n\n<img src='https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/fshx1.webp'>\n\n需下载大约8G资源\n保留原版主线剧情 阵营搭配 Live2D展现以及好感度互动剧情\n亲测有效",
+        content: "绯色回响内购单机版安卓直装 资源一键端\n未和谐版本 全皮肤 纯本地运行\n\n<img src='fshx1.webp'>\n\n需下载大约8G资源\n保留原版主线剧情 阵营搭配 Live2D展现以及好感度互动剧情\n亲测有效",
         link: "https://pan.xunlei.com/s/VP8_CXsHhGgqo85b4YRwhWl9A1?pwd=siwq#"
     },
     {
@@ -59,7 +59,7 @@ const games = [
     },
     {
         id: 6,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "qnzl.webp",
         title: "[安卓]千年之旅单机版",
         date: "2026-12-13",
         tags: ["安卓", "手游", "二游"],
@@ -68,7 +68,7 @@ const games = [
     },
     {
         id: 7,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "zspns.webp",
         title: "[安卓]战双帕弥什v4.9.0单机版",
         date: "2026-12-13",
         tags: ["安卓", "手游", "二游"],
@@ -77,7 +77,7 @@ const games = [
     },
     {
         id: 8,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "jsz.webp",
         title: "[安卓]解神者单机版",
         date: "2026-12-13",
         tags: ["安卓", "手游", "二游"],
@@ -86,7 +86,7 @@ const games = [
     },
     {
         id: 9,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "blhxfz.webp",
         title: "[安卓]碧蓝航线辅助直装",
         date: "2026-12-13",
         tags: ["安卓", "手游", "二游", "辅助"],
