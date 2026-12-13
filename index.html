@@ -7,24 +7,20 @@
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+    html { background-color: #e0c2cd; }
+
     body {
-        background-color: #eeafc3;
+        background-color: #e0c2cd;
+        background-image: linear-gradient(170deg, #eeafc3 0%, #e6cfda 34%, #acdcc8 100%);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center top;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         min-height: 100vh;
         color: #111;
         padding-bottom: 80px;
-        overscroll-behavior-y: none; 
-    }
-
-    /* ===== 整页渐变背景 =====
-       用 fixed 伪层锁在视口上，不管游戏加到多少条，渐变都不会被拉长。
-       改色只改下面这一行。 */
-    body::before {
-        content: "";
-        position: fixed; inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background: linear-gradient(170deg, #eeafc3 0%, #e6cfda 34%, #acdcc8 100%);
+        overscroll-behavior-y: none;
     }
 
     /* 顶部吸顶栏 */
@@ -33,16 +29,15 @@
         position: sticky;
         top: 0;
         z-index: 80;
-background: transparent;
-        border-bottom: 1px solid rgba(160, 120, 150, 0.10);
-        transition: background 0.25s ease, backdrop-filter 0.25s ease;
+        background: transparent;
+border-bottom: 1px solid rgba(160, 120, 150, 0.10);
+        transition: background 0.25s ease;
         will-change: background;
     }
     .top-sticky.scrolled {
-        background: rgba(255, 255, 255, 0.72);
-        -webkit-backdrop-filter: blur(16px) saturate(1.2);
-        backdrop-filter: blur(16px) saturate(1.2);
-        border-bottom: 1px solid rgba(160, 120, 150, 0.18);
+        background: rgba(255, 255, 255, 0.94);
+        border-bottom: 1px solid rgba(160, 120, 150, 0.20);
+        box-shadow: 0 4px 18px rgba(120, 80, 110, 0.10);
     }
 body.detail-open .top-sticky { visibility: hidden; }
 
@@ -176,15 +171,23 @@ box-shadow: 0 8px 22px rgba(96,62,96,0.16), 0 2px 6px rgba(96,62,96,0.08);
     .detail-page { 
         display: none; position: fixed; inset: 0; background: #1a1a2e; 
         z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
-        transform: translateX(100%);
-        transition: transform 0.28s cubic-bezier(.22,.61,.36,1);
-}
-    .detail-page.show { transform: none; }
+    }
+    .detail-page.show { animation: detailIn 0.28s cubic-bezier(.22,.61,.36,1); }
+    .detail-page.hide { animation: detailOut 0.26s cubic-bezier(.22,.61,.36,1) forwards; }
+    @keyframes detailIn {
+        from { transform: translateX(100%); }
+        to   { transform: translateX(0); }
+    }
+    @keyframes detailOut {
+        from { transform: translateX(0); }
+        to   { transform: translateX(100%); }
+    }
 
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; }
-    .detail-content { padding: 0 20px calc(40px + env(safe-area-inset-bottom)) 20px; margin-top: -30px; }
-.detail-img {
+.detail-content { padding: 0 20px calc(40px + env(safe-area-inset-bottom)) 20px; margin-top: -30px; }
+
+    .detail-img {
     width: 100%;
     height: 220px;
     object-fit: cover;
@@ -244,10 +247,9 @@ cursor: pointer; transition: all 0.2s; background: rgba(255, 255, 255, 0.08);
 
     .bottom-nav {
         position: fixed; bottom: 0; left: 0; width: 100%; display: flex;
-        background: rgba(255,255,255,0.78);
-        -webkit-backdrop-filter: blur(18px) saturate(1.2);
-        backdrop-filter: blur(18px) saturate(1.2);
-        border-top: 1px solid rgba(160,120,150,0.18);
+        background: rgba(255,255,255,0.96);
+        border-top: 1px solid rgba(160,120,150,0.20);
+        box-shadow: 0 -4px 18px rgba(120,80,110,0.10);
         z-index: 90; padding-bottom: env(safe-area-inset-bottom);
     }
     .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; color:#5a4a5e; font-size:13px; cursor:pointer; }
@@ -264,10 +266,10 @@ cursor: pointer; transition: all 0.2s; background: rgba(255, 255, 255, 0.08);
     body.detail-open .bottom-nav { visibility: hidden; }
 
     #floating-top-btn {
-position: fixed;
+        position: fixed;
         bottom: 80px;
         right: 20px;
-        width: 44px;
+width: 44px;
         height: 44px;
         background: rgba(255, 255, 255, 0.72);
         border: 1px solid rgba(160, 120, 150, 0.25);
@@ -301,8 +303,8 @@ stroke-width: 2.5;
 
     #image-preview-layer {
         display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-background: rgba(0, 0, 0, 0.95); z-index: 99999; justify-content: center;
-        align-items: center; overflow: hidden; touch-action: none;
+        background: rgba(0, 0, 0, 0.95); z-index: 99999; justify-content: center;
+align-items: center; overflow: hidden; touch-action: none;
     }
     #image-preview-layer img {
         max-width: 100%; max-height: 100%; object-fit: contain;
@@ -320,9 +322,10 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         word-break: break-word;
     }
     #custom-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
-#about-layer {
+
+    #about-layer {
         display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
-        z-index: 999999; justify-content: center; align-items: center; backdrop-filter: blur(5px);
+z-index: 999999; justify-content: center; align-items: center; backdrop-filter: blur(5px);
     }
     .about-card {
         background: #22223b; width: 85%; max-width: 400px; max-height: 80vh;
@@ -966,25 +969,28 @@ function showDetailPage() {
     // 已经处于显示状态（例如从看大图返回详情），不要重播滑入动画
     if (page.classList.contains("show") && page.style.display === "block") return;
     page.classList.remove("show");
+    page.classList.remove("hide");
     page.style.display = "block";
-    void page.offsetHeight;        // 强制回流，让下面的 .show 能触发过渡
+    void page.offsetHeight;        // 强制回流，动画才会从头播
     page.classList.add("show");
 }
 
 function hideDetailPage() {
     const page = document.getElementById("detail-page");
     if (!page) return;
-    page.classList.remove("show");
     clearTimeout(page._hideTimer);
+    page.classList.remove("show");
+    page.classList.add("hide");
     page._hideTimer = setTimeout(() => {
         if (page.classList.contains("show")) return;
         page.style.display = "none";
-    }, 300);
+        page.classList.remove("hide");
+}, 300);
 }
 
 function openDetail(game) {
     const preload = new Image();
-preload.src = resolveImgSrc(game.img);
+    preload.src = resolveImgSrc(game.img);
 
     setTimeout(() => {
         try { window.getSelection().removeAllRanges(); } catch (_) {}
@@ -1052,9 +1058,9 @@ function resetZoom() {
 function showDetailPreview() {
     if (!currentDetailGame) return;
     const src = document.getElementById("detail-img").src;
-    if (!src) return;
+if (!src) return;
     previewImg.src = src;
-resetZoom();
+    resetZoom();
     previewLayer.style.display = "flex";
     if (location.hash !== "#image") {
         history.pushState({ layer: "image", gameId: currentDetailGame.id }, "", "#image");
@@ -1086,8 +1092,8 @@ previewLayer.addEventListener("touchstart", e => {
         startDistance = Math.hypot(dx, dy) || 1;
         startScale = currentScale;
         previewImg.classList.remove("smooth");
-    } else if (e.touches.length === 1 && currentScale > 1) {
-startX = e.touches[0].clientX - translateX;
+} else if (e.touches.length === 1 && currentScale > 1) {
+        startX = e.touches[0].clientX - translateX;
         startY = e.touches[0].clientY - translateY;
         previewImg.classList.remove("smooth");
     }
@@ -1111,10 +1117,9 @@ clampTranslate();
         applyTransform(false);
     }
 }, { passive: false });
-
 previewImg.addEventListener("touchend", e => {
     if (e.changedTouches.length !== 1) return;
-const t = e.changedTouches[0];
+    const t = e.changedTouches[0];
     const now = Date.now();
     if (now - lastTapTime < 300 &&
         Math.abs(t.clientX - lastTapX) < 30 &&
@@ -1143,11 +1148,11 @@ const state = e.state || {};
         const favBtn = document.querySelector('.nav-item[data-view="fav"]');
         if (favBtn) favBtn.classList.add("active");
         filterGames();
-        renderGrid();
+renderGrid();
         toggleTagDisplay();
         
         previewLayer.style.display = "none";
-hideDetailPage();
+        hideDetailPage();
         document.getElementById("about-layer").style.display = "none";
         setBodyDetailOpen(false);
         return;
@@ -1172,10 +1177,10 @@ previewLayer.style.display = "none";
 
     const searchBox = document.getElementById("search-container");
     if (hash === "#search") {
-        searchBox.classList.add("open");
+searchBox.classList.add("open");
     } else {
         if (searchBox.classList.contains("open")) {
-searchBox.classList.remove("open");
+            searchBox.classList.remove("open");
             clearSearch();
         }
     }
@@ -1203,10 +1208,10 @@ resetZoom();
         const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
         if (!game) {
             history.replaceState(null, "", location.pathname + location.search);
-            hideDetailPage();
+hideDetailPage();
             setBodyDetailOpen(false);
             currentDetailGame = null;
-return;
+            return;
         }
         if (!currentDetailGame || currentDetailGame.id !== game.id) {
             currentDetailGame = game;
@@ -1239,8 +1244,8 @@ document.querySelectorAll(".nav-item[data-view]").forEach(el => {
         toggleTagDisplay();
 
         if (view === "fav" && location.hash !== "#fav") {
-            history.pushState({ layer: "fav" }, "", "#fav");
-} else if (view === "home" && location.hash === "#fav") {
+history.pushState({ layer: "fav" }, "", "#fav");
+        } else if (view === "home" && location.hash === "#fav") {
             history.pushState({ layer: "home" }, "", location.pathname + location.search);
         }
     });
@@ -1268,9 +1273,9 @@ function loadTagParam() {
     if (t && allCategories.includes(t)) {
         selectedTagSet.add(t);
         document.getElementById("search-container").classList.add("open");
-        if (location.hash !== "#search") {
+if (location.hash !== "#search") {
             history.replaceState({ layer: "search" }, "", location.pathname + location.search + "#search");
-}
+        }
     }
 }
 
