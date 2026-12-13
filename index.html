@@ -760,6 +760,38 @@ function resolveImgSrc(imgPath) {
 return (imgPath || "").includes('http') ? imgPath : IMG_BASE_URL + imgPath;
 }
 
+/* ===== 正文图片统一处理 =====
+   规则：content 里只写 <img src='图片名.webp'>，
+   这里自动补 IMG_BASE_URL 前缀，并统一挂上点击放大（事件委托，动态插入的图也生效） */
+function fixContentImages(root) {
+    if (!root) return;
+    root.querySelectorAll("img").forEach(img => {
+        const srcAttr = img.getAttribute("src") || "";
+        if (!srcAttr.trim()) return;                      // 没写 src 的直接跳过，不发无效请求
+        if (!/^(https?:)?\/\//i.test(srcAttr)) {          // 只写文件名的，补 CDN 前缀
+            img.src = IMG_BASE_URL + srcAttr;
+        }
+        img.decoding = "async";
+        if (!img.loading) img.loading = "lazy";
+        img.style.cursor = "pointer";
+    });
+}
+
+function previewContentImage(src) {
+    if (!src) return;
+    previewImg.src = src;
+    resetZoom();
+    previewLayer.style.display = "flex";
+    if (location.hash !== "#image") {
+        history.pushState({ layer: "image", gameId: currentDetailGame ? currentDetailGame.id : null }, "", "#image");
+}
+}
+
+// 只注册一次：正文里任何一张图被点击，都走同一个放大逻辑
+document.getElementById("detail-text").addEventListener("click", e => {
+    if (e.target.tagName === "IMG") previewContentImage(e.target.currentSrc || e.target.src);
+});
+
 function renderDetailContent(game) {
     const detailImg = document.getElementById("detail-img");
     detailImg.dataset.fallback = "";
@@ -787,30 +819,14 @@ function renderDetailContent(game) {
     detailImg.src = finalImgSrc;
 
     document.getElementById("detail-title").textContent = game.title;
-    document.getElementById("detail-date").textContent = game.date;
+document.getElementById("detail-date").textContent = game.date;
 
     renderDetailTags(game);
 
-    // 先拿到内容，再自动补详情里图片地址
-document.getElementById("detail-text").innerHTML = String(game.content ?? "暂无介绍").replace(/\n/g, '<br>')
-const contentImages = document.querySelectorAll("#detail-text img");
-    contentImages.forEach(img => {
-        // 正文图片自动补 CDN 地址
-        const srcAttr = img.getAttribute("src") || "";
-        if (srcAttr && !srcAttr.includes("http")) {
-            img.src = IMG_BASE_URL + srcAttr;
-        }
-        img.style.cursor = "pointer";
-
-        img.onclick = function() {
-            previewImg.src = this.src;
-            resetZoom();
-            previewLayer.style.display = "flex";
-            if (location.hash !== "#image") {
-                history.pushState({ layer: "image", gameId: currentDetailGame.id }, "", "#image");
-            }
-        };
-    });
+    // 先渲染正文，再统一处理正文里的图片
+    const detailText = document.getElementById("detail-text");
+    detailText.innerHTML = String(game.content ?? "暂无介绍").replace(/\n/g, '<br>');
+    fixContentImages(detailText);
 
     const url = game.link || "";
     document.getElementById("link-url").textContent = url;
@@ -820,7 +836,7 @@ const contentImages = document.querySelectorAll("#detail-text img");
     if (!url) {
         if (resBox) resBox.style.display = "none";
         if (linkCard) linkCard.style.display = "none";
-} else {
+    } else {
         if (resBox) resBox.style.display = "block";
         if (linkCard) linkCard.style.display = "block";
     }
@@ -832,7 +848,7 @@ const contentImages = document.querySelectorAll("#detail-text img");
     let activeType = '';
     if (url.includes("quark.cn")) activeType = 'quark';
     else if (url.includes("xunlei.com")) activeType = 'xunlei';
-    else if (url.includes("baidu.com")) activeType = 'baidu';
+else if (url.includes("baidu.com")) activeType = 'baidu';
 
     if (activeType) {
         const targetBtn = document.querySelector(`.dl-btn[data-type="${activeType}"]`);
@@ -850,7 +866,7 @@ const contentImages = document.querySelectorAll("#detail-text img");
             try {
                 await navigator.clipboard.writeText(targetUrl);
                 showToast("✅ 链接已复制，请打开网盘APP访问");
-} catch (_) {
+            } catch (_) {
                 showToast("❌ 复制失败，请手动复制");
             }
         }
@@ -863,7 +879,7 @@ const contentImages = document.querySelectorAll("#detail-text img");
             const map = { quark: '夸克', xunlei: '迅雷', baidu: '百度' };
             showToast(`😅 本游戏暂未提供${map[type]}网盘链接`);
         }
-    };
+};
 
     document.getElementById("link-card").onclick = () => doDownload(url);
 
@@ -891,7 +907,7 @@ function openDetail(game) {
     renderDetailContent(game);
 
     const page = document.getElementById("detail-page");
-page.style.display = "block";
+    page.style.display = "block";
     page.scrollTop = 0;
     
     setBodyDetailOpen(true);
@@ -904,7 +920,7 @@ page.style.display = "block";
 function closeDetail() {
     if (location.hash === "#detail" || location.hash === "#image") {
         history.back();
-    } else {
+} else {
         document.getElementById("detail-page").style.display = "none";
         setBodyDetailOpen(false);
         currentDetailGame = null;
@@ -935,7 +951,7 @@ function clampTranslate() {
     const maxX = Math.max(0, (w - W) / 2);
     const maxY = Math.max(0, (h - H) / 2);
     translateX = Math.max(-maxX, Math.min(maxX, translateX));
-    translateY = Math.max(-maxY, Math.min(maxY, translateY));
+translateY = Math.max(-maxY, Math.min(maxY, translateY));
 }
 
 function resetZoom() {
@@ -959,7 +975,7 @@ function showDetailPreview() {
 }
 
 function closePreview() {
-if (location.hash === "#image") history.back();
+    if (location.hash === "#image") history.back();
     else previewLayer.style.display = "none";
 }
 
@@ -972,7 +988,7 @@ previewLayer.addEventListener("click", e => {
     }
     bgCloseTimer = setTimeout(() => {
         bgCloseTimer = null;
-        closePreview();
+closePreview();
     }, 280);
 });
 
@@ -991,14 +1007,14 @@ previewLayer.addEventListener("touchstart", e => {
 }, { passive: true });
 
 previewLayer.addEventListener("touchmove", e => {
-if (e.touches.length === 2) {
+    if (e.touches.length === 2) {
         e.preventDefault();
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         const dist = Math.hypot(dx, dy);
         currentScale = Math.max(1, Math.min(4, startScale * (dist / startDistance)));
         if (currentScale <= 1) { translateX = 0; translateY = 0; }
-        clampTranslate();
+clampTranslate();
         applyTransform(false);
     } else if (e.touches.length === 1 && currentScale > 1) {
         e.preventDefault();
@@ -1016,7 +1032,7 @@ previewImg.addEventListener("touchend", e => {
     if (now - lastTapTime < 300 &&
         Math.abs(t.clientX - lastTapX) < 30 &&
         Math.abs(t.clientY - lastTapY) < 30) {
-lastTapTime = 0;
+        lastTapTime = 0;
         if (currentScale > 1) {
             currentScale = 1; translateX = 0; translateY = 0;
         } else {
@@ -1032,7 +1048,7 @@ lastTapTime = 0;
 
 window.addEventListener("popstate", e => {
     const hash = location.hash;
-    const state = e.state || {};
+const state = e.state || {};
 
     if (hash === "#fav") {
         displayMode = "fav";
@@ -1047,7 +1063,7 @@ window.addEventListener("popstate", e => {
         document.getElementById("detail-page").style.display = "none";
         document.getElementById("about-layer").style.display = "none";
         setBodyDetailOpen(false);
-return;
+        return;
     } else if (!hash) {
         displayMode = "home";
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
@@ -1059,7 +1075,7 @@ return;
     }
 
     if (hash === "#about") {
-        previewLayer.style.display = "none"; 
+previewLayer.style.display = "none"; 
         document.getElementById("about-layer").style.display = "flex"; 
         document.body.style.overflow = "hidden";
         return;
@@ -1079,7 +1095,7 @@ return;
     toggleTagDisplay();
 
     if (hash === "#image") {
-const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
+        const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
         if (!game) {
             history.replaceState(null, "", location.pathname + location.search);
             return;
@@ -1089,7 +1105,7 @@ const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
             renderDetailContent(game);
         }
         previewImg.src = resolveImgSrc(game.img);
-        resetZoom();
+resetZoom();
         previewLayer.style.display = "flex";
         document.getElementById("detail-page").style.display = "block";
         setBodyDetailOpen(true);
@@ -1104,7 +1120,7 @@ const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
             setBodyDetailOpen(false);
             currentDetailGame = null;
             return;
-}
+        }
         if (!currentDetailGame || currentDetailGame.id !== game.id) {
             currentDetailGame = game;
             renderDetailContent(game);
@@ -1119,7 +1135,7 @@ const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
     previewLayer.style.display = "none";
     resetZoom();
     document.getElementById("detail-page").style.display = "none";
-    setBodyDetailOpen(false);
+setBodyDetailOpen(false);
     currentDetailGame = null;
 });
 
@@ -1136,7 +1152,7 @@ document.querySelectorAll(".nav-item[data-view]").forEach(el => {
         toggleTagDisplay();
 
         if (view === "fav" && location.hash !== "#fav") {
-history.pushState({ layer: "fav" }, "", "#fav");
+            history.pushState({ layer: "fav" }, "", "#fav");
         } else if (view === "home" && location.hash === "#fav") {
             history.pushState({ layer: "home" }, "", location.pathname + location.search);
         }
@@ -1150,8 +1166,7 @@ function scrollToTop() {
 const onScroll = debounce(() => {
     const topSticky = document.getElementById("topSticky");
     topSticky.classList.toggle("scrolled", window.scrollY > 60);
-
-    const floatBtn = document.getElementById("floating-top-btn");
+const floatBtn = document.getElementById("floating-top-btn");
     if (window.scrollY > 300) {
         floatBtn.classList.add("show");
     } else {
