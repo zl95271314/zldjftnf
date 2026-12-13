@@ -40,7 +40,7 @@ const games = [
     },
     {
         id: 4,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/fshx.webp",
+        img: "fshx.webp",
         title: "[安卓]绯色回响内购单机版",
         date: "2026-12-10",
         tags: ["安卓", "手游", "二游"],
@@ -49,7 +49,7 @@ const games = [
     },
     {
         id: 5,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "wzlsy.webp",
         title: "[PC]魔法少女的魔女审判",
         date: "2026-12-11",
         tags: ["电脑", "SLG"],
