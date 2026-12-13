@@ -112,7 +112,7 @@ box-shadow: 0 6px 18px rgba(0,0,0,0.22);
     .list-mode .card {
     display: flex;
     background: rgba(255, 255, 255, 0.88);
-    border-radius: 18px;
+border-radius: 18px;
     overflow: hidden;
 box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
     padding: 10px;
@@ -140,8 +140,7 @@ box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
     }
 
     .list-mode .card-date { font-size: 12px; color: #888; }
-
-    .img-wrap img {
+.img-wrap img {
 -webkit-touch-callout: none; 
         -webkit-user-select: none; 
         user-select: none; 
@@ -161,7 +160,10 @@ box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
     .detail-page { 
         display: none; position: fixed; inset: 0; background: #1a1a2e; 
         z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+transform: translateX(100%);
+        transition: transform 0.28s cubic-bezier(.22,.61,.36,1);
 }
+    .detail-page.show { transform: none; }
 
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; }
@@ -179,7 +181,7 @@ box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
 }
 
     .detail-title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
-    .detail-title { font-size: 24px; font-weight: 900; color: #fff; }
+.detail-title { font-size: 24px; font-weight: 900; color: #fff; }
     .detail-date { font-size: 13px; color: #aaa; margin-bottom: 4px; }
 .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
     .detail-tag { padding: 4px 10px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 12px; color: #ddd; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
@@ -193,7 +195,7 @@ box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
 
     .resource-box {
         position: relative; border: 1px dashed rgba(255, 255, 255, 0.3);
-        border-radius: 16px; padding: 24px 15px 15px; margin-bottom: 16px;
+border-radius: 16px; padding: 24px 15px 15px; margin-bottom: 16px;
         background: rgba(255, 255, 255, 0.03);
 }
     .resource-title {
@@ -213,7 +215,7 @@ box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
     .dl-btn.active {
         background: linear-gradient(135deg, #00a1ff, #007aff); color: #fff;
         box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3); border: 1px solid transparent;
-    }
+}
     .dl-btn:active { transform: scale(0.96); }
 .tip-box {
         background: rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 12px;
@@ -227,7 +229,7 @@ box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
 
     .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; display: flex; background: rgba(20,20,35,0.95); border-top: 1px solid rgba(255,255,255,0.08); z-index: 90; padding-bottom: env(safe-area-inset-bottom); }
-    .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; color:#bbb; font-size:13px; cursor:pointer; }
+.nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; color:#bbb; font-size:13px; cursor:pointer; }
 .nav-item.active { color:#007aff; }
     .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
     .nav-item.mid-icon {
@@ -258,7 +260,7 @@ box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
         transition: all 0.3s ease;
         box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         cursor: pointer;
-    }
+}
     #floating-top-btn.show {
         opacity: 1;
         visibility: visible;
@@ -289,7 +291,7 @@ stroke-width: 2.5;
 
     #custom-toast {
         position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
-        background: rgba(30, 30, 50, 0.95); color: #fff; padding: 14px 20px;
+background: rgba(30, 30, 50, 0.95); color: #fff; padding: 14px 20px;
         border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.5;
         text-align: center; z-index: 999999; opacity: 0; visibility: hidden;
 transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
@@ -306,7 +308,7 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         background: #22223b; width: 85%; max-width: 400px; max-height: 80vh;
         border-radius: 16px; padding: 20px; position: relative; color: #ddd;
         box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
-        overflow-y: auto; -webkit-overflow-scrolling: touch;
+overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .about-close {
         position: absolute; top: 15px; right: 15px; font-size: 24px; color: #888;
@@ -317,9 +319,25 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     .about-content p { margin-bottom: 10px; }
     .about-highlight span { color: #ffdd57; font-weight: bold; font-size: 16px; }
     .about-disclaimer { font-size: 12px; color: #999; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px; }
+
+    /* ===== 启动遮罩（嫌慢就改下面那个 0.4s 和 JS 里的 400） ===== */
+    #boot-mask {
+        position: fixed; inset: 0; z-index: 9999999;
+        background: #121224;
+        display: flex; align-items: center; justify-content: center;
+        transition: opacity 0.45s ease;
+        pointer-events: none;
+    }
+    #boot-mask span {
+        color: #fff; font-size: 20px; font-weight: 900; letter-spacing: 4px;
+animation: bootPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes bootPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 </style>
 </head>
 <body>
+
+    <div id="boot-mask"><span>随心所欲游戏库</span></div>
 
     <div class="top-sticky" id="topSticky">
         <div class="marquee-container">
@@ -336,7 +354,7 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
                     <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="11" cy="11" r="7"></circle>
                         <path d="M20 20l-3.5-3.5"></path>
-                    </svg>
+</svg>
                 </div>
             </div>
         </div>
@@ -359,7 +377,7 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 
     <div class="detail-page" id="detail-page">
 <div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
-        <div class="detail-content">
+<div class="detail-content">
             <img id="detail-img" class="detail-img" decoding="async" onclick="showDetailPreview()">
             <div class="detail-title-row">
     <div id="detail-title" class="detail-title"></div>
@@ -421,7 +439,7 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             <div class="about-title">关于本站</div>
             <div class="about-content">
 <p>欢迎来到随心所欲游戏库！</p>
-                <p>本站致力于为大家提供各类精品单机与特色游戏资源，主打纯净、便捷的下载体验。</p>
+<p>本站致力于为大家提供各类精品单机与特色游戏资源，主打纯净、便捷的下载体验。</p>
                 <p class="about-highlight">【解压说明】<br>全站所有资源统一解压密码为：<span>5959</span>。</p>
                 <p class="about-disclaimer">【免责声明】<br>本APP内所有资源均收集于互联网，仅供学习和交流使用，请于下载后24小时内删除。严禁用于任何商业用途！如需长期使用，请支持正版。</p>
             </div>
@@ -450,7 +468,7 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 </div>
     
     <div class="nav-item" onclick="showAbout()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M12 16v-4"></path>
             <path d="M12 8h.01"></path>
@@ -475,7 +493,7 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     <div class="nav-item" data-view="fav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-        </svg>
+</svg>
         <span>收藏</span>
     </div>
 </div>
@@ -513,7 +531,7 @@ document.body.style.overflow = "hidden";
     layer.style.display = "flex";
     
     if (location.hash !== "#about") {
-        history.pushState({ layer: "about" }, "", "#about");
+history.pushState({ layer: "about" }, "", "#about");
     }
 }
 
@@ -552,7 +570,7 @@ try {
         localStorage.setItem("gameFav", JSON.stringify(list));
     } catch (e) {
         console.warn("本地存储失败，可能是WebView限制", e);
-    }
+}
 }
 function isFav(gameId) {
     return getFavList().some(item => item.gameId === gameId);
@@ -649,7 +667,7 @@ function renderTags() {
             renderTags();
             filterGames();
 renderGrid();
-            toggleTagDisplay();
+toggleTagDisplay();
         };
         container.appendChild(div);
     });
@@ -683,7 +701,7 @@ function renderGrid() {
 
     if (filteredGames.length === 0) {
 const tip = displayMode === "fav" ? "暂无收藏内容" : "没有找到符合条件的游戏";
-        const empty = document.createElement("div");
+const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.innerHTML =
             '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
@@ -707,8 +725,7 @@ const tip = displayMode === "fav" ? "暂无收藏内容" : "没有找到符合�
         const img = document.createElement("img");
 img.decoding = "async";
         img.loading = "lazy";
-        
-        const finalImgSrc = resolveImgSrc(item.img);
+const finalImgSrc = resolveImgSrc(item.img);
         img.src = finalImgSrc;
 
         img.oncontextmenu = function() { return false; };
@@ -737,7 +754,7 @@ img.decoding = "async";
         dateSpan.textContent = item.date + (isFav(item.id) ? ' ⭐' : '');
 dateEl.appendChild(dateSpan);
         info.appendChild(titleEl);
-        info.appendChild(dateEl);
+info.appendChild(dateEl);
 
         card.appendChild(imgWrap);
         card.appendChild(info);
@@ -800,7 +817,7 @@ function previewContentImage(src) {
 
 // 只注册一次：正文里任何一张图被点击，都走同一个放大逻辑
 document.getElementById("detail-text").addEventListener("click", e => {
-    if (e.target.tagName === "IMG") previewContentImage(e.target.currentSrc || e.target.src);
+if (e.target.tagName === "IMG") previewContentImage(e.target.currentSrc || e.target.src);
 });
 
 function renderDetailContent(game) {
@@ -835,7 +852,7 @@ document.getElementById("detail-date").textContent = game.date;
     renderDetailTags(game);
 
     // 先渲染正文，再统一处理正文里的图片
-    const detailText = document.getElementById("detail-text");
+const detailText = document.getElementById("detail-text");
     detailText.innerHTML = String(game.content ?? "暂无介绍").replace(/\n/g, '<br>');
     fixContentImages(detailText);
 
@@ -863,7 +880,7 @@ else if (url.includes("baidu.com")) activeType = 'baidu';
 
     if (activeType) {
         const targetBtn = document.querySelector(`.dl-btn[data-type="${activeType}"]`);
-        if (targetBtn) targetBtn.classList.add('active');
+if (targetBtn) targetBtn.classList.add('active');
     }
 
     const doDownload = async (targetUrl) => {
@@ -906,9 +923,33 @@ function setBodyDetailOpen(open) {
     document.body.classList.toggle("detail-open", open);
 }
 
+/* ===== 详情页显示 / 隐藏（带滑入滑出转场） ===== */
+function showDetailPage() {
+    const page = document.getElementById("detail-page");
+    if (!page) return;
+    clearTimeout(page._hideTimer);
+    // 已经处于显示状态（例如从看大图返回详情），不要重播滑入动画
+    if (page.classList.contains("show") && page.style.display === "block") return;
+    page.classList.remove("show");
+    page.style.display = "block";
+    void page.offsetHeight;        // 强制回流，让下面的 .show 能触发过渡
+    page.classList.add("show");
+}
+
+function hideDetailPage() {
+    const page = document.getElementById("detail-page");
+    if (!page) return;
+    page.classList.remove("show");
+    clearTimeout(page._hideTimer);
+    page._hideTimer = setTimeout(() => {
+        if (page.classList.contains("show")) return;
+        page.style.display = "none";
+    }, 300);
+}
+
 function openDetail(game) {
     const preload = new Image();
-    preload.src = resolveImgSrc(game.img);
+preload.src = resolveImgSrc(game.img);
 
     setTimeout(() => {
         try { window.getSelection().removeAllRanges(); } catch (_) {}
@@ -918,7 +959,7 @@ function openDetail(game) {
     renderDetailContent(game);
 
     const page = document.getElementById("detail-page");
-    page.style.display = "block";
+    showDetailPage();
     page.scrollTop = 0;
     
     setBodyDetailOpen(true);
@@ -932,7 +973,7 @@ function closeDetail() {
     if (location.hash === "#detail" || location.hash === "#image") {
         history.back();
 } else {
-        document.getElementById("detail-page").style.display = "none";
+        hideDetailPage();
         setBodyDetailOpen(false);
         currentDetailGame = null;
     }
@@ -978,7 +1019,7 @@ function showDetailPreview() {
     const src = document.getElementById("detail-img").src;
     if (!src) return;
     previewImg.src = src;
-    resetZoom();
+resetZoom();
     previewLayer.style.display = "flex";
     if (location.hash !== "#image") {
         history.pushState({ layer: "image", gameId: currentDetailGame.id }, "", "#image");
@@ -1011,7 +1052,7 @@ previewLayer.addEventListener("touchstart", e => {
         startScale = currentScale;
         previewImg.classList.remove("smooth");
     } else if (e.touches.length === 1 && currentScale > 1) {
-        startX = e.touches[0].clientX - translateX;
+startX = e.touches[0].clientX - translateX;
         startY = e.touches[0].clientY - translateY;
         previewImg.classList.remove("smooth");
     }
@@ -1038,7 +1079,7 @@ clampTranslate();
 
 previewImg.addEventListener("touchend", e => {
     if (e.changedTouches.length !== 1) return;
-    const t = e.changedTouches[0];
+const t = e.changedTouches[0];
     const now = Date.now();
     if (now - lastTapTime < 300 &&
         Math.abs(t.clientX - lastTapX) < 30 &&
@@ -1071,7 +1112,7 @@ const state = e.state || {};
         toggleTagDisplay();
         
         previewLayer.style.display = "none";
-        document.getElementById("detail-page").style.display = "none";
+hideDetailPage();
         document.getElementById("about-layer").style.display = "none";
         setBodyDetailOpen(false);
         return;
@@ -1099,7 +1140,7 @@ previewLayer.style.display = "none";
         searchBox.classList.add("open");
     } else {
         if (searchBox.classList.contains("open")) {
-            searchBox.classList.remove("open");
+searchBox.classList.remove("open");
             clearSearch();
         }
     }
@@ -1118,7 +1159,7 @@ previewLayer.style.display = "none";
         previewImg.src = resolveImgSrc(game.img);
 resetZoom();
         previewLayer.style.display = "flex";
-        document.getElementById("detail-page").style.display = "block";
+        showDetailPage();
         setBodyDetailOpen(true);
         return;
     }
@@ -1127,10 +1168,10 @@ resetZoom();
         const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
         if (!game) {
             history.replaceState(null, "", location.pathname + location.search);
-            document.getElementById("detail-page").style.display = "none";
+            hideDetailPage();
             setBodyDetailOpen(false);
             currentDetailGame = null;
-            return;
+return;
         }
         if (!currentDetailGame || currentDetailGame.id !== game.id) {
             currentDetailGame = game;
@@ -1138,14 +1179,14 @@ resetZoom();
         }
         previewLayer.style.display = "none";
         resetZoom();
-        document.getElementById("detail-page").style.display = "block";
+        showDetailPage();
         setBodyDetailOpen(true);
         return;
     }
 
     previewLayer.style.display = "none";
     resetZoom();
-    document.getElementById("detail-page").style.display = "none";
+    hideDetailPage();
 setBodyDetailOpen(false);
     currentDetailGame = null;
 });
@@ -1164,7 +1205,7 @@ document.querySelectorAll(".nav-item[data-view]").forEach(el => {
 
         if (view === "fav" && location.hash !== "#fav") {
             history.pushState({ layer: "fav" }, "", "#fav");
-        } else if (view === "home" && location.hash === "#fav") {
+} else if (view === "home" && location.hash === "#fav") {
             history.pushState({ layer: "home" }, "", location.pathname + location.search);
         }
     });
@@ -1207,6 +1248,16 @@ renderTags();
 filterGames();
 renderGrid();
 toggleTagDisplay();
+
+/* ===== 启动遮罩淡出 =====
+   这里用的是固定 400ms，不依赖 window.load，避免封面图慢时遮罩一直不走。
+   嫌慢就把下面的 400 改小（比如 250），嫌快就改大。 */
+setTimeout(() => {
+    const m = document.getElementById("boot-mask");
+    if (!m) return;
+    m.style.opacity = "0";
+    setTimeout(() => { if (m.parentNode) m.parentNode.removeChild(m); }, 500);
+}, 400);
 </script>
 
 <script>
