@@ -573,6 +573,10 @@ function renderFavBtn() {
     const btn = document.getElementById("btn-fav");
     btn.classList.toggle("fav-active", isFav(currentDetailGame.id));
 }
+document.getElementById("btn-fav").addEventListener("click", () => {
+    if (!currentDetailGame) return;
+    toggleFav(currentDetailGame.id);
+});
 
 function toggleTagDisplay() {
     const tagWrap = document.getElementById("tags-container");
