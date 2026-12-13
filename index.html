@@ -799,7 +799,22 @@ document.getElementById("detail-text").innerHTML = (game.content || "暂无介�
 
     const contentImages = document.querySelectorAll("#detail-text img");
     contentImages.forEach(img => {
+        // 新增：正文图片自动补 CDN 地址
+        const srcAttr = img.getAttribute("src") || "";
+        if (srcAttr && !srcAttr.includes("http")) {
+            img.src = IMG_BASE_URL + srcAttr;
+        }
+
         img.style.cursor = "pointer";
+        img.onclick = function() {
+            previewImg.src = this.src;
+            resetZoom();
+            previewLayer.style.display = "flex";
+            if (location.hash !== "#image") {
+                history.pushState({ layer: "image", gameId: currentDetailGame.id }, "", "#image");
+            }
+        };
+    });
         img.onclick = function() {
             previewImg.src = this.src;
             resetZoom();
