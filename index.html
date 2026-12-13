@@ -324,7 +324,7 @@ will-change: transform; transition: none;
 
     #custom-toast {
         position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
-        background: rgba(30, 30, 50, 0.95); color: #fff; padding: 14px 20px;
+        background: rgba(48, 32, 52, 0.94); color: #fff; padding: 14px 20px;
         border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.5;
         text-align: center; z-index: 999999; opacity: 0; visibility: hidden;
 transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
@@ -334,31 +334,32 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     #custom-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 
     #about-layer {
-        display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
-        z-index: 999999; justify-content: center; align-items: center; backdrop-filter: blur(5px);
+        display: none; position: fixed; inset: 0; background: rgba(52, 34, 56, 0.30);
+        z-index: 999999; justify-content: center; align-items: center;
     }
-.about-card {
-        background: #22223b; width: 85%; max-width: 400px; max-height: 80vh;
-        border-radius: 16px; padding: 20px; position: relative; color: #ddd;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+    .about-card {
+        background-color: #efdbe3;
+background-image: linear-gradient(160deg, #fbd3e0 0%, #e6dcee 42%, #c9e7dd 100%);
+        width: 85%; max-width: 400px; max-height: 80vh;
+        border-radius: 20px; padding: 20px; position: relative; color: #3b2b42;
+        box-shadow: 0 18px 44px rgba(70, 42, 70, 0.3); border: 1px solid rgba(255,255,255,0.75);
         overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .about-close {
-        position: absolute; top: 15px; right: 15px; font-size: 24px; color: #888;
+        position: absolute; top: 12px; right: 14px; font-size: 24px; color: #6b5a70;
         cursor: pointer; line-height: 1;
     }
-    .about-title { font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 15px; text-align: center; }
-.about-content { font-size: 13px; line-height: 1.6; }
+    .about-title { font-size: 18px; font-weight: 900; color: #2b1a34; margin-bottom: 15px; text-align: center; }
+.about-content { font-size: 13px; line-height: 1.6; color: #4a3a52; }
     .about-content p { margin-bottom: 10px; }
-    .about-highlight span { color: #ffdd57; font-weight: bold; font-size: 16px; }
-    .about-disclaimer { font-size: 12px; color: #999; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px; }
-
-    /* ===== 启动遮罩 =====
+    .about-highlight span { color: #a8691c; font-weight: bold; font-size: 16px; }
+    .about-disclaimer { font-size: 12px; color: #6b5a70; background: rgba(255,255,255,0.72); padding: 10px; border-radius: 10px; border: 1px solid rgba(180,140,170,0.22); }
+/* ===== 启动遮罩 =====
        换图：改下面 url 里的文件名
        停留多久：改脚本末尾那个 650
        淡出快慢：改这里的 0.5s */
     #boot-mask {
-position: fixed; inset: 0; z-index: 9999999;
+        position: fixed; inset: 0; z-index: 9999999;
         background-color: #121224;
         background-image: url("https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy1.webp");
         background-position: center;
@@ -379,9 +380,9 @@ position: fixed; inset: 0; z-index: 9999999;
         animation: bootRise 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) 0.12s both;
     }
     @keyframes bootRise {
-        from { opacity: 0; transform: translateY(12px); }
+from { opacity: 0; transform: translateY(12px); }
         to   { opacity: 1; transform: translateY(0); }
-}
+    }
 </style>
 </head>
 <body>
@@ -404,11 +405,11 @@ position: fixed; inset: 0; z-index: 9999999;
 <circle cx="11" cy="11" r="7"></circle>
                         <path d="M20 20l-3.5-3.5"></path>
                     </svg>
-                </div>
+</div>
             </div>
         </div>
         <div class="search-container" id="search-container">
-<div class="search-box">
+            <div class="search-box">
                 <svg class="search-box-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="7"></circle>
                     <path d="M20 20l-3.5-3.5"></path>
@@ -427,8 +428,8 @@ position: fixed; inset: 0; z-index: 9999999;
     <div class="detail-page" id="detail-page">
 <div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
         <div class="detail-content">
-            <img id="detail-img" class="detail-img" decoding="async" onclick="showDetailPreview()">
-<div class="detail-title-row">
+<img id="detail-img" class="detail-img" decoding="async" onclick="showDetailPreview()">
+            <div class="detail-title-row">
     <div id="detail-title" class="detail-title"></div>
 </div>
 
@@ -447,7 +448,7 @@ position: fixed; inset: 0; z-index: 9999999;
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="7 10 12 15 17 10"></polyline>
-<line x1="12" y1="15" x2="12" y2="3"></line>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
                     </svg>
                     资源下载
                 </div>
@@ -467,7 +468,7 @@ position: fixed; inset: 0; z-index: 9999999;
             <div id="detail-text" class="detail-text"></div>
             
             <div class="detail-action-row">
-<div class="detail-action-btn" id="btn-fav">
+                <div class="detail-action-btn" id="btn-fav">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                     </svg>
@@ -488,9 +489,9 @@ position: fixed; inset: 0; z-index: 9999999;
             <div class="about-title">关于本站</div>
             <div class="about-content">
 <p>欢迎来到随心所欲游戏库！</p>
-                <p>本站致力于为大家提供各类精品单机与特色游戏资源，主打纯净、便捷的下载体验。</p>
+<p>本站致力于为大家提供各类精品单机与特色游戏资源，主打纯净、便捷的下载体验。</p>
                 <p class="about-highlight">【解压说明】<br>全站所有资源统一解压密码为：<span>5959</span>。</p>
-<p class="about-disclaimer">【免责声明】<br>本APP内所有资源均收集于互联网，仅供学习和交流使用，请于下载后24小时内删除。严禁用于任何商业用途！如需长期使用，请支持正版。</p>
+                <p class="about-disclaimer">【免责声明】<br>本APP内所有资源均收集于互联网，仅供学习和交流使用，请于下载后24小时内删除。严禁用于任何商业用途！如需长期使用，请支持正版。</p>
             </div>
         </div>
     </div>
@@ -517,9 +518,9 @@ position: fixed; inset: 0; z-index: 9999999;
 </div>
     
     <div class="nav-item" onclick="showAbout()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"></circle>
-<path d="M12 16v-4"></path>
+            <path d="M12 16v-4"></path>
             <path d="M12 8h.01"></path>
         </svg>
         <span>关于</span>
@@ -542,7 +543,7 @@ position: fixed; inset: 0; z-index: 9999999;
     <div class="nav-item" data-view="fav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-        </svg>
+</svg>
         <span>收藏</span>
     </div>
 </div>
@@ -580,12 +581,12 @@ document.body.style.overflow = "hidden";
     layer.style.display = "flex";
     
     if (location.hash !== "#about") {
-        history.pushState({ layer: "about" }, "", "#about");
+history.pushState({ layer: "about" }, "", "#about");
     }
 }
 
 function closeAbout() {
-document.body.style.overflow = "";
+    document.body.style.overflow = "";
     if (location.hash === "#about") {
         history.back();
     } else {
@@ -619,7 +620,7 @@ try {
         localStorage.setItem("gameFav", JSON.stringify(list));
     } catch (e) {
         console.warn("本地存储失败，可能是WebView限制", e);
-    }
+}
 }
 function isFav(gameId) {
     return getFavList().some(item => item.gameId === gameId);
@@ -654,7 +655,7 @@ function toggleTagDisplay() {
 
 function toggleView() {
     currentView = currentView === "grid" ? "list" : "grid";
-const btn = document.getElementById("btn-toggle-view");
+    const btn = document.getElementById("btn-toggle-view");
     const container = document.getElementById("game-container");
     if (currentView === "grid") {
         btn.innerText = "田";
@@ -690,7 +691,7 @@ history.pushState({ layer: "search" }, "", "#search");
 }
 
 function onSearchInput() {
-const val = document.getElementById("search-input").value;
+    const val = document.getElementById("search-input").value;
     document.getElementById("clear-btn").style.display = val.length > 0 ? "block" : "none";
     filterGames();
     renderGrid();
@@ -716,14 +717,14 @@ function renderTags() {
             renderTags();
             filterGames();
 renderGrid();
-            toggleTagDisplay();
+toggleTagDisplay();
         };
         container.appendChild(div);
     });
 }
 
 function filterGames() {
-const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+    const keyword = document.getElementById("search-input").value.trim().toLowerCase();
     let baseList = games;
 
     if (displayMode === "fav") {
@@ -750,9 +751,9 @@ function renderGrid() {
 
     if (filteredGames.length === 0) {
 const tip = displayMode === "fav" ? "暂无收藏内容" : "没有找到符合条件的游戏";
-        const empty = document.createElement("div");
+const empty = document.createElement("div");
         empty.className = "empty-state";
-empty.innerHTML =
+        empty.innerHTML =
             '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
             '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" ' +
             'd="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
@@ -774,12 +775,11 @@ empty.innerHTML =
         const img = document.createElement("img");
 img.decoding = "async";
         img.loading = "lazy";
-        
-        const finalImgSrc = resolveImgSrc(item.img);
+const finalImgSrc = resolveImgSrc(item.img);
         img.src = finalImgSrc;
 
         img.oncontextmenu = function() { return false; };
-img.draggable = false;
+        img.draggable = false;
         
         img.onerror = () => {
             if (img.dataset.fallback) return;
@@ -804,12 +804,12 @@ img.draggable = false;
         dateSpan.textContent = item.date + (isFav(item.id) ? ' ⭐' : '');
 dateEl.appendChild(dateSpan);
         info.appendChild(titleEl);
-        info.appendChild(dateEl);
+info.appendChild(dateEl);
 
         card.appendChild(imgWrap);
         card.appendChild(info);
         frag.appendChild(card);
-});
+    });
     container.appendChild(frag);
 }
 
@@ -867,7 +867,7 @@ function previewContentImage(src) {
 
 // 只注册一次：正文里任何一张图被点击，都走同一个放大逻辑
 document.getElementById("detail-text").addEventListener("click", e => {
-    if (e.target.tagName === "IMG") previewContentImage(e.target.currentSrc || e.target.src);
+if (e.target.tagName === "IMG") previewContentImage(e.target.currentSrc || e.target.src);
 });
 
 function renderDetailContent(game) {
@@ -902,9 +902,9 @@ document.getElementById("detail-date").textContent = game.date;
     renderDetailTags(game);
 
     // 先渲染正文，再统一处理正文里的图片
-    const detailText = document.getElementById("detail-text");
+const detailText = document.getElementById("detail-text");
     detailText.innerHTML = String(game.content ?? "暂无介绍").replace(/\n/g, '<br>');
-fixContentImages(detailText);
+    fixContentImages(detailText);
 
     const url = game.link || "";
     document.getElementById("link-url").textContent = url;
@@ -930,11 +930,11 @@ else if (url.includes("baidu.com")) activeType = 'baidu';
 
     if (activeType) {
         const targetBtn = document.querySelector(`.dl-btn[data-type="${activeType}"]`);
-        if (targetBtn) targetBtn.classList.add('active');
+if (targetBtn) targetBtn.classList.add('active');
     }
 
     const doDownload = async (targetUrl) => {
-if (typeof trackDownload === 'function') {
+        if (typeof trackDownload === 'function') {
             trackDownload(currentDetailGame.id);
         }
 
@@ -997,7 +997,7 @@ function hideDetailPage() {
         if (page.classList.contains("show")) return;
         page.style.display = "none";
         page.classList.remove("hide");
-    }, 300);
+}, 300);
 }
 
 function openDetail(game) {
@@ -1005,7 +1005,7 @@ function openDetail(game) {
     preload.src = resolveImgSrc(game.img);
 
     setTimeout(() => {
-try { window.getSelection().removeAllRanges(); } catch (_) {}
+        try { window.getSelection().removeAllRanges(); } catch (_) {}
     }, 30);
 
     currentDetailGame = game;
@@ -1044,7 +1044,7 @@ let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
 let bgCloseTimer = null;
 
 function applyTransform(smooth) {
-previewImg.classList.toggle("smooth", !!smooth);
+    previewImg.classList.toggle("smooth", !!smooth);
     previewImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
 }
 
@@ -1070,11 +1070,11 @@ function resetZoom() {
 function showDetailPreview() {
     if (!currentDetailGame) return;
     const src = document.getElementById("detail-img").src;
-    if (!src) return;
+if (!src) return;
     previewImg.src = src;
     resetZoom();
     previewLayer.style.display = "flex";
-if (location.hash !== "#image") {
+    if (location.hash !== "#image") {
         history.pushState({ layer: "image", gameId: currentDetailGame.id }, "", "#image");
     }
 }
@@ -1104,9 +1104,9 @@ previewLayer.addEventListener("touchstart", e => {
         startDistance = Math.hypot(dx, dy) || 1;
         startScale = currentScale;
         previewImg.classList.remove("smooth");
-    } else if (e.touches.length === 1 && currentScale > 1) {
+} else if (e.touches.length === 1 && currentScale > 1) {
         startX = e.touches[0].clientX - translateX;
-startY = e.touches[0].clientY - translateY;
+        startY = e.touches[0].clientY - translateY;
         previewImg.classList.remove("smooth");
     }
 }, { passive: true });
@@ -1129,11 +1129,10 @@ clampTranslate();
         applyTransform(false);
     }
 }, { passive: false });
-
 previewImg.addEventListener("touchend", e => {
     if (e.changedTouches.length !== 1) return;
     const t = e.changedTouches[0];
-const now = Date.now();
+    const now = Date.now();
     if (now - lastTapTime < 300 &&
         Math.abs(t.clientX - lastTapX) < 30 &&
         Math.abs(t.clientY - lastTapY) < 30) {
@@ -1161,12 +1160,12 @@ const state = e.state || {};
         const favBtn = document.querySelector('.nav-item[data-view="fav"]');
         if (favBtn) favBtn.classList.add("active");
         filterGames();
-        renderGrid();
+renderGrid();
         toggleTagDisplay();
         
         previewLayer.style.display = "none";
         hideDetailPage();
-document.getElementById("about-layer").style.display = "none";
+        document.getElementById("about-layer").style.display = "none";
         setBodyDetailOpen(false);
         return;
     } else if (!hash) {
@@ -1190,11 +1189,11 @@ previewLayer.style.display = "none";
 
     const searchBox = document.getElementById("search-container");
     if (hash === "#search") {
-        searchBox.classList.add("open");
+searchBox.classList.add("open");
     } else {
         if (searchBox.classList.contains("open")) {
             searchBox.classList.remove("open");
-clearSearch();
+            clearSearch();
         }
     }
     toggleTagDisplay();
@@ -1221,12 +1220,12 @@ resetZoom();
         const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
         if (!game) {
             history.replaceState(null, "", location.pathname + location.search);
-            hideDetailPage();
+hideDetailPage();
             setBodyDetailOpen(false);
             currentDetailGame = null;
             return;
         }
-if (!currentDetailGame || currentDetailGame.id !== game.id) {
+        if (!currentDetailGame || currentDetailGame.id !== game.id) {
             currentDetailGame = game;
             renderDetailContent(game);
         }
@@ -1257,9 +1256,9 @@ document.querySelectorAll(".nav-item[data-view]").forEach(el => {
         toggleTagDisplay();
 
         if (view === "fav" && location.hash !== "#fav") {
-            history.pushState({ layer: "fav" }, "", "#fav");
+history.pushState({ layer: "fav" }, "", "#fav");
         } else if (view === "home" && location.hash === "#fav") {
-history.pushState({ layer: "home" }, "", location.pathname + location.search);
+            history.pushState({ layer: "home" }, "", location.pathname + location.search);
         }
     });
 });
@@ -1286,9 +1285,9 @@ function loadTagParam() {
     if (t && allCategories.includes(t)) {
         selectedTagSet.add(t);
         document.getElementById("search-container").classList.add("open");
-        if (location.hash !== "#search") {
+if (location.hash !== "#search") {
             history.replaceState({ layer: "search" }, "", location.pathname + location.search + "#search");
-}
+        }
     }
 }
 
