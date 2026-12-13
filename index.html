@@ -29,8 +29,7 @@
         will-change: background;
     }
     .top-sticky.scrolled { background: rgba(26, 26, 46, 0.98); }
-    
-    body.detail-open .top-sticky { visibility: hidden; }
+body.detail-open .top-sticky { visibility: hidden; }
 
     .header {
         padding: 10px 20px 10px 20px;
@@ -46,7 +45,7 @@
     .search-svg { width:17px; height:17px; stroke:currentColor; }
 
     .marquee-container { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 18px; margin: 12px 20px 0 20px; padding: 10px 0; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); will-change: transform; }
-    .marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ffdd57; font-size: 14px; }
+.marquee-text { display: inline-block; white-space: nowrap; animation: marquee 12s linear infinite; font-weight: 800; color: #ffdd57; font-size: 14px; }
     @keyframes marquee { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
     .search-container { display: none; padding: 0 20px 12px 20px; }
@@ -58,7 +57,7 @@
 
     .tags-container { display: none; gap: 6px; padding: 0 20px 12px 20px; flex-wrap: wrap; }
     .tags-container.show { display: flex; }
-    .tag-btn { padding: 5px 11px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 11px; font-weight: 600; color: #ddd; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); }
+.tag-btn { padding: 5px 11px; background: rgba(255,255,255,0.15); border-radius: 20px; font-size: 11px; font-weight: 600; color: #ddd; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); }
     .tag-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
     .tag-btn:active { transform: scale(0.96); }
 
@@ -81,7 +80,7 @@
 }
 .grid-mode .card:active {
     transform: scale(0.96);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+box-shadow: 0 6px 18px rgba(0,0,0,0.22);
 }
 
     .grid-mode .img-wrap { position: relative; width: 100%; padding-top: 75%; background: #eee; }
@@ -108,7 +107,7 @@
     background: rgba(255, 255, 255, 0.88);
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
+box-shadow: 0 8px 24px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.12);
     padding: 10px;
     align-items: center;
     cursor: pointer;
@@ -135,8 +134,8 @@
 
     .list-mode .card-date { font-size: 12px; color: #888; }
 
-    .img-wrap img { 
-        -webkit-touch-callout: none; 
+    .img-wrap img {
+-webkit-touch-callout: none; 
         -webkit-user-select: none; 
         user-select: none; 
         pointer-events: none;
@@ -155,7 +154,7 @@
     .detail-page { 
         display: none; position: fixed; inset: 0; background: #1a1a2e; 
         z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
-    }
+}
 
     .detail-header { padding: calc(20px + env(safe-area-inset-top)) 20px 20px 20px; position: sticky; top: 0; background: linear-gradient(to bottom, #1a1a2e 50%, transparent); z-index: 10; }
     .back-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; }
@@ -175,7 +174,7 @@
     .detail-title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
     .detail-title { font-size: 24px; font-weight: 900; color: #fff; }
     .detail-date { font-size: 13px; color: #aaa; margin-bottom: 4px; }
-    .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
     .detail-tag { padding: 4px 10px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 12px; color: #ddd; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
     .detail-tag.active { background: #007aff; color: #fff; border-color: #007aff; }
     .detail-text { font-size: 15px; line-height: 1.7; color: #ddd; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 16px; white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.1); }
@@ -189,7 +188,7 @@
         position: relative; border: 1px dashed rgba(255, 255, 255, 0.3);
         border-radius: 16px; padding: 24px 15px 15px; margin-bottom: 16px;
         background: rgba(255, 255, 255, 0.03);
-    }
+}
     .resource-title {
         position: absolute; top: -12px; left: 15px; background: #1a1a2e;
         padding: 0 10px; color: #ffdd57; font-weight: 800; font-size: 14px;
@@ -209,8 +208,7 @@
         box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3); border: 1px solid transparent;
     }
     .dl-btn:active { transform: scale(0.96); }
-    
-    .tip-box {
+.tip-box {
         background: rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 12px;
         font-size: 12px; color: #999; text-align: center; display: flex;
         flex-direction: column; justify-content: center; align-items: center;
@@ -223,7 +221,7 @@
 
     .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; display: flex; background: rgba(20,20,35,0.95); border-top: 1px solid rgba(255,255,255,0.08); z-index: 90; padding-bottom: env(safe-area-inset-bottom); }
     .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; color:#bbb; font-size:13px; cursor:pointer; }
-    .nav-item.active { color:#007aff; }
+.nav-item.active { color:#007aff; }
     .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
     .nav-item.mid-icon {
   flex: none;
@@ -262,7 +260,7 @@
         width: 22px;
         height: 22px;
         stroke: #fff;
-        stroke-width: 2.5;
+stroke-width: 2.5;
         stroke-linecap: round;
         stroke-linejoin: round;
     }
@@ -287,7 +285,7 @@
         background: rgba(30, 30, 50, 0.95); color: #fff; padding: 14px 20px;
         border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.5;
         text-align: center; z-index: 999999; opacity: 0; visibility: hidden;
-        transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         border: 1px solid rgba(255,255,255,0.1); pointer-events: none; max-width: 80vw;
         word-break: break-word;
     }
@@ -308,7 +306,7 @@
         cursor: pointer; line-height: 1;
     }
     .about-title { font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 15px; text-align: center; }
-    .about-content { font-size: 13px; line-height: 1.6; }
+.about-content { font-size: 13px; line-height: 1.6; }
     .about-content p { margin-bottom: 10px; }
     .about-highlight span { color: #ffdd57; font-weight: bold; font-size: 16px; }
     .about-disclaimer { font-size: 12px; color: #999; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 8px; }
@@ -329,7 +327,7 @@
                 <div class="view-btn active" id="btn-toggle-view" onclick="toggleView()">田</div>
                 <div class="view-btn" onclick="toggleSearch()">
                     <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="7"></circle>
+<circle cx="11" cy="11" r="7"></circle>
                         <path d="M20 20l-3.5-3.5"></path>
                     </svg>
                 </div>
@@ -353,7 +351,7 @@
     </div>
 
     <div class="detail-page" id="detail-page">
-        <div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
+<div class="detail-header"><div class="back-btn" onclick="closeDetail()">←</div></div>
         <div class="detail-content">
             <img id="detail-img" class="detail-img" decoding="async" onclick="showDetailPreview()">
             <div class="detail-title-row">
@@ -373,7 +371,7 @@
             <div class="resource-box">
                 <div class="resource-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="7 10 12 15 17 10"></polyline>
                         <line x1="12" y1="15" x2="12" y2="3"></line>
                     </svg>
@@ -389,7 +387,7 @@
                         <div class="tip-box">有问题看网站首页<br>教程排查</div>
                         <div class="tip-box">全站统一解压密码：<br><span style="color:#ffdd57;font-weight:bold;font-size:15px;margin-top:4px;">5959</span></div>
                     </div>
-                </div>
+</div>
             </div>
 
             <div id="detail-text" class="detail-text"></div>
@@ -415,7 +413,7 @@
             <div class="about-close" onclick="closeAbout()">×</div>
             <div class="about-title">关于本站</div>
             <div class="about-content">
-                <p>欢迎来到随心所欲游戏库！</p>
+<p>欢迎来到随心所欲游戏库！</p>
                 <p>本站致力于为大家提供各类精品单机与特色游戏资源，主打纯净、便捷的下载体验。</p>
                 <p class="about-highlight">【解压说明】<br>全站所有资源统一解压密码为：<span>5959</span>。</p>
                 <p class="about-disclaimer">【免责声明】<br>本APP内所有资源均收集于互联网，仅供学习和交流使用，请于下载后24小时内删除。严禁用于任何商业用途！如需长期使用，请支持正版。</p>
@@ -442,7 +440,7 @@
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
         <span>首页</span>
-    </div>
+</div>
     
     <div class="nav-item" onclick="showAbout()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -469,7 +467,7 @@
 
     <div class="nav-item" data-view="fav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
         </svg>
         <span>收藏</span>
     </div>
@@ -504,7 +502,7 @@ function showToast(msg) {
 
 function showAbout() {
     const layer = document.getElementById("about-layer");
-    document.body.style.overflow = "hidden";
+document.body.style.overflow = "hidden";
     layer.style.display = "flex";
     
     if (location.hash !== "#about") {
@@ -543,7 +541,7 @@ function getFavList() {
     } catch { return []; }
 }
 function saveFavList(list) {
-    try { 
+try { 
         localStorage.setItem("gameFav", JSON.stringify(list));
     } catch (e) {
         console.warn("本地存储失败，可能是WebView限制", e);
@@ -608,7 +606,7 @@ function toggleSearch() {
         toggleTagDisplay();
         
         if (location.hash !== "#search") {
-            history.pushState({ layer: "search" }, "", "#search");
+history.pushState({ layer: "search" }, "", "#search");
         }
     }
 }
@@ -639,7 +637,7 @@ function renderTags() {
             else selectedTagSet.add(tag);
             renderTags();
             filterGames();
-            renderGrid();
+renderGrid();
             toggleTagDisplay();
         };
         container.appendChild(div);
@@ -673,7 +671,7 @@ function renderGrid() {
     container.innerHTML = "";
 
     if (filteredGames.length === 0) {
-        const tip = displayMode === "fav" ? "暂无收藏内容" : "没有找到符合条件的游戏";
+const tip = displayMode === "fav" ? "暂无收藏内容" : "没有找到符合条件的游戏";
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.innerHTML =
@@ -696,7 +694,7 @@ function renderGrid() {
         const imgWrap = document.createElement("div");
         imgWrap.className = "img-wrap";
         const img = document.createElement("img");
-        img.decoding = "async";
+img.decoding = "async";
         img.loading = "lazy";
         
         const finalImgSrc = resolveImgSrc(item.img);
@@ -726,8 +724,7 @@ function renderGrid() {
         
         const dateSpan = document.createElement("span");
         dateSpan.textContent = item.date + (isFav(item.id) ? ' ⭐' : '');
-        
-        dateEl.appendChild(dateSpan);
+dateEl.appendChild(dateSpan);
         info.appendChild(titleEl);
         info.appendChild(dateEl);
 
@@ -760,7 +757,7 @@ function renderDetailTags(game) {
 }
 
 function resolveImgSrc(imgPath) {
-    return (imgPath || "").includes('http') ? imgPath : IMG_BASE_URL + imgPath;
+return (imgPath || "").includes('http') ? imgPath : IMG_BASE_URL + imgPath;
 }
 
 function renderDetailContent(game) {
@@ -796,8 +793,7 @@ function renderDetailContent(game) {
 
     // 先拿到内容，再自动补详情里图片地址
 document.getElementById("detail-text").innerHTML = String(game.content ?? "暂无介绍").replace(/\n/g, '<br>')
-
-        const contentImages = document.querySelectorAll("#detail-text img");
+const contentImages = document.querySelectorAll("#detail-text img");
     contentImages.forEach(img => {
         // 正文图片自动补 CDN 地址
         const srcAttr = img.getAttribute("src") || "";
@@ -805,15 +801,6 @@ document.getElementById("detail-text").innerHTML = String(game.content ?? "暂�
             img.src = IMG_BASE_URL + srcAttr;
         }
         img.style.cursor = "pointer";
-        img.onclick = function() {
-            previewImg.src = this.src;
-            resetZoom();
-            previewLayer.style.display = "flex";
-            if (location.hash !== "#image") {
-                history.pushState({ layer: "image", gameId: currentDetailGame.id }, "", "#image");
-            }
-        };
-    });
 
         img.onclick = function() {
             previewImg.src = this.src;
@@ -833,7 +820,7 @@ document.getElementById("detail-text").innerHTML = String(game.content ?? "暂�
     if (!url) {
         if (resBox) resBox.style.display = "none";
         if (linkCard) linkCard.style.display = "none";
-    } else {
+} else {
         if (resBox) resBox.style.display = "block";
         if (linkCard) linkCard.style.display = "block";
     }
@@ -863,7 +850,7 @@ document.getElementById("detail-text").innerHTML = String(game.content ?? "暂�
             try {
                 await navigator.clipboard.writeText(targetUrl);
                 showToast("✅ 链接已复制，请打开网盘APP访问");
-            } catch (_) {
+} catch (_) {
                 showToast("❌ 复制失败，请手动复制");
             }
         }
@@ -904,7 +891,7 @@ function openDetail(game) {
     renderDetailContent(game);
 
     const page = document.getElementById("detail-page");
-    page.style.display = "block";
+page.style.display = "block";
     page.scrollTop = 0;
     
     setBodyDetailOpen(true);
@@ -972,7 +959,7 @@ function showDetailPreview() {
 }
 
 function closePreview() {
-    if (location.hash === "#image") history.back();
+if (location.hash === "#image") history.back();
     else previewLayer.style.display = "none";
 }
 
@@ -1004,7 +991,7 @@ previewLayer.addEventListener("touchstart", e => {
 }, { passive: true });
 
 previewLayer.addEventListener("touchmove", e => {
-    if (e.touches.length === 2) {
+if (e.touches.length === 2) {
         e.preventDefault();
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
@@ -1029,7 +1016,7 @@ previewImg.addEventListener("touchend", e => {
     if (now - lastTapTime < 300 &&
         Math.abs(t.clientX - lastTapX) < 30 &&
         Math.abs(t.clientY - lastTapY) < 30) {
-        lastTapTime = 0;
+lastTapTime = 0;
         if (currentScale > 1) {
             currentScale = 1; translateX = 0; translateY = 0;
         } else {
@@ -1060,7 +1047,7 @@ window.addEventListener("popstate", e => {
         document.getElementById("detail-page").style.display = "none";
         document.getElementById("about-layer").style.display = "none";
         setBodyDetailOpen(false);
-        return;
+return;
     } else if (!hash) {
         displayMode = "home";
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
@@ -1092,7 +1079,7 @@ window.addEventListener("popstate", e => {
     toggleTagDisplay();
 
     if (hash === "#image") {
-        const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
+const game = state.gameId ? games.find(g => g.id === state.gameId) : null;
         if (!game) {
             history.replaceState(null, "", location.pathname + location.search);
             return;
@@ -1117,7 +1104,7 @@ window.addEventListener("popstate", e => {
             setBodyDetailOpen(false);
             currentDetailGame = null;
             return;
-        }
+}
         if (!currentDetailGame || currentDetailGame.id !== game.id) {
             currentDetailGame = game;
             renderDetailContent(game);
@@ -1149,7 +1136,7 @@ document.querySelectorAll(".nav-item[data-view]").forEach(el => {
         toggleTagDisplay();
 
         if (view === "fav" && location.hash !== "#fav") {
-            history.pushState({ layer: "fav" }, "", "#fav");
+history.pushState({ layer: "fav" }, "", "#fav");
         } else if (view === "home" && location.hash === "#fav") {
             history.pushState({ layer: "home" }, "", location.pathname + location.search);
         }
