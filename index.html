@@ -795,16 +795,15 @@ function renderDetailContent(game) {
     renderDetailTags(game);
 
     // 先拿到内容，再自动补详情里图片地址
-document.getElementById("detail-text").innerHTML = (game.content || "暂无介绍").replace(/\n/g, '<br>')
+document.getElementById("detail-text").innerHTML = String(game.content ?? "暂无介绍").replace(/\n/g, '<br>')
 
-    const contentImages = document.querySelectorAll("#detail-text img");
+        const contentImages = document.querySelectorAll("#detail-text img");
     contentImages.forEach(img => {
-        // 新增：正文图片自动补 CDN 地址
+        // 正文图片自动补 CDN 地址
         const srcAttr = img.getAttribute("src") || "";
         if (srcAttr && !srcAttr.includes("http")) {
             img.src = IMG_BASE_URL + srcAttr;
         }
-
         img.style.cursor = "pointer";
         img.onclick = function() {
             previewImg.src = this.src;
@@ -815,6 +814,7 @@ document.getElementById("detail-text").innerHTML = (game.content || "暂无介�
             }
         };
     });
+
         img.onclick = function() {
             previewImg.src = this.src;
             resetZoom();
