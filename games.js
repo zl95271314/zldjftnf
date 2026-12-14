@@ -42,7 +42,7 @@ const games = [
         id: 4,
         img: "fshx.webp",
         title: "[安卓]绯色回响内购单机版",
-        date: "2026-12-10",
+        date: "2026-12-13",
         tags: ["安卓", "手游", "二游"],
         content: "绯色回响内购单机版安卓直装 资源一键端\n未和谐版本 全皮肤 纯本地运行\n\n<img src='fshx1.webp'>\n\n需下载大约8G资源\n保留原版主线剧情 阵营搭配 Live2D展现以及好感度互动剧情\n亲测有效",
         link: "https://pan.xunlei.com/s/VP8_CXsHhGgqo85b4YRwhWl9A1?pwd=siwq#"
