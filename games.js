@@ -95,7 +95,7 @@ const games = [
     },
     {
         id: 10,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "hsqsl.webp",
         title: "[安卓]幻书启世录单机离线版+名著拟人+回合制战斗",
         date: "2026-12-12",
         tags: ["安卓", "手游", "二游"],
@@ -104,7 +104,7 @@ const games = [
     },
     {
         id: 11,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "yqlr.webp",
         title: "[安卓]跃迁旅人单机离线版 二次元策略养成+放置挂机+全角色解锁",
         date: "2026-12-12",
         tags: ["安卓", "手游"],
