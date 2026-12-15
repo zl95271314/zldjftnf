@@ -51,7 +51,7 @@ body.detail-open .top-sticky { visibility: hidden; }
 
     /* 顶部五个筛选入口 */
     .plat-tabs { display: flex; gap: 6px; padding: 0 16px 9px 16px; }
-    .plat-tab { flex: 1; text-align: center; padding: 6px 0; border-radius: 14px; background: rgba(255,255,255,0.62); border: 1px solid rgba(180,140,170,0.22); font-size: 12px; font-weight: 700; color: #4a3a52; cursor: pointer; transition: all 0.18s; white-space: nowrap; }
+.plat-tab { flex: 1; text-align: center; padding: 6px 0; border-radius: 14px; background: rgba(255,255,255,0.62); border: 1px solid rgba(180,140,170,0.22); font-size: 12px; font-weight: 700; color: #4a3a52; cursor: pointer; transition: all 0.18s; white-space: nowrap; }
     .plat-tab.active { background: #007aff; color: #fff; border-color: #007aff; }
     .plat-tab:active { transform: scale(0.96); }
 
@@ -74,7 +74,7 @@ body.detail-open .top-sticky { visibility: hidden; }
 
     .tags-container { display: flex; gap: 8px; padding: 0; flex-wrap: wrap; }
 .tag-btn { padding: 7px 14px; background: rgba(255,255,255,0.82); border-radius: 20px; font-size: 12px; font-weight: 600; color: #4a3a52; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(180,140,170,0.22); }
-    .tag-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
+.tag-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
     .tag-btn:active { transform: scale(0.96); }
 
     .main-content { padding-bottom: 78px; }
@@ -101,7 +101,7 @@ box-shadow: 0 6px 18px rgba(96,62,96,0.14);
 
     .grid-mode .img-wrap { position: relative; width: 100%; padding-top: 75%; background: #f2eaf0; }
     .grid-mode .img-wrap img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-    .grid-mode .img-wrap::after {
+.grid-mode .img-wrap::after {
     content:"";
     position:absolute;
     inset:0;
@@ -137,7 +137,7 @@ box-shadow: 0 8px 22px rgba(96,62,96,0.16), 0 2px 6px rgba(96,62,96,0.08);
     border: none;
     position: relative;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    -webkit-user-select: none;
+-webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
 }
@@ -165,7 +165,7 @@ box-shadow: 0 8px 22px rgba(96,62,96,0.16), 0 2px 6px rgba(96,62,96,0.08);
     }
 
     .empty-state { grid-column: 1 / -1; width: 100%; text-align: center; padding: 50px 20px; color: #857081; display: flex; flex-direction: column; align-items: center; }
-    .empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
+.empty-state svg { width: 60px; height: 60px; margin-bottom: 15px; opacity: 0.5; }
 
     .detail-action-row { display: flex; justify-content: center; gap: 24px; margin: 15px 0; }
     .detail-action-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #7a6a7c; cursor: pointer; }
@@ -184,7 +184,7 @@ box-shadow: 0 8px 22px rgba(96,62,96,0.16), 0 2px 6px rgba(96,62,96,0.08);
         z-index: 100; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
     }
     .detail-page.show { animation: detailIn 0.28s cubic-bezier(.22,.61,.36,1); }
-    .detail-page.hide { animation: detailOut 0.26s cubic-bezier(.22,.61,.36,1) forwards; }
+.detail-page.hide { animation: detailOut 0.26s cubic-bezier(.22,.61,.36,1) forwards; }
     @keyframes detailIn {
         from { transform: translateX(100%); }
         to   { transform: translateX(0); }
@@ -202,7 +202,7 @@ box-shadow: 0 8px 22px rgba(96,62,96,0.16), 0 2px 6px rgba(96,62,96,0.08);
     height: 220px;
     object-fit: cover;
     border-radius: 24px;
-    box-shadow: 0 10px 28px rgba(96,62,96,0.22);
+box-shadow: 0 10px 28px rgba(96,62,96,0.22);
     margin-bottom: 20px;
     background: #f2eaf0;
     cursor: pointer;
@@ -215,8 +215,7 @@ box-shadow: 0 8px 22px rgba(96,62,96,0.16), 0 2px 6px rgba(96,62,96,0.08);
     .detail-tag { padding: 4px 10px; background: rgba(255,255,255,0.78); border-radius: 12px; font-size: 12px; color: #4a3a52; border: 1px solid rgba(180,140,170,0.28); cursor: pointer; }
     .detail-tag.active { background: #007aff; color: #fff; border-color: #007aff; }
     .detail-text { font-size: 15px; line-height: 1.7; color: #3b2b42; background: rgba(255,255,255,0.88); padding: 20px; border-radius: 16px; box-shadow: 0 8px 22px rgba(96,62,96,0.14); margin-bottom: 16px; white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.6); }
-    
-    .detail-text img {
+.detail-text img {
         max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0;
         display: block; box-shadow: 0 6px 16px rgba(96,62,96,0.2);
     }
@@ -239,7 +238,7 @@ box-shadow: 0 6px 18px rgba(96,62,96,0.10);
     .resource-content { display: flex; gap: 10px; }
     .dl-col { display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .tips-col { display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .dl-btn {
+.dl-btn {
         display: flex; align-items: center; justify-content: center; padding: 12px 0;
         border-radius: 8px; font-size: 14px; font-weight: 600; color: #888;
         cursor: pointer; transition: all 0.2s; background: rgba(255, 255, 255, 0.92);
@@ -258,7 +257,7 @@ background: linear-gradient(135deg, #00a1ff, #007aff); color: #fff;
     }
 
     .link-card { background: #ffffff; padding: 16px; border-radius: 16px; box-shadow: 0 8px 22px rgba(96,62,96,0.14), 0 2px 6px rgba(96,62,96,0.08); cursor: pointer; }
-    .link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.link-title { font-size: 15px; font-weight: bold; color: #111; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
     .link-url { font-size: 13px; color: #007aff; background: #f0f7ff; padding: 10px; border-radius: 8px; word-break: break-all; }
 
     .bottom-nav {
@@ -268,7 +267,8 @@ position: fixed; bottom: 0; left: 0; width: 100%; display: flex;
         box-shadow: 0 -4px 18px rgba(120,80,110,0.10);
         z-index: 90; padding-bottom: env(safe-area-inset-bottom);
     }
-    .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 4px; color:#5a4a5e; font-size:12px; line-height:1.3; cursor:pointer; }
+    .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 4px; color:#5a4a5e; font-size:12px; line-height:1.3; cursor:pointer; transition:transform 0.12s cubic-bezier(0.2,0.8,0.3,1), opacity 0.12s ease, color 0.18s ease; transform-origin:center bottom; }
+    .nav-item:active { transform:scale(0.9) translateY(1px); opacity:0.78; background:rgba(0,122,255,0.07); border-radius:12px; }
 .nav-item.active { color:#007aff; }
     .nav-item svg { width:20px;height:20px;margin-bottom:3px; }
     .nav-item.mid-icon { flex: 1; }
@@ -278,17 +278,25 @@ position: fixed; bottom: 0; left: 0; width: 100%; display: flex;
 }
     body.detail-open .bottom-nav { visibility: hidden; }
 
-    /* ===== 底部弹层（更多 / 今日天选 共用） ===== */
+    /* ===== 底部弹层（更多 / 挑好了 共用） ===== */
     .sheet-mask {
-        position: fixed; inset: 0; background: rgba(40,26,44,0.42);
-        z-index: 200; display: none; align-items: flex-end;
-        opacity: 0; transition: opacity 0.22s ease;
+        position: fixed; inset: 0;
+        background: rgba(58,38,58,0.14);
+        -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+        z-index: 200; display: flex; align-items: flex-end;
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0s linear 0.34s;
     }
-    .sheet-mask.show { display: flex; opacity: 1; }
+    .sheet-mask.show {
+        opacity: 1; visibility: visible; pointer-events: auto;
+        transition: opacity 0.3s ease, visibility 0s linear 0s;
+    }
     .sheet {
         width: 100%; background: #fdf5fa; border-radius: 22px 22px 0 0;
         padding: 12px 20px calc(18px + env(safe-area-inset-bottom)) 20px;
-        transform: translateY(100%); transition: transform 0.26s cubic-bezier(0.2,0.8,0.2,1);
+        transform: translateY(100%);
+transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);
+        will-change: transform;
         box-shadow: 0 -10px 30px rgba(96,62,96,0.22);
         max-height: 78vh; overflow-y: auto;
     }
@@ -296,15 +304,87 @@ position: fixed; bottom: 0; left: 0; width: 100%; display: flex;
     .sheet-bar { width: 40px; height: 4px; border-radius: 2px; background: rgba(120,90,120,0.28); margin: 0 auto 12px; }
     .sheet-title { font-size: 16px; font-weight: 900; color: #2b1a34; margin-bottom: 12px; text-align: center; }
 
-    .destiny-card { display: flex; gap: 14px; background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 8px 22px rgba(96,62,96,0.14); cursor: pointer; align-items: center; }
-    .destiny-card img { width: 76px; height: 96px; object-fit: cover; border-radius: 12px; background: #f2eaf0; flex-shrink: 0; }
-    .destiny-info { flex: 1; min-width: 0; }
-    .destiny-name { font-size: 14px; font-weight: 800; color: #111; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .destiny-date { font-size: 11px; color: #7a6a7c; margin-top: 6px; }
-    .destiny-actions { display: flex; gap: 10px; margin-top: 14px; }
-    .destiny-btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
-    .destiny-btn.primary { background: #007aff; color: #fff; }
-    .destiny-btn.ghost { background: rgba(255,255,255,0.9); color: #4a3a52; border: 1px solid rgba(180,140,170,0.28); }
+    /* ===== 挑好了：毛玻璃面板 ===== */
+    .sheet-destiny {
+        background: rgba(255,250,253,0.82);
+        -webkit-backdrop-filter: blur(18px) saturate(1.15);
+        backdrop-filter: blur(18px) saturate(1.15);
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.9),
+            inset 0 0 0 1px rgba(255,255,255,0.6),
+            0 -14px 40px rgba(130,85,120,0.16);
+        padding-top: 10px;
+    }
+    .destiny-title { text-align:center; font-size:19px; font-weight:900; color:#2b1a34; letter-spacing:2px; }
+.destiny-sub { text-align:center; font-size:12px; color:#8b7a8d; letter-spacing:.5px; height:16px; line-height:16px; margin-top:5px; }
+
+    /* 滚动区 */
+    .reel-wrap { position:relative; margin:14px auto 0; width:62%; max-width:196px; }
+    .reel {
+        position:relative; width:100%; aspect-ratio:3/4; overflow:hidden;
+        border-radius:18px; background:#f2eaf0;
+        box-shadow:0 10px 26px rgba(96,62,96,0.18);
+        cursor:pointer;
+    }
+    .reel-strip { position:absolute; left:0; top:0; width:100%; will-change:transform; }
+    .reel-item { width:100%; position:relative; overflow:hidden; }
+    .reel-item img { width:100%; height:100%; object-fit:cover; display:block; }
+    .reel.blurring .reel-strip { filter:blur(1.6px); }
+    .reel.hit { box-shadow:0 0 0 2px rgba(255,170,205,0.85), 0 12px 32px rgba(255,140,185,0.42); }
+    .reel-fade { position:absolute; left:0; right:0; height:46px; pointer-events:none; z-index:2; }
+    .reel-fade.top { top:0; background:linear-gradient(180deg,rgba(255,250,253,0.92),rgba(255,250,253,0)); }
+.reel-fade.btm { bottom:0; background:linear-gradient(0deg,rgba(255,250,253,0.92),rgba(255,250,253,0)); }
+    .destiny-hint {
+        position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
+        text-align:center; font-size:13px; font-weight:800; color:#6f5c76; letter-spacing:2px;
+        text-shadow:0 1px 6px rgba(255,255,255,0.95), 0 0 12px rgba(255,255,255,0.9);
+        opacity:0; transition:opacity 0.2s ease; z-index:3; pointer-events:none;
+    }
+    .destiny-hint.on { opacity:1; }
+
+    /* 结果 */
+    .destiny-verdict {
+        text-align:center; margin-top:14px; height:22px; line-height:22px;
+        font-size:16px; font-weight:900; letter-spacing:1.5px;
+        background:linear-gradient(90deg,#ff7fae,#c86bd8 55%,#7f9dff);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        opacity:0; transform:translateY(6px);
+        transition:opacity 0.34s ease, transform 0.34s ease;
+    }
+    .destiny-verdict.on { opacity:1; transform:translateY(0); }
+.destiny-name {
+        text-align:center; font-size:12px; color:#8b7a8d; margin-top:3px;
+        height:17px; line-height:17px; letter-spacing:0.5px;
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+
+    /* 按钮 */
+    .destiny-actions { display:flex; gap:10px; margin-top:16px; }
+    .destiny-btn {
+        flex:1; text-align:center; padding:12px 0; border-radius:15px;
+        font-size:13px; font-weight:800; letter-spacing:0.5px; cursor:pointer;
+        transition:transform 0.13s cubic-bezier(0.2,0.8,0.3,1), opacity 0.13s ease;
+    }
+    .destiny-btn.primary { background:linear-gradient(135deg,#0a84ff,#0066e0); color:#fff; box-shadow:0 6px 16px rgba(0,122,255,0.30); }
+    .destiny-btn.ghost { background:rgba(255,255,255,0.9); color:#4a3a52; border:1px solid rgba(180,140,170,0.28); }
+    .destiny-btn:active { transform:scale(0.955); }
+
+    /* 花瓣 */
+    .petals { position:fixed; inset:0; pointer-events:none; z-index:260; overflow:hidden; }
+    .petal {
+        position:absolute; border-radius:100% 0 100% 0;
+box-shadow:0 1px 3px rgba(190,110,150,0.28);
+        will-change:transform, opacity;
+        animation-name:petalFall;
+        animation-timing-function:cubic-bezier(0.32,0.06,0.68,0.94);
+        animation-fill-mode:forwards; opacity:0;
+    }
+    @keyframes petalFall {
+        0%   { transform:translate(0,0) rotate(0deg) scale(0.7); opacity:0; }
+        12%  { opacity:1; }
+        68%  { opacity:0.9; }
+        100% { transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.05); opacity:0; }
+    }
 
     .empty-btn { margin-top: 14px; padding: 9px 22px; border-radius: 16px; background: #007aff; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
 
@@ -320,7 +400,7 @@ border-radius: 50%;
         display: flex;
         justify-content: center;
         align-items: center;
-        z-index: 85;
+z-index: 85;
         opacity: 0;
         visibility: hidden;
         transition: all 0.3s ease;
@@ -354,8 +434,7 @@ stroke-width: 2.5;
 will-change: transform; transition: none;
     }
     #image-preview-layer img.smooth { transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1); }
-
-    #custom-toast {
+#custom-toast {
         position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9);
         background: rgba(48, 32, 52, 0.94); color: #fff; padding: 14px 20px;
         border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.5;
@@ -374,7 +453,7 @@ transition: all 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         background-color: #efdbe3;
 background-image: linear-gradient(160deg, #fbd3e0 0%, #e6dcee 42%, #c9e7dd 100%);
         width: 85%; max-width: 400px; max-height: 80vh;
-        border-radius: 20px; padding: 20px; position: relative; color: #3b2b42;
+border-radius: 20px; padding: 20px; position: relative; color: #3b2b42;
         box-shadow: 0 18px 44px rgba(70, 42, 70, 0.3); border: 1px solid rgba(255,255,255,0.75);
         overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
@@ -393,7 +472,7 @@ background-image: linear-gradient(160deg, #fbd3e0 0%, #e6dcee 42%, #c9e7dd 100%)
        淡出快慢：改这里的 0.5s */
     #boot-mask {
         position: fixed; inset: 0; z-index: 9999999;
-        background-color: #121224;
+background-color: #121224;
         background-image: url("https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy1.webp");
         background-position: center;
         background-size: cover;
@@ -444,7 +523,7 @@ from { opacity: 0; transform: translateY(12px); }
         </div>
         <div class="plat-tabs" id="plat-tabs">
             <div class="plat-tab" data-plat="android" onclick="quickFilter('plat','android')">安卓</div>
-            <div class="plat-tab" data-plat="pc" onclick="quickFilter('plat','pc')">PC</div>
+<div class="plat-tab" data-plat="pc" onclick="quickFilter('plat','pc')">PC</div>
             <div class="plat-tab" data-plat="tag_二游" onclick="quickFilter('tag','二游')">二游</div>
             <div class="plat-tab" data-plat="tag_AVG" onclick="quickFilter('tag','AVG')">AVG</div>
             <div class="plat-tab" data-plat="more" onclick="openMore()">更多</div>
@@ -462,7 +541,7 @@ from { opacity: 0; transform: translateY(12px); }
     </div>
 
     <div class="main-content">
-        <div class="game-container grid-mode" id="game-container"></div>
+<div class="game-container grid-mode" id="game-container"></div>
     </div>
 
     <div class="detail-page" id="detail-page">
@@ -482,8 +561,7 @@ from { opacity: 0; transform: translateY(12px); }
     </div>
     <span id="detail-date" class="detail-date"></span>
 </div>
-            
-            <div class="resource-box">
+<div class="resource-box">
                 <div class="resource-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -499,7 +577,7 @@ from { opacity: 0; transform: translateY(12px); }
                         <div class="dl-btn" data-type="baidu" onclick="handleDlClick('baidu')">百度下载</div>
                     </div>
                     <div class="tips-col">
-                        <div class="tip-box">有问题看网站首页<br>教程排查</div>
+<div class="tip-box">有问题看网站首页<br>教程排查</div>
                         <div class="tip-box">全站统一解压密码：<br><span style="color:#a8691c;font-weight:bold;font-size:15px;margin-top:4px;">5959</span></div>
                     </div>
 </div>
@@ -520,7 +598,7 @@ from { opacity: 0; transform: translateY(12px); }
                 <div class="link-title"><span>🔗 网盘链接（点击复制/跳转）</span></div>
                 <div id="link-url" class="link-url"></div>
             </div>
-        </div>
+</div>
     </div>
 
     <div id="about-layer">
@@ -535,6 +613,7 @@ from { opacity: 0; transform: translateY(12px); }
             </div>
         </div>
     </div>
+
     <div id="image-preview-layer">
         <img id="preview-img" src="" alt="预览">
     </div>
@@ -550,7 +629,7 @@ from { opacity: 0; transform: translateY(12px); }
     <div class="bottom-nav">
     <div class="nav-item active" data-view="home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
         <span>首页</span>
@@ -571,10 +650,10 @@ from { opacity: 0; transform: translateY(12px); }
         <circle cx="8.6" cy="8.6" r="1.15" fill="currentColor" stroke="none"></circle>
         <circle cx="15.4" cy="8.6" r="1.15" fill="currentColor" stroke="none"></circle>
         <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"></circle>
-        <circle cx="8.6" cy="15.4" r="1.15" fill="currentColor" stroke="none"></circle>
+<circle cx="8.6" cy="15.4" r="1.15" fill="currentColor" stroke="none"></circle>
         <circle cx="15.4" cy="15.4" r="1.15" fill="currentColor" stroke="none"></circle>
     </svg>
-        <span>天选</span>
+        <span>交给我</span>
 </div>
 
     <div class="nav-item" onclick="toggleSearch()">
@@ -598,28 +677,36 @@ from { opacity: 0; transform: translateY(12px); }
         <div class="sheet">
             <div class="sheet-bar"></div>
             <div class="sheet-title">筛选</div>
-            <div class="tags-container" id="tags-container"></div>
+<div class="tags-container" id="tags-container"></div>
         </div>
     </div>
 
-    <!-- 今日天选面板 -->
+    <!-- 挑好了面板 -->
     <div class="sheet-mask" id="destiny-layer" onclick="if(event.target===this)closeDestiny()">
-        <div class="sheet">
+        <div class="sheet sheet-destiny">
             <div class="sheet-bar"></div>
-            <div class="sheet-title">今日天选</div>
-            <div class="destiny-card" id="destiny-card" onclick="openDestinyDetail()">
-                <img id="destiny-img" alt="今日天选" decoding="async">
-                <div class="destiny-info">
-                    <div class="destiny-name" id="destiny-name"></div>
-                    <div class="destiny-date" id="destiny-date"></div>
+            <div class="destiny-title">挑好了</div>
+            <div class="destiny-sub" id="destiny-sub"></div>
+
+            <div class="reel-wrap">
+                <div class="reel" id="destiny-reel" onclick="openDestinyDetail()">
+                    <div class="reel-strip" id="destiny-strip"></div>
+                    <div class="reel-fade top"></div>
+                    <div class="reel-fade btm"></div>
+                    <div class="destiny-hint" id="destiny-hint">嗯……</div>
                 </div>
             </div>
+
+            <div class="destiny-verdict" id="destiny-verdict">合口味吗</div>
+            <div class="destiny-name" id="destiny-name"></div>
+
             <div class="destiny-actions">
                 <div class="destiny-btn ghost" onclick="closeDestiny()">先不看</div>
-                <div class="destiny-btn primary" onclick="rollDestiny()">再抽一次</div>
+                <div class="destiny-btn primary" onclick="handleDestinyPrimary()">不满意再换</div>
             </div>
         </div>
     </div>
+    <div class="petals" id="destiny-petals"></div>
 
 <script src="games.js"></script>
 <script src="stats.js"></script>
@@ -655,7 +742,7 @@ document.body.style.overflow = "hidden";
     
     if (location.hash !== "#about") {
 history.pushState({ layer: "about" }, "", "#about");
-    }
+}
 }
 
 function closeAbout() {
@@ -694,7 +781,7 @@ function getTitleBracket(title) {
 }
 
 function matchPlatform(title, plat) {
-    const alias = PLAT_ALIAS[plat] || [];
+const alias = PLAT_ALIAS[plat] || [];
     if (!alias.length) return false;
     const hit = text => alias.some(a => text.indexOf(a.toUpperCase()) >= 0);
     const seg = getTitleBracket(title).toUpperCase();
@@ -727,7 +814,7 @@ function isFav(gameId) {
 function toggleFav(gameId) {
     const list = getFavList();
     const idx = list.findIndex(item => item.gameId === gameId);
-    if (idx >= 0) list.splice(idx, 1);
+if (idx >= 0) list.splice(idx, 1);
     else list.push({ gameId });
     saveFavList(list);
     renderFavBtn();
@@ -756,7 +843,7 @@ function updatePlatTabs() {
     });
     // 面板标题带上当前结果数，选的时候能看到变化
     const sheetTitle = document.querySelector("#more-layer .sheet-title");
-    if (sheetTitle) sheetTitle.textContent = "筛选（" + filteredGames.length + " 部）";
+if (sheetTitle) sheetTitle.textContent = "筛选（" + filteredGames.length + " 部）";
 }
 
 // 老名字保留，别处还在调
@@ -788,7 +875,7 @@ function toggleSearch() {
             clearSearch();
             toggleTagDisplay();
         }
-    } else {
+} else {
         box.classList.add("open");
         input.focus();
         toggleTagDisplay();
@@ -822,7 +909,7 @@ function renderTags() {
         div.textContent = tag;
         div.onclick = () => {
             if (selectedTagSet.has(tag)) selectedTagSet.delete(tag);
-            else selectedTagSet.add(tag);
+else selectedTagSet.add(tag);
             afterFilterChange();
         };
         container.appendChild(div);
@@ -858,7 +945,7 @@ function markFilterHistory() {
         history.pushState({ layer: "filter" }, "", "#filter");
     } else {
         history.replaceState({ layer: "filter" }, "", "#filter");
-    }
+}
 }
 
 function quickFilter(kind, value) {
@@ -891,11 +978,15 @@ function closeMore() {
     layer.classList.remove("show");
 }
 
-/* ===== 今日天选 ===== */
+/* ===== 挑好了（从当前筛选结果里随机挑一部） ===== */
 let destinyGame = null;
+let destinyRolling = false;
+let destinyAnim = null;
 
 function destinyPool() {
-    return (filteredGames && filteredGames.length) ? filteredGames : games;
+// 跟着当前筛选/搜索走；筛出来一部都没有时不再兜底到全部，交给面板提示清条件
+    if (!filteredGames) return games;
+    return filteredGames;
 }
 
 function pickRandom(pool) {
@@ -903,54 +994,250 @@ function pickRandom(pool) {
     return pool[Math.floor(Math.random() * pool.length)];
 }
 
-function renderDestiny(game) {
-    const img = document.getElementById("destiny-img");
-    img.src = resolveImgSrc(game.img);
-    img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; };
-    document.getElementById("destiny-name").textContent = game.title;
-    document.getElementById("destiny-date").textContent = game.date || "";
+function destinySubText(n) {
+    if (!n) return "现在没有能挑的";
+    return "从 " + n + " 部里挑的";
 }
 
-function openDestiny() {
-    const pool = destinyPool();
-    destinyGame = pickRandom(pool);
-    if (!destinyGame) { showToast("库里还没有作品"); return; }
-    renderDestiny(destinyGame);
-    document.getElementById("destiny-layer").classList.add("show");
-    if (location.hash !== "#destiny") {
-        history.pushState({ layer: "destiny" }, "", "#destiny");
+/* 把一条滚动带铺出来 */
+function renderDestinyStrip(list) {
+    const strip = document.getElementById("destiny-strip");
+    strip.innerHTML = "";
+    list.forEach(g => {
+        const item = document.createElement("div");
+        item.className = "reel-item";
+        const img = document.createElement("img");
+        img.alt = "";
+        img.decoding = "async";
+        img.src = resolveImgSrc(g.img);
+        img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; };
+        item.appendChild(img);
+        strip.appendChild(item);
+    });
+}
+
+/* 花瓣 */
+function spawnPetals(n) {
+    const box = document.getElementById("destiny-reel");
+    if (!box) return;
+const rect = box.getBoundingClientRect();
+    if (!rect.width) return;
+    const host = document.getElementById("destiny-petals");
+    const colors = ["#ff9dc0", "#ffb3cf", "#ffd0e0", "#ffffff", "#ff8fb8"];
+    for (let i = 0; i < n; i++) {
+        const p = document.createElement("i");
+        p.className = "petal";
+        const size = 9 + Math.random() * 11;
+        p.style.width = size.toFixed(1) + "px";
+        p.style.height = (size * 0.74).toFixed(1) + "px";
+        p.style.left = (rect.left + rect.width * 0.5 + (Math.random() - 0.5) * rect.width * 0.62).toFixed(1) + "px";
+        p.style.top = (rect.top + rect.height * 0.34 + (Math.random() - 0.2) * rect.height * 0.3).toFixed(1) + "px";
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.boxShadow = "0 1px 3px rgba(190,110,150,0.3)";
+        p.style.setProperty("--dx", (Math.random() * 150 - 75).toFixed(1) + "px");
+        p.style.setProperty("--dy", (130 + Math.random() * 150).toFixed(1) + "px");
+p.style.setProperty("--rot", (180 + Math.random() * 540).toFixed(0) + "deg");
+        p.style.animationDuration = (1.15 + Math.random() * 0.75).toFixed(2) + "s";
+        p.style.animationDelay = (Math.random() * 0.3).toFixed(2) + "s";
+        host.appendChild(p);
+        setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 2600);
     }
 }
 
+/* 揭晓 */
+function destinyLand(total) {
+    destinyRolling = false;
+    const strip = document.getElementById("destiny-strip");
+    const reel = document.getElementById("destiny-reel");
+    strip.style.transform = "translateY(" + (-total) + "px)";
+    if (destinyAnim) { try { destinyAnim.cancel(); } catch (e) {} destinyAnim = null; }
+
+    reel.classList.remove("blurring");
+    document.getElementById("destiny-hint").classList.remove("on");
+    reel.classList.add("hit");
+
+    if (reel.animate) {
+        reel.animate(
+            [{ transform: "scale(1)" }, { transform: "scale(1.045)" }, { transform: "scale(1)" }],
+            { duration: 420, easing: "ease-out" }
+);
+    }
+
+    setTimeout(() => {
+        document.getElementById("destiny-verdict").classList.add("on");
+        document.getElementById("destiny-name").textContent = destinyGame ? destinyGame.title : "";
+        spawnPetals(34);
+    }, 150);
+    setTimeout(() => spawnPetals(9), 700);
+}
+
+/* 筛选结果为空时的样子 */
+function showDestinyEmpty() {
+    destinyGame = null;
+    const primaryBtn = document.querySelector(".destiny-btn.primary");
+    if (primaryBtn) { primaryBtn.dataset.mode = "clear"; primaryBtn.textContent = "清空条件"; }
+    const strip = document.getElementById("destiny-strip");
+    const reel = document.getElementById("destiny-reel");
+    strip.innerHTML = "";
+    strip.style.transform = "translateY(0px)";
+    reel.classList.remove("hit", "blurring");
+    const hint = document.getElementById("destiny-hint");
+    hint.textContent = "先把条件清一清";
+    hint.classList.add("on");
+    document.getElementById("destiny-verdict").classList.remove("on");
+    document.getElementById("destiny-name").textContent = "";
+}
+
+/* 回到定格状态（从详情返回时用） */
+function settleDestiny() {
+    if (!destinyGame) return;
+    const strip = document.getElementById("destiny-strip");
+    const reel = document.getElementById("destiny-reel");
+    const n = strip.children.length;
+    if (!n) return;
+    const h = reel.clientHeight || 0;
+    strip.style.transform = "translateY(" + (-(n - 1) * h) + "px)";
+    reel.classList.remove("blurring");
+    reel.classList.add("hit");
+    document.getElementById("destiny-hint").classList.remove("on");
+    document.getElementById("destiny-verdict").classList.add("on");
+    document.getElementById("destiny-name").textContent = destinyGame.title || "";
+}
+
+/* 抽一次 */
 function rollDestiny() {
     const pool = destinyPool();
-    if (!pool.length) return;
+    document.getElementById("destiny-sub").textContent = destinySubText(pool.length);
+
+    if (!pool.length) { showDestinyEmpty(); return; }
+    if (destinyRolling) return;
+
+    destinyRolling = true;
+    const primaryBtn = document.querySelector(".destiny-btn.primary");
+    if (primaryBtn) { primaryBtn.dataset.mode = "roll"; primaryBtn.textContent = "不满意再换"; }
+document.getElementById("destiny-petals").innerHTML = "";
+
     let next = pickRandom(pool);
     let guard = 0;
     while (destinyGame && next && next.id === destinyGame.id && pool.length > 1 && guard++ < 12) {
         next = pickRandom(pool);
     }
     destinyGame = next;
-    if (destinyGame) renderDestiny(destinyGame);
+
+    const reel = document.getElementById("destiny-reel");
+    const hint = document.getElementById("destiny-hint");
+    document.getElementById("destiny-verdict").classList.remove("on");
+    document.getElementById("destiny-name").textContent = "";
+    reel.classList.remove("hit");
+
+    const single = pool.length < 2;
+    const list = [];
+    if (!single) {
+        for (let k = 0; k < 8; k++) list.push(pool[Math.floor(Math.random() * pool.length)]);
+    }
+    list.push(next);
+
+    renderDestinyStrip(list);
+
+    const h = reel.clientHeight || Math.round(reel.getBoundingClientRect().width * 4 / 3) || 240;
+    document.querySelectorAll("#destiny-strip .reel-item").forEach(el => { el.style.height = h + "px"; });
+
+    const strip = document.getElementById("destiny-strip");
+const total = (list.length - 1) * h;
+    if (destinyAnim) { try { destinyAnim.cancel(); } catch (e) {} destinyAnim = null; }
+    strip.style.transform = "translateY(0px)";
+
+    if (single) {
+        hint.textContent = "嗯……";
+        hint.classList.add("on");
+        setTimeout(() => destinyLand(total), 220);
+        return;
+    }
+
+    reel.classList.add("blurring");
+    hint.textContent = "嗯……";
+    hint.classList.add("on");
+
+    if (!strip.animate) {
+        strip.style.transition = "transform 0.95s cubic-bezier(0.12,0.72,0.16,1)";
+        strip.style.transform = "translateY(" + (-total) + "px)";
+        setTimeout(() => {
+            strip.style.transition = "";
+            destinyLand(total);
+        }, 980);
+        return;
+    }
+
+    destinyAnim = strip.animate(
+        [{ transform: "translateY(0px)" }, { transform: "translateY(" + (-total) + "px)" }],
+        { duration: 950, easing: "cubic-bezier(0.12,0.72,0.16,1)", fill: "forwards" }
+    );
+    destinyAnim.onfinish = () => destinyLand(total);
+}
+
+function clearConditionsForDestiny() {
+    selectedPlat = null;
+    selectedTagSet.clear();
+    const input = document.getElementById("search-input");
+    if (input) input.value = "";
+    const clearBtn = document.getElementById("clear-btn");
+    if (clearBtn) clearBtn.style.display = "none";
+    filterGames();
+    renderGrid();
+    updatePlatTabs();
+    renderTags();
+}
+
+function handleDestinyPrimary() {
+    const btn = document.querySelector(".destiny-btn.primary");
+    if (btn && btn.dataset.mode === "clear") {
+        clearConditionsForDestiny();
+        closeDestiny();
+        return;
+    }
+    rollDestiny();
+}
+
+function openDestiny() {
+    const pool = destinyPool();
+    const layer = document.getElementById("destiny-layer");
+
+    document.getElementById("destiny-sub").textContent = destinySubText(pool.length);
+    document.getElementById("destiny-verdict").classList.remove("on");
+    document.getElementById("destiny-name").textContent = "";
+    document.getElementById("destiny-petals").innerHTML = "";
+layer.classList.add("show");
+    if (location.hash !== "#destiny") {
+        history.pushState({ layer: "destiny" }, "", "#destiny");
+    }
+
+    // 等面板滑到位再开始滚
+    setTimeout(() => { rollDestiny(); }, 260);
 }
 
 function closeDestiny() {
+    if (destinyRolling) {
+        if (destinyAnim) { try { destinyAnim.cancel(); } catch (e) {} }
+        destinyAnim = null;
+        destinyRolling = false;
+    }
+    document.getElementById("destiny-petals").innerHTML = "";
     if (location.hash === "#destiny") { history.back(); return; }
     document.getElementById("destiny-layer").classList.remove("show");
 }
 
 function openDestinyDetail() {
-    if (!destinyGame) return;
+    if (!destinyGame || destinyRolling) return;
     const game = destinyGame;
     document.getElementById("destiny-layer").classList.remove("show");
+    document.getElementById("destiny-petals").innerHTML = "";
 
-    // 从天选进详情：先把天选这层历史退掉（回到筛选结果/收藏/首页），再开详情。
-    // 这样从详情返回，回的是刚才那一层，不会又弹回天选面板。
+    // 进详情前先把这层历史退掉，免得从详情返回又弹回面板
     if (location.hash === "#destiny") {
         history.back();
         setTimeout(() => openDetail(game), 180);
     } else {
-        openDetail(game);
+openDetail(game);
     }
 }
 
@@ -980,8 +1267,7 @@ function filterGames() {
 function renderGrid() {
     const container = document.getElementById("game-container");
     container.innerHTML = "";
-
-    if (filteredGames.length === 0) {
+if (filteredGames.length === 0) {
 const tip = displayMode === "fav" ? "暂无收藏内容" : "没有找到符合条件的游戏";
 const empty = document.createElement("div");
         empty.className = "empty-state";
@@ -1002,7 +1288,7 @@ const empty = document.createElement("div");
                 btn.textContent = "清空条件";
                 btn.onclick = () => {
                     selectedPlat = null;
-                    selectedTagSet.clear();
+selectedTagSet.clear();
                     const input = document.getElementById("search-input");
                     input.value = "";
                     document.getElementById("clear-btn").style.display = "none";
@@ -1032,8 +1318,7 @@ img.decoding = "async";
         img.loading = "lazy";
 const finalImgSrc = resolveImgSrc(item.img);
         img.src = finalImgSrc;
-
-        img.oncontextmenu = function() { return false; };
+img.oncontextmenu = function() { return false; };
         img.draggable = false;
         
         img.onerror = () => {
@@ -1062,7 +1347,7 @@ dateEl.appendChild(dateSpan);
 info.appendChild(dateEl);
 
         card.appendChild(imgWrap);
-        card.appendChild(info);
+card.appendChild(info);
         frag.appendChild(card);
     });
     container.appendChild(frag);
@@ -1093,7 +1378,7 @@ function renderDetailTags(game) {
 
             if (location.hash === "#detail" || location.hash === "#image") {
                 if (hasFilter()) {
-                    history.replaceState({ layer: "filter" }, "", "#filter");
+history.replaceState({ layer: "filter" }, "", "#filter");
                 } else {
                     history.replaceState(null, "", location.pathname + location.search);
                 }
@@ -1122,7 +1407,7 @@ function fixContentImages(root) {
         }
         img.decoding = "async";
         if (!img.loading) img.loading = "lazy";
-        img.style.cursor = "pointer";
+img.style.cursor = "pointer";
     });
 }
 
@@ -1157,7 +1442,7 @@ function renderDetailContent(game) {
     };
     detailImg.onerror = () => {
         if (detailImg.dataset.fallback) {
-            detailImg.classList.add("loaded");
+detailImg.classList.add("loaded");
             return;
         }
         detailImg.dataset.fallback = "1";
@@ -1187,7 +1472,7 @@ const detailText = document.getElementById("detail-text");
         if (linkCard) linkCard.style.display = "none";
     } else {
         if (resBox) resBox.style.display = "block";
-        if (linkCard) linkCard.style.display = "block";
+if (linkCard) linkCard.style.display = "block";
     }
 
     document.querySelectorAll('.dl-btn').forEach(btn => {
@@ -1217,7 +1502,7 @@ if (targetBtn) targetBtn.classList.add('active');
                 showToast("✅ 链接已复制，请打开网盘APP访问");
             } catch (_) {
                 showToast("❌ 复制失败，请手动复制");
-            }
+}
         }
     };
 
@@ -1254,7 +1539,7 @@ function showDetailPage() {
     page.classList.remove("show");
     page.classList.remove("hide");
     page.style.display = "block";
-    void page.offsetHeight;        // 强制回流，动画才会从头播
+void page.offsetHeight;        // 强制回流，动画才会从头播
     page.classList.add("show");
 }
 
@@ -1290,7 +1575,7 @@ function openDetail(game) {
 
     if (location.hash !== "#detail") {
         history.pushState({ layer: "detail", gameId: game.id }, "", "#detail");
-    }
+}
 }
 
 function closeDetail() {
@@ -1325,7 +1610,7 @@ function clampTranslate() {
     const w = previewImg.offsetWidth * currentScale;
     const h = previewImg.offsetHeight * currentScale;
     const maxX = Math.max(0, (w - W) / 2);
-    const maxY = Math.max(0, (h - H) / 2);
+const maxY = Math.max(0, (h - H) / 2);
     translateX = Math.max(-maxX, Math.min(maxX, translateX));
 translateY = Math.max(-maxY, Math.min(maxY, translateY));
 }
@@ -1359,7 +1644,7 @@ previewLayer.addEventListener("click", e => {
     if (e.target !== previewLayer) return;
     if (bgCloseTimer) {
         clearTimeout(bgCloseTimer);
-        bgCloseTimer = null;
+bgCloseTimer = null;
         return;
     }
     bgCloseTimer = setTimeout(() => {
@@ -1388,7 +1673,7 @@ previewLayer.addEventListener("touchmove", e => {
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         const dist = Math.hypot(dx, dy);
-        currentScale = Math.max(1, Math.min(4, startScale * (dist / startDistance)));
+currentScale = Math.max(1, Math.min(4, startScale * (dist / startDistance)));
         if (currentScale <= 1) { translateX = 0; translateY = 0; }
 clampTranslate();
         applyTransform(false);
@@ -1416,7 +1701,7 @@ previewImg.addEventListener("touchend", e => {
         applyTransform(true);
     } else {
         lastTapTime = now;
-        lastTapX = t.clientX;
+lastTapX = t.clientX;
         lastTapY = t.clientY;
     }
 });
@@ -1437,6 +1722,7 @@ const state = e.state || {};
 
     if (hash === "#destiny") {
         destinyLayer.classList.add("show");
+        settleDestiny();
         return;
     }
     destinyLayer.classList.remove("show");
@@ -1449,8 +1735,7 @@ const state = e.state || {};
         filterGames();
 renderGrid();
         toggleTagDisplay();
-        
-        previewLayer.style.display = "none";
+previewLayer.style.display = "none";
         hideDetailPage();
         document.getElementById("about-layer").style.display = "none";
         setBodyDetailOpen(false);
@@ -1479,7 +1764,7 @@ previewLayer.style.display = "none";
     }
 
     const searchBox = document.getElementById("search-container");
-    if (hash === "#search") {
+if (hash === "#search") {
 searchBox.classList.add("open");
     } else {
         if (searchBox.classList.contains("open")) {
