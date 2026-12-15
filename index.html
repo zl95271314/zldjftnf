@@ -299,6 +299,18 @@ transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);
         max-height: 78vh; overflow-y: auto;
     }
     .sheet-mask.show .sheet { transform: translateY(0); }
+    #more-layer { align-items: flex-start; padding: 0 12px; }
+#more-layer .sheet {
+    width: 100%;
+    border-radius: 0 0 22px 22px;
+    max-height: 46vh;
+    padding: 14px 16px 16px 16px;
+    transform: translateY(-100%);
+    box-shadow: 0 14px 30px rgba(96,62,96,0.18);
+}
+#more-layer.show .sheet { transform: translateY(0); }
+#more-layer .sheet-bar { display: none; }
+
     .sheet-bar { width: 40px; height: 4px; border-radius: 2px; background: rgba(120,90,120,0.28); margin: 0 auto 12px; }
     .sheet-title { font-size: 16px; font-weight: 900; color: #2b1a34; margin-bottom: 12px; text-align: center; }
 
@@ -962,6 +974,10 @@ function quickFilter(kind, value) {
 /* ===== 更多面板 ===== */
 function openMore() {
     const layer = document.getElementById("more-layer");
+    const searchBox = document.getElementById("search-container");
+    const anchor = (searchBox && searchBox.classList.contains("open"))
+        ? searchBox : document.getElementById("plat-tabs");
+    layer.style.paddingTop = Math.round(anchor.getBoundingClientRect().bottom) + "px";
     renderTags();
     moreBaseHash = location.hash;
     layer.classList.add("show");
