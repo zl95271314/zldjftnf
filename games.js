@@ -114,20 +114,28 @@ const games = [
     {
         id: 12,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏11",
+        title: "[安卓]异次元战姬怀旧单机版",
         date: "2026-12-09",
-        tags: ["NTR"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        tags: ["安卓", "手游", "二游"],
+        content: "说明：《异次元战姬》怀旧单机版，老牌都市驱魔ACT手游，完整保留原版剧情、天衣觉醒变身系统，四大主角全部可用，连招打击感原汁原味，离线就能游玩，重温当年这款经典二次元动作游戏。\n\n资源大小317.5MB",
+        link: "https://pan.xunlei.com/s/VP8rlIxCsxdUlWoTbAJqNqoNA1?pwd=zs6y#"
     },
     {
         id: 13,
         img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏12",
+        title: "造物法则1+2离线单机版怀旧服",
         date:  "2026-12-09",
-        tags: ["asmr"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        tags: ["安卓", "手游", "二游"],
+        content: `《造物法则》系列是基于同名超人气漫画改编的二次元卡牌策略RPG手游，以日系动漫画风、丰富的剧情和角色养成深受玩家喜爱。本次提供的离线单机版整合了初代与二代作品，让你在无需联网的环境下，重温完整的剧情、角色收集与策略战斗体验。
+
+核心玩法
+
+· 卡牌策略战斗：收集并培养各具特色的角色，组建队伍，利用属性克制与技能搭配进行回合制战斗。
+
+· 角色养成与收集：通过升级、升星、装备强化等方式提升角色战力，解锁专属剧情与互动内容。
+
+· 剧情与探索：体验原汁原味的主线故事，探索随机生成的地牢与多样化的玩法模式。`,
+        link: "https://pan.xunlei.com/s/VP8rmlTCD1zHCjhIbFEW0Vs9A1?pwd=2xib#"
     },
     {
         id: 14,
