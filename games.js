@@ -163,7 +163,7 @@ const games = [
     {
         id: 16,
         img: "fel.webp",
-        title: "[PC]Fate/EXTELLA LINK《命运/创世 连接》 FEL",
+        title: "[PC]Fate/EXTELLA LINK《命运/创世 连接》 12GB",
         date: "2026-12-12",
         tags: ["RPG", "3D", "动作"],
         content: `简介：
