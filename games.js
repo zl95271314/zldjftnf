@@ -337,7 +337,7 @@ link: "https://pan.xunlei.com/s/VP8rlIxCsxdUlWoTbAJqNqoNA1?pwd=zs6y#"
         title: "[安卓+PC]星之终途 本体+后日谈",
         date: "2026-12-10",
         tags: ["视觉小说"],
-        content: `《星之终途》（日语：終のステラ，英文：Stella of The End）是一款由日本视觉小说品牌 Key（隶属于 Visual Arts）制作并发行的末世题材视觉小说（Kinetic Novel），<img src='xzzt1.webp.webp'>首次于 2022年9月30日 在 PC 平台发售，随后于 2023年4月21日 登陆 iOS/Android 平台，并于 2023年9月26日 和 2024年12月5日 分别在全球 PC（含简中/英文）及任天堂 Switch 平台推出。`,
+        content: `《星之终途》（日语：終のステラ，英文：Stella of The End）是一款由日本视觉小说品牌 Key（隶属于 Visual Arts）制作并发行的末世题材视觉小说（Kinetic Novel），<img src='xzzt1.webp'>首次于 2022年9月30日 在 PC 平台发售，随后于 2023年4月21日 登陆 iOS/Android 平台，并于 2023年9月26日 和 2024年12月5日 分别在全球 PC（含简中/英文）及任天堂 Switch 平台推出。`,
         link: "https://pan.xunlei.com/s/VP8uvYhvKnw5tOZzwBqoCvvjA1?pwd=u4yz#"
     },
     {
