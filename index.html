@@ -319,9 +319,9 @@ transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);
 .destiny-sub { text-align:center; font-size:12px; color:#8b7a8d; letter-spacing:.5px; height:16px; line-height:16px; margin-top:5px; }
 
     /* 滚动区 */
-    .reel-wrap { position:relative; margin:14px auto 0; width:62%; max-width:196px; }
+    .reel-wrap { position:relative; margin:14px auto 0; width:74%; max-width:250px; }
     .reel {
-        position:relative; width:100%; aspect-ratio:3/4; overflow:hidden;
+        position:relative; width:100%; aspect-ratio:4/3; overflow:hidden;
         border-radius:18px; background:#f2eaf0;
         box-shadow:0 10px 26px rgba(96,62,96,0.18);
         cursor:pointer;
@@ -1139,7 +1139,7 @@ document.getElementById("destiny-petals").innerHTML = "";
 
     renderDestinyStrip(list);
 
-    const h = reel.clientHeight || Math.round(reel.getBoundingClientRect().width * 4 / 3) || 240;
+    const h = reel.clientHeight || Math.round(reel.getBoundingClientRect().width * 3 / 4) || 240;
     document.querySelectorAll("#destiny-strip .reel-item").forEach(el => { el.style.height = h + "px"; });
 
     const strip = document.getElementById("destiny-strip");
