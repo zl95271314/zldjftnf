@@ -181,10 +181,11 @@ link: "https://pan.xunlei.com/s/VP8rlIxCsxdUlWoTbAJqNqoNA1?pwd=zs6y#"
     {
         id: 16,
         img: "fel.webp",
-        title: "[PC]Fate/EXTELLA LINK《命运/创世 连接》 12GB",
+        title: "[PC]Fate/EXTELLA LINK《命运/创世 连接》 约12GB",
         date: "2026-12-12",
         tags: ["RPG", "3D", "动作"],
-        content: `简介：围绕新从者“查理曼”展开全新故事
+        content: `简介：
+围绕新从者“查理曼”展开全新故事
 灵子虚构世界“SE.RA.PH”的战火已平息，
 在争夺月之圣杯的战斗中重获新生的阿提拉和御主一起在领地散步时，
 遇上了一群突然出现的攻性程序。
@@ -204,8 +205,7 @@ link: "https://pan.xunlei.com/s/VP8rlIxCsxdUlWoTbAJqNqoNA1?pwd=zs6y#"
 战场瞬息万变。从蜂拥而至的敌人手中救出重要角色，或是打败指定对手等，丰富的任务等你来完成。
 
 《Fate》系列中的从者跨作参战
-不只是前作的16位从者，更有全新登场的10位从者参战！
-`,
+不只是前作的16位从者，更有全新登场的10位从者参战！`,
         link: "https://pan.xunlei.com/s/VP8sQ1tjsUwxCaJOEDarYNZLA1?pwd=hqtu#"
     },
     {
@@ -229,7 +229,7 @@ link: "https://pan.xunlei.com/s/VP8rlIxCsxdUlWoTbAJqNqoNA1?pwd=zs6y#"
     {
         id: 18,
         img: "mfszy.webp",
-        title: "[PC]魔法使之夜",
+        title: "[PC]魔法使之夜 约17G",
         date: "2026-12-12",
         tags: ["AVG"],
         content: `简介：―――在那坡道尽头的古宅之中，有两位魔女闲居于此―――<img src='mfszy2.webp'>
