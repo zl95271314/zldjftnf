@@ -23,7 +23,6 @@
         overscroll-behavior-y: none;
     }
 
-    /* 顶部吸顶栏 */
     .top-sticky {
         position: -webkit-sticky;
         position: sticky;
@@ -49,7 +48,6 @@ body.detail-open .top-sticky { visibility: hidden; }
     .title { font-size: 25px; font-family: 'MaShanTitle', sans-serif; font-weight: 900; letter-spacing: 1px; background: linear-gradient(90deg,#e86ea0,#0d6b78); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .subtitle { font-size: 12px; font-weight: 500; color: #6b5a70; white-space: nowrap; }
 
-    /* 顶部五个筛选入口 */
     .plat-tabs { display: flex; gap: 6px; padding: 0 16px 9px 16px; }
 .plat-tab { flex: 1; text-align: center; padding: 6px 0; border-radius: 14px; background: rgba(255,255,255,0.62); border: 1px solid rgba(180,140,170,0.22); font-size: 12px; font-weight: 700; color: #4a3a52; cursor: pointer; transition: all 0.18s; white-space: nowrap; }
     .plat-tab.active { background: #007aff; color: #fff; border-color: #007aff; }
@@ -108,7 +106,7 @@ box-shadow: 0 6px 18px rgba(96,62,96,0.14);
     background: linear-gradient(to bottom, transparent 70%, rgba(0,0,0,0.08));
 }
     .grid-mode .card-info { padding: 12px; text-align: center; }
-    
+
     .grid-mode .card-title {
     font-size: 14px;
     font-weight: 800;
@@ -121,7 +119,7 @@ box-shadow: 0 6px 18px rgba(96,62,96,0.14);
     text-align: center;
     padding: 0 4px;
 }
-    
+
     .grid-mode .card-date { font-size: 11px; color: #7a6a7c; font-weight: 500; }
 
     .list-mode { display: flex; flex-direction: column; gap: 12px; }
@@ -148,19 +146,19 @@ box-shadow: 0 8px 22px rgba(96,62,96,0.16), 0 2px 6px rgba(96,62,96,0.08);
     .list-mode .img-wrap { width: 60px; height: 60px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #f2eaf0; }
     .list-mode .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 .list-mode .card-info { padding: 0 15px; flex-grow: 1; min-width: 0; }
-    
-    .list-mode .card-title { 
-        font-size: 16px; font-weight: 800; color: #111; margin-bottom: 4px; 
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
-        text-align: left; 
+
+    .list-mode .card-title {
+        font-size: 16px; font-weight: 800; color: #111; margin-bottom: 4px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        text-align: left;
     }
 
     .list-mode .card-date { font-size: 12px; color: #7a6a7c; }
 
     .img-wrap img {
--webkit-touch-callout: none; 
-        -webkit-user-select: none; 
-        user-select: none; 
+-webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
         pointer-events: none;
     }
 
@@ -170,12 +168,12 @@ box-shadow: 0 8px 22px rgba(96,62,96,0.16), 0 2px 6px rgba(96,62,96,0.08);
     .detail-action-row { display: flex; justify-content: center; gap: 24px; margin: 15px 0; }
     .detail-action-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #7a6a7c; cursor: pointer; }
     .detail-action-btn svg { width: 16px; height: 16px; }
-.detail-action-btn span { font-size: 11px; } 
+.detail-action-btn span { font-size: 11px; }
     .detail-action-btn.fav-active { color: #d99a1f; }
-    .detail-action-btn.fav-active svg { fill: currentColor; } 
+    .detail-action-btn.fav-active svg { fill: currentColor; }
 
-    .detail-page { 
-        display: none; position: fixed; inset: 0; 
+    .detail-page {
+        display: none; position: fixed; inset: 0;
         background-color: #efdbe3;
         background-image: linear-gradient(170deg, #f5c6d4 0%, #eddfe6 38%, #c5e6d8 100%);
         background-repeat: no-repeat;
@@ -278,7 +276,6 @@ position: fixed; bottom: 0; left: 0; width: 100%; display: flex;
 }
     body.detail-open .bottom-nav { visibility: hidden; }
 
-    /* ===== 底部弹层（更多 / 挑好了 共用） ===== */
     .sheet-mask {
         position: fixed; inset: 0;
         z-index: 200; display: flex; align-items: flex-end;
@@ -299,32 +296,50 @@ transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);
         max-height: 78vh; overflow-y: auto;
     }
     .sheet-mask.show .sheet { transform: translateY(0); }
-    width: 100%; margin-top: 8px;
-    background: rgba(255,255,255,0.94);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    backdrop-filter: blur(18px) saturate(1.2);
-    border: 1px solid rgba(255,255,255,0.85);
-    border-radius: 18px;
-    max-height: 46vh;
-    padding: 14px;
-    transform: none;
-    clip-path: inset(0 0 100% 0);
-    -webkit-clip-path: inset(0 0 100% 0);
-    box-shadow: 0 18px 40px rgba(120,80,110,0.18);
-    transition: clip-path .32s cubic-bezier(.16,1,.3,1);
-}
-#more-layer.show .sheet {
-    clip-path: inset(0 0 0 0);
-    -webkit-clip-path: inset(0 0 0 0);
-}
-#more-layer .sheet-bar { display: none; }
-#more-layer .sheet-title { text-align: left; font-size: 13px; font-weight: 700; color: #8b7a8d; letter-spacing: 1px; margin: 0 2px 10px 2px; }
-#more-layer .tag-btn { padding: 7px 13px; font-size: 12px; background: #fff; border: 1px solid rgba(180,140,170,0.30); }
+
+    #more-layer {
+        align-items: flex-start;
+        padding: 0 12px;
+    }
+    #more-layer .sheet {
+        width: 100%;
+        margin-top: 8px;
+        background: rgba(255,255,255,0.94);
+        -webkit-backdrop-filter: blur(18px) saturate(1.2);
+        backdrop-filter: blur(18px) saturate(1.2);
+        border: 1px solid rgba(255,255,255,0.85);
+        border-radius: 18px;
+        max-height: 46vh;
+        padding: 14px;
+        transform: none;
+        clip-path: inset(0 0 100% 0);
+        -webkit-clip-path: inset(0 0 100% 0);
+        box-shadow: 0 18px 40px rgba(120,80,110,0.18);
+        transition: clip-path .32s cubic-bezier(.16,1,.3,1);
+    }
+    #more-layer.show .sheet {
+        clip-path: inset(0 0 0 0);
+        -webkit-clip-path: inset(0 0 0 0);
+    }
+    #more-layer .sheet-bar { display: none; }
+    #more-layer .sheet-title {
+        text-align: left;
+        font-size: 13px;
+        font-weight: 700;
+        color: #8b7a8d;
+        letter-spacing: 1px;
+        margin: 0 2px 10px 2px;
+    }
+    #more-layer .tag-btn {
+        padding: 7px 13px;
+        font-size: 12px;
+        background: #fff;
+        border: 1px solid rgba(180,140,170,0.30);
+    }
 
     .sheet-bar { width: 40px; height: 4px; border-radius: 2px; background: rgba(120,90,120,0.28); margin: 0 auto 12px; }
     .sheet-title { font-size: 16px; font-weight: 900; color: #2b1a34; margin-bottom: 12px; text-align: center; }
 
-    /* ===== 挑好了：毛玻璃面板 ===== */
     .sheet-destiny {
         background: rgba(255,250,253,0.82);
         -webkit-backdrop-filter: blur(18px) saturate(1.15);
@@ -338,7 +353,6 @@ transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);
     .destiny-title { text-align:center; font-size:19px; font-weight:900; color:#2b1a34; letter-spacing:2px; }
 .destiny-sub { text-align:center; font-size:12px; color:#8b7a8d; letter-spacing:.5px; height:16px; line-height:16px; margin-top:5px; }
 
-    /* 滚动区 */
     .reel-wrap { position:relative; margin:14px auto 0; width:74%; max-width:250px; }
     .reel {
         position:relative; width:100%; aspect-ratio:4/3; overflow:hidden;
@@ -362,7 +376,6 @@ transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);
     }
     .destiny-hint.on { opacity:1; }
 
-    /* 结果 */
     .destiny-verdict {
         text-align:center; margin-top:14px; height:22px; line-height:22px;
         font-size:16px; font-weight:900; letter-spacing:1.5px;
@@ -378,7 +391,6 @@ transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);
         white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     }
 
-    /* 按钮 */
     .destiny-actions { display:flex; gap:10px; margin-top:16px; }
     .destiny-btn {
         flex:1; text-align:center; padding:12px 0; border-radius:15px;
@@ -389,7 +401,6 @@ transition: transform 0.34s cubic-bezier(0.16,1,0.3,1);
     .destiny-btn.ghost { background:rgba(255,255,255,0.9); color:#4a3a52; border:1px solid rgba(180,140,170,0.28); }
     .destiny-btn:active { transform:scale(0.955); }
 
-    /* 花瓣 */
     .petals { position:fixed; inset:0; pointer-events:none; z-index:260; overflow:hidden; }
     .petal {
         position:absolute; border-radius:100% 0 100% 0;
@@ -486,10 +497,7 @@ border-radius: 20px; padding: 20px; position: relative; color: #3b2b42;
     .about-content p { margin-bottom: 10px; }
     .about-highlight span { color: #a8691c; font-weight: bold; font-size: 16px; }
     .about-disclaimer { font-size: 12px; color: #6b5a70; background: rgba(255,255,255,0.72); padding: 10px; border-radius: 10px; border: 1px solid rgba(180,140,170,0.22); }
-/* ===== 启动遮罩 =====
-       换图：改下面 url 里的文件名
-       停留多久：改脚本末尾那个 650
-       淡出快慢：改这里的 0.5s */
+
     #boot-mask {
         position: fixed; inset: 0; z-index: 9999999;
 background-color: #121224;
@@ -573,7 +581,7 @@ from { opacity: 0; transform: translateY(12px); }
 </div>
 
             <div class="detail-tags" id="detail-tags"></div>
-            
+
             <div style="font-size: 12px; color: #6b5a70; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
     <div style="display:flex; gap:16px;">
         <span>浏览: <span id="stat-views" style="color: #007aff; font-weight: bold;">...</span></span>
@@ -604,7 +612,7 @@ from { opacity: 0; transform: translateY(12px); }
             </div>
 
             <div id="detail-text" class="detail-text"></div>
-            
+
             <div class="detail-action-row">
                 <div class="detail-action-btn" id="btn-fav">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -613,7 +621,7 @@ from { opacity: 0; transform: translateY(12px); }
                     <span>收藏</span>
                 </div>
             </div>
-            
+
             <div class="link-card" id="link-card">
                 <div class="link-title"><span>🔗 网盘链接（点击复制/跳转）</span></div>
                 <div id="link-url" class="link-url"></div>
@@ -654,7 +662,7 @@ from { opacity: 0; transform: translateY(12px); }
         </svg>
         <span>首页</span>
 </div>
-    
+
     <div class="nav-item" onclick="showAbout()">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"></circle>
@@ -692,7 +700,6 @@ from { opacity: 0; transform: translateY(12px); }
     </div>
 </div>
 
-    <!-- 更多筛选面板 -->
     <div class="sheet-mask" id="more-layer" onclick="if(event.target===this)closeMore()">
         <div class="sheet">
             <div class="sheet-bar"></div>
@@ -701,7 +708,6 @@ from { opacity: 0; transform: translateY(12px); }
         </div>
     </div>
 
-    <!-- 挑好了面板 -->
     <div class="sheet-mask" id="destiny-layer" onclick="if(event.target===this)closeDestiny()">
         <div class="sheet sheet-destiny">
             <div class="sheet-bar"></div>
@@ -759,7 +765,7 @@ function showAbout() {
     const layer = document.getElementById("about-layer");
 document.body.style.overflow = "hidden";
     layer.style.display = "flex";
-    
+
     if (location.hash !== "#about") {
 history.pushState({ layer: "about" }, "", "#about");
 }
@@ -780,12 +786,11 @@ document.getElementById("about-layer").addEventListener("click", (e) => {
     }
 });
 
-/* ===== 平台判定：改看标题开头的方括号，中文英文写法都认 ===== */
 const PLAT_ALIAS = {
     android: ["安卓", "AZ", "ANDROID"],
     pc: ["PC", "电脑", "WINDOWS"]
 };
-// 这些是旧的数据标签，已经不参与筛选，避免它们再被收集成筛选项
+
 const PLAT_TAG_BLACKLIST = ["安卓", "电脑", "PC", "Android", "Windows"];
 
 const allCategories = [...new Set(
@@ -794,7 +799,6 @@ const allCategories = [...new Set(
 const selectedTagSet = new Set();
 let selectedPlat = null;
 
-// 取标题开头括号里的内容：[] 【】 () （） 「」 都算
 function getTitleBracket(title) {
     const m = String(title || "").match(/^[\s]*[\[【(（「]([^\]】)）」]{1,40})[\]】)）」]/);
     return m ? m[1] : "";
@@ -805,8 +809,8 @@ const alias = PLAT_ALIAS[plat] || [];
     if (!alias.length) return false;
     const hit = text => alias.some(a => text.indexOf(a.toUpperCase()) >= 0);
     const seg = getTitleBracket(title).toUpperCase();
-    if (seg) return hit(seg);          // 有括号：只看括号里，不会误伤标题正文
-    return hit(String(title || "").toUpperCase());  // 忘写括号：全文兜底，保证作品不消失
+    if (seg) return hit(seg);
+    return hit(String(title || "").toUpperCase());
 }
 
 let currentView = "grid";
@@ -818,11 +822,11 @@ function getFavList() {
     try {
         const raw = localStorage.getItem("gameFav");
         const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : []; 
+        return Array.isArray(list) ? list : [];
     } catch { return []; }
 }
 function saveFavList(list) {
-try { 
+try {
         localStorage.setItem("gameFav", JSON.stringify(list));
     } catch (e) {
         console.warn("本地存储失败，可能是WebView限制", e);
@@ -852,7 +856,6 @@ document.getElementById("btn-fav").addEventListener("click", () => {
     toggleFav(currentDetailGame.id);
 });
 
-/* 顶部五个入口的高亮状态 */
 function updatePlatTabs() {
     document.querySelectorAll(".plat-tab").forEach(t => {
         const key = t.dataset.plat || "";
@@ -861,12 +864,11 @@ function updatePlatTabs() {
         else if (key.indexOf("tag_") === 0) on = selectedTagSet.size === 1 && selectedTagSet.has(key.slice(4));
         t.classList.toggle("active", on);
     });
-    // 面板标题带上当前结果数，选的时候能看到变化
+
     const sheetTitle = document.querySelector("#more-layer .sheet-title");
 if (sheetTitle) sheetTitle.textContent = "筛选（" + filteredGames.length + " 部）";
 }
 
-// 老名字保留，别处还在调
 function toggleTagDisplay() { updatePlatTabs(); }
 
 function toggleView() {
@@ -886,10 +888,10 @@ function toggleView() {
 function toggleSearch() {
     const box = document.getElementById("search-container");
     const input = document.getElementById("search-input");
-    
+
     if (box.classList.contains("open")) {
         if (location.hash === "#search") {
-            history.back(); 
+            history.back();
         } else {
             box.classList.remove("open");
             clearSearch();
@@ -899,13 +901,12 @@ function toggleSearch() {
         box.classList.add("open");
         input.focus();
         toggleTagDisplay();
-        
+
         if (location.hash !== "#search") {
 history.pushState({ layer: "search" }, "", "#search");
         }
     }
 }
-
 function onSearchInput() {
     const val = document.getElementById("search-input").value;
     document.getElementById("clear-btn").style.display = val.length > 0 ? "block" : "none";
@@ -936,7 +937,6 @@ else selectedTagSet.add(tag);
     });
 }
 
-/* 筛选条件一变，统一走这里：重算、重画、更新高亮、压历史 */
 function hasFilter() { return !!selectedPlat || selectedTagSet.size > 0; }
 
 function afterFilterChange() {
@@ -947,16 +947,14 @@ function afterFilterChange() {
     markFilterHistory();
 }
 
-/* 筛选记一条历史：第一次进入筛选压一条，之后只覆盖这条，
-   这样不管点了几个标签，侧边返回一次就能干净退出筛选 */
 let moreBaseHash = "";
 
 function markFilterHistory() {
     if (!hasFilter()) return;
     if (location.hash === "#more") {
-        // 打开面板之前已经有筛选：不动历史，关面板时 back 回那一层就行
+
         if (moreBaseHash === "#filter") return;
-        // 打开面板之前没有筛选：把面板这条历史换成筛选态，关面板后筛选还在
+
         history.replaceState({ layer: "filter" }, "", "#filter");
         moreBaseHash = "#filter";
         return;
@@ -981,13 +979,16 @@ function quickFilter(kind, value) {
     afterFilterChange();
 }
 
-/* ===== 更多面板 ===== */
-function openMore() {
-    const layer = document.getElementById("more-layer");
+function moreTopOffset() {
     const searchBox = document.getElementById("search-container");
     const anchor = (searchBox && searchBox.classList.contains("open"))
         ? searchBox : document.getElementById("plat-tabs");
-    layer.style.paddingTop = Math.round(anchor.getBoundingClientRect().bottom) + "px";
+    return Math.round(anchor.getBoundingClientRect().bottom) + "px";
+}
+
+function openMore() {
+    const layer = document.getElementById("more-layer");
+    layer.style.paddingTop = moreTopOffset();
     renderTags();
     moreBaseHash = location.hash;
     layer.classList.add("show");
@@ -1002,13 +1003,12 @@ function closeMore() {
     layer.classList.remove("show");
 }
 
-/* ===== 挑好了（从当前筛选结果里随机挑一部） ===== */
 let destinyGame = null;
 let destinyRolling = false;
 let destinyAnim = null;
 
 function destinyPool() {
-// 跟着当前筛选/搜索走；筛出来一部都没有时不再兜底到全部，交给面板提示清条件
+
     if (!filteredGames) return games;
     return filteredGames;
 }
@@ -1023,7 +1023,6 @@ function destinySubText(n) {
     return "从 " + n + " 部里挑的";
 }
 
-/* 把一条滚动带铺出来 */
 function renderDestinyStrip(list) {
     const strip = document.getElementById("destiny-strip");
     strip.innerHTML = "";
@@ -1040,7 +1039,6 @@ function renderDestinyStrip(list) {
     });
 }
 
-/* 花瓣 */
 function spawnPetals(n) {
     const box = document.getElementById("destiny-reel");
     if (!box) return;
@@ -1068,7 +1066,6 @@ p.style.setProperty("--rot", (180 + Math.random() * 540).toFixed(0) + "deg");
     }
 }
 
-/* 揭晓 */
 function destinyLand(total) {
     destinyRolling = false;
     const strip = document.getElementById("destiny-strip");
@@ -1095,7 +1092,6 @@ function destinyLand(total) {
     setTimeout(() => spawnPetals(9), 700);
 }
 
-/* 筛选结果为空时的样子 */
 function showDestinyEmpty() {
     destinyGame = null;
     const primaryBtn = document.querySelector(".destiny-btn.primary");
@@ -1112,7 +1108,6 @@ function showDestinyEmpty() {
     document.getElementById("destiny-name").textContent = "";
 }
 
-/* 回到定格状态（从详情返回时用） */
 function settleDestiny() {
     if (!destinyGame) return;
     const strip = document.getElementById("destiny-strip");
@@ -1128,7 +1123,6 @@ function settleDestiny() {
     document.getElementById("destiny-name").textContent = destinyGame.title || "";
 }
 
-/* 抽一次 */
 function rollDestiny() {
     const pool = destinyPool();
     document.getElementById("destiny-sub").textContent = destinySubText(pool.length);
@@ -1235,7 +1229,6 @@ layer.classList.add("show");
         history.pushState({ layer: "destiny" }, "", "#destiny");
     }
 
-    // 等面板滑到位再开始滚
     setTimeout(() => { rollDestiny(); }, 260);
 }
 
@@ -1256,7 +1249,6 @@ function openDestinyDetail() {
     document.getElementById("destiny-layer").classList.remove("show");
     document.getElementById("destiny-petals").innerHTML = "";
 
-    // 进详情前先把这层历史退掉，免得从详情返回又弹回面板
     if (location.hash === "#destiny") {
         history.back();
         setTimeout(() => openDetail(game), 180);
@@ -1344,7 +1336,7 @@ const finalImgSrc = resolveImgSrc(item.img);
         img.src = finalImgSrc;
 img.oncontextmenu = function() { return false; };
         img.draggable = false;
-        
+
         img.onerror = () => {
             if (img.dataset.fallback) return;
             img.dataset.fallback = "1";
@@ -1356,14 +1348,14 @@ img.oncontextmenu = function() { return false; };
         info.className = "card-info";
         const titleEl = document.createElement("div");
         titleEl.className = "card-title";
-        
+
         const titleSpan = document.createElement("span");
         titleSpan.textContent = item.title;
         titleEl.appendChild(titleSpan);
-        
+
         const dateEl = document.createElement("div");
         dateEl.className = "card-date";
-        
+
         const dateSpan = document.createElement("span");
         dateSpan.textContent = item.date + (isFav(item.id) ? ' ⭐' : '');
 dateEl.appendChild(dateSpan);
@@ -1389,7 +1381,6 @@ function renderDetailTags(game) {
             if (selectedTagSet.has(t)) selectedTagSet.delete(t);
             else selectedTagSet.add(t);
 
-            // 详情里点标签：先退回列表，再按这个标签筛，别让人点完看不出反应
             previewLayer.style.display = "none";
             hideDetailPage();
             setBodyDetailOpen(false);
@@ -1418,15 +1409,12 @@ function resolveImgSrc(imgPath) {
 return (imgPath || "").includes('http') ? imgPath : IMG_BASE_URL + imgPath;
 }
 
-/* ===== 正文图片统一处理 =====
-   规则：content 里只写 <img src='图片名.webp'>，
-   这里自动补 IMG_BASE_URL 前缀，并统一挂上点击放大（事件委托，动态插入的图也生效） */
 function fixContentImages(root) {
     if (!root) return;
     root.querySelectorAll("img").forEach(img => {
         const srcAttr = img.getAttribute("src") || "";
-        if (!srcAttr.trim()) return;                      // 没写 src 的直接跳过，不发无效请求
-        if (!/^(https?:)?\/\//i.test(srcAttr)) {          // 只写文件名的，补 CDN 前缀
+        if (!srcAttr.trim()) return;
+        if (!/^(https?:)?\/\//i.test(srcAttr)) {
             img.src = IMG_BASE_URL + srcAttr;
         }
         img.decoding = "async";
@@ -1445,7 +1433,6 @@ function previewContentImage(src) {
 }
 }
 
-// 只注册一次：正文里任何一张图被点击，都走同一个放大逻辑
 document.getElementById("detail-text").addEventListener("click", e => {
 if (e.target.tagName === "IMG") previewContentImage(e.target.currentSrc || e.target.src);
 });
@@ -1481,7 +1468,6 @@ document.getElementById("detail-date").textContent = game.date;
 
     renderDetailTags(game);
 
-    // 先渲染正文，再统一处理正文里的图片
 const detailText = document.getElementById("detail-text");
     detailText.innerHTML = String(game.content ?? "暂无介绍").replace(/\n/g, '<br>');
     fixContentImages(detailText);
@@ -1553,17 +1539,16 @@ function setBodyDetailOpen(open) {
     document.body.classList.toggle("detail-open", open);
 }
 
-/* ===== 详情页显示 / 隐藏（带滑入滑出转场） ===== */
 function showDetailPage() {
     const page = document.getElementById("detail-page");
     if (!page) return;
     clearTimeout(page._hideTimer);
-    // 已经处于显示状态（例如从看大图返回详情），不要重播滑入动画
+
     if (page.classList.contains("show") && page.style.display === "block") return;
     page.classList.remove("show");
     page.classList.remove("hide");
     page.style.display = "block";
-void page.offsetHeight;        // 强制回流，动画才会从头播
+void page.offsetHeight;
     page.classList.add("show");
 }
 
@@ -1594,7 +1579,7 @@ function openDetail(game) {
     const page = document.getElementById("detail-page");
     showDetailPage();
     page.scrollTop = 0;
-    
+
     setBodyDetailOpen(true);
 
     if (location.hash !== "#detail") {
@@ -1734,10 +1719,10 @@ window.addEventListener("popstate", e => {
     const hash = location.hash;
 const state = e.state || {};
 
-    /* 弹层跟着历史走：退到哪一层就显示哪一层 */
     const moreLayer = document.getElementById("more-layer");
     const destinyLayer = document.getElementById("destiny-layer");
     if (hash === "#more") {
+        moreLayer.style.paddingTop = moreTopOffset();
         moreLayer.classList.add("show");
         renderTags();
         return;
@@ -1769,7 +1754,7 @@ previewLayer.style.display = "none";
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
         const homeBtn = document.querySelector('.nav-item[data-view="home"]');
         if (homeBtn) homeBtn.classList.add("active");
-        // 退回主页这一层：筛选条件清空，且不再往历史里压，避免卡在这层出不去
+
         selectedPlat = null;
         selectedTagSet.clear();
         filterGames();
@@ -1779,8 +1764,8 @@ previewLayer.style.display = "none";
     }
 
     if (hash === "#about") {
-previewLayer.style.display = "none"; 
-        document.getElementById("about-layer").style.display = "flex"; 
+previewLayer.style.display = "none";
+        document.getElementById("about-layer").style.display = "flex";
         document.body.style.overflow = "hidden";
         return;
     } else {
@@ -1898,10 +1883,6 @@ filterGames();
 renderGrid();
 updatePlatTabs();
 
-/* ===== 启动遮罩淡出 =====
-   不等 window.load（封面多时太慢），改成：启动图加载完再停 550ms 就走，
-   同时留 1.4 秒兜底，断网/图挂了也不会卡在遮罩上。
-   觉得闪得太快，就把下面两个 550 改大；想更快就改小。 */
 (function () {
     const m = document.getElementById("boot-mask");
     if (!m) return;
