@@ -113,7 +113,7 @@ const games = [
     },
     {
         id: 12,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "ycyzj.webp",
         title: "[安卓]异次元战姬怀旧单机版",
         date: "2026-12-09",
         tags: ["安卓", "手游", "二游"],
@@ -122,7 +122,7 @@ const games = [
     },
     {
         id: 13,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
+        img: "zwfz.webp",
         title: "造物法则1+2离线单机版怀旧服",
         date:  "2026-12-09",
         tags: ["安卓", "手游", "二游"],
