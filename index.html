@@ -19,7 +19,7 @@
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         min-height: 100vh;
         color: #111;
-        padding-bottom: 80px;
+        padding-bottom: 66px;
         overscroll-behavior-y: none;
     }
 
@@ -42,11 +42,18 @@ border-bottom: 1px solid rgba(160, 120, 150, 0.10);
 body.detail-open .top-sticky { visibility: hidden; }
 
     .header {
-        padding: 10px 20px 10px 20px;
+        padding: 10px 20px 6px 20px;
         display: flex; justify-content: space-between; align-items: flex-end;
     }
+    .title-row { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
     .title { font-size: 25px; font-family: 'MaShanTitle', sans-serif; font-weight: 900; letter-spacing: 1px; background: linear-gradient(90deg,#e86ea0,#0d6b78); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .subtitle { font-size: 12px; font-weight: 500; color: #6b5a70; margin-top: 4px; }
+    .subtitle { font-size: 12px; font-weight: 500; color: #6b5a70; white-space: nowrap; }
+
+    /* 顶部五个筛选入口 */
+    .plat-tabs { display: flex; gap: 6px; padding: 0 16px 9px 16px; }
+    .plat-tab { flex: 1; text-align: center; padding: 6px 0; border-radius: 14px; background: rgba(255,255,255,0.62); border: 1px solid rgba(180,140,170,0.22); font-size: 12px; font-weight: 700; color: #4a3a52; cursor: pointer; transition: all 0.18s; white-space: nowrap; }
+    .plat-tab.active { background: #007aff; color: #fff; border-color: #007aff; }
+    .plat-tab:active { transform: scale(0.96); }
 
     .top-actions { display: flex; gap: 8px; margin-bottom: 3px; }
     .view-btn { width: 34px; height: 34px; background: rgba(255,255,255,0.62); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 10px rgba(120,80,110,0.18); font-size: 15px; color: #4a3a52; cursor: pointer; transition: all 0.2s; }
@@ -65,13 +72,12 @@ body.detail-open .top-sticky { visibility: hidden; }
 .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 16px; color: #333; }
     .clear-btn { display: none; color: #999; font-size: 18px; cursor: pointer; padding: 0 5px; }
 
-    .tags-container { display: none; gap: 6px; padding: 0 20px 12px 20px; flex-wrap: wrap; }
-    .tags-container.show { display: flex; }
-.tag-btn { padding: 5px 11px; background: rgba(255,255,255,0.62); border-radius: 20px; font-size: 11px; font-weight: 600; color: #4a3a52; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(180,140,170,0.22); }
+    .tags-container { display: flex; gap: 8px; padding: 0; flex-wrap: wrap; }
+.tag-btn { padding: 7px 14px; background: rgba(255,255,255,0.82); border-radius: 20px; font-size: 12px; font-weight: 600; color: #4a3a52; white-space: nowrap; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(180,140,170,0.22); }
     .tag-btn.active { background: #007aff; color: #fff; border-color: #007aff; }
     .tag-btn:active { transform: scale(0.96); }
 
-    .main-content { padding-bottom: 90px; }
+    .main-content { padding-bottom: 78px; }
     .game-container { padding: 0 20px; transition: all 0.3s; }
 
     .grid-mode { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -262,22 +268,49 @@ position: fixed; bottom: 0; left: 0; width: 100%; display: flex;
         box-shadow: 0 -4px 18px rgba(120,80,110,0.10);
         z-index: 90; padding-bottom: env(safe-area-inset-bottom);
     }
-    .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; color:#5a4a5e; font-size:13px; cursor:pointer; }
+    .nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 4px; color:#5a4a5e; font-size:12px; line-height:1.3; cursor:pointer; }
 .nav-item.active { color:#007aff; }
-    .nav-item svg { width:20px;height:20px;margin-bottom:4px; }
-    .nav-item.mid-icon {
-  flex: none;
-  transform: translateY(-3px);
-}
+    .nav-item svg { width:20px;height:20px;margin-bottom:3px; }
+    .nav-item.mid-icon { flex: 1; }
 .nav-item.mid-icon svg {
-  width: 52px !important;
-  height: 52px !important;
+  width: 20px !important;
+  height: 20px !important;
 }
     body.detail-open .bottom-nav { visibility: hidden; }
 
+    /* ===== 底部弹层（更多 / 今日天选 共用） ===== */
+    .sheet-mask {
+        position: fixed; inset: 0; background: rgba(40,26,44,0.42);
+        z-index: 200; display: none; align-items: flex-end;
+        opacity: 0; transition: opacity 0.22s ease;
+    }
+    .sheet-mask.show { display: flex; opacity: 1; }
+    .sheet {
+        width: 100%; background: #fdf5fa; border-radius: 22px 22px 0 0;
+        padding: 12px 20px calc(18px + env(safe-area-inset-bottom)) 20px;
+        transform: translateY(100%); transition: transform 0.26s cubic-bezier(0.2,0.8,0.2,1);
+        box-shadow: 0 -10px 30px rgba(96,62,96,0.22);
+        max-height: 78vh; overflow-y: auto;
+    }
+    .sheet-mask.show .sheet { transform: translateY(0); }
+    .sheet-bar { width: 40px; height: 4px; border-radius: 2px; background: rgba(120,90,120,0.28); margin: 0 auto 12px; }
+    .sheet-title { font-size: 16px; font-weight: 900; color: #2b1a34; margin-bottom: 12px; text-align: center; }
+
+    .destiny-card { display: flex; gap: 14px; background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 8px 22px rgba(96,62,96,0.14); cursor: pointer; align-items: center; }
+    .destiny-card img { width: 76px; height: 96px; object-fit: cover; border-radius: 12px; background: #f2eaf0; flex-shrink: 0; }
+    .destiny-info { flex: 1; min-width: 0; }
+    .destiny-name { font-size: 14px; font-weight: 800; color: #111; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .destiny-date { font-size: 11px; color: #7a6a7c; margin-top: 6px; }
+    .destiny-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .destiny-btn { flex: 1; text-align: center; padding: 11px 0; border-radius: 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .destiny-btn.primary { background: #007aff; color: #fff; }
+    .destiny-btn.ghost { background: rgba(255,255,255,0.9); color: #4a3a52; border: 1px solid rgba(180,140,170,0.28); }
+
+    .empty-btn { margin-top: 14px; padding: 9px 22px; border-radius: 16px; background: #007aff; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+
     #floating-top-btn {
         position: fixed;
-        bottom: 80px;
+        bottom: 68px;
         right: 20px;
         width: 44px;
         height: 44px;
@@ -387,7 +420,6 @@ from { opacity: 0; transform: translateY(12px); }
 <link rel="stylesheet" href="./title-font.css?v=3">
 </head>
 <body>
-
     <div id="boot-mask"><span>随心所欲游戏库</span></div>
 
     <div class="top-sticky" id="topSticky">
@@ -395,7 +427,7 @@ from { opacity: 0; transform: translateY(12px); }
             <div class="marquee-text">📢 欢迎来到随心所欲游戏库！本站所有资源解压密码统一为：5959 📢</div>
         </div>
         <div class="header">
-            <div>
+            <div class="title-row">
                 <div class="title">幻想乡</div>
                 <div class="subtitle" id="stats">0 部作品</div>
             </div>
@@ -409,6 +441,13 @@ from { opacity: 0; transform: translateY(12px); }
 </div>
             </div>
         </div>
+        <div class="plat-tabs" id="plat-tabs">
+            <div class="plat-tab" data-plat="android" onclick="quickFilter('plat','android')">安卓</div>
+            <div class="plat-tab" data-plat="pc" onclick="quickFilter('plat','pc')">PC</div>
+            <div class="plat-tab" data-plat="tag_二游" onclick="quickFilter('tag','二游')">二游</div>
+            <div class="plat-tab" data-plat="tag_AVG" onclick="quickFilter('tag','AVG')">AVG</div>
+            <div class="plat-tab" data-plat="more" onclick="openMore()">更多</div>
+        </div>
         <div class="search-container" id="search-container">
             <div class="search-box">
                 <svg class="search-box-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -419,7 +458,6 @@ from { opacity: 0; transform: translateY(12px); }
                 <span class="clear-btn" id="clear-btn" onclick="clearSearch()">✖</span>
             </div>
         </div>
-        <div class="tags-container" id="tags-container"></div>
     </div>
 
     <div class="main-content">
@@ -527,10 +565,16 @@ from { opacity: 0; transform: translateY(12px); }
         <span>关于</span>
     </div>
 
-    <div class="nav-item mid-icon" onclick="location.href='flyx.html'">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#b81c1c" stroke-width="2">
-        <path d="M12 3 L15 8 L12 10 L9 8 Z M12 14 L15 21 L12 18 L9 21 Z M3 12 L9 12 L12 7 L15 12 L21 12"/>
+    <div class="nav-item mid-icon" onclick="openDestiny()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+        <circle cx="8.6" cy="8.6" r="1.15" fill="currentColor" stroke="none"></circle>
+        <circle cx="15.4" cy="8.6" r="1.15" fill="currentColor" stroke="none"></circle>
+        <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"></circle>
+        <circle cx="8.6" cy="15.4" r="1.15" fill="currentColor" stroke="none"></circle>
+        <circle cx="15.4" cy="15.4" r="1.15" fill="currentColor" stroke="none"></circle>
     </svg>
+        <span>天选</span>
 </div>
 
     <div class="nav-item" onclick="toggleSearch()">
@@ -548,6 +592,34 @@ from { opacity: 0; transform: translateY(12px); }
         <span>收藏</span>
     </div>
 </div>
+
+    <!-- 更多筛选面板 -->
+    <div class="sheet-mask" id="more-layer" onclick="if(event.target===this)closeMore()">
+        <div class="sheet">
+            <div class="sheet-bar"></div>
+            <div class="sheet-title">筛选</div>
+            <div class="tags-container" id="tags-container"></div>
+        </div>
+    </div>
+
+    <!-- 今日天选面板 -->
+    <div class="sheet-mask" id="destiny-layer" onclick="if(event.target===this)closeDestiny()">
+        <div class="sheet">
+            <div class="sheet-bar"></div>
+            <div class="sheet-title">今日天选</div>
+            <div class="destiny-card" id="destiny-card" onclick="openDestinyDetail()">
+                <img id="destiny-img" alt="今日天选" decoding="async">
+                <div class="destiny-info">
+                    <div class="destiny-name" id="destiny-name"></div>
+                    <div class="destiny-date" id="destiny-date"></div>
+                </div>
+            </div>
+            <div class="destiny-actions">
+                <div class="destiny-btn ghost" onclick="closeDestiny()">先不看</div>
+                <div class="destiny-btn primary" onclick="rollDestiny()">再抽一次</div>
+            </div>
+        </div>
+    </div>
 
 <script src="games.js"></script>
 <script src="stats.js"></script>
@@ -601,8 +673,34 @@ document.getElementById("about-layer").addEventListener("click", (e) => {
     }
 });
 
-const allCategories = [...new Set(games.flatMap(g => g.tags || []))];
+/* ===== 平台判定：改看标题开头的方括号，中文英文写法都认 ===== */
+const PLAT_ALIAS = {
+    android: ["安卓", "AZ", "ANDROID"],
+    pc: ["PC", "电脑", "WINDOWS"]
+};
+// 这些是旧的数据标签，已经不参与筛选，避免它们再被收集成筛选项
+const PLAT_TAG_BLACKLIST = ["安卓", "电脑", "PC", "Android", "Windows"];
+
+const allCategories = [...new Set(
+    games.flatMap(g => (g.tags || []).filter(t => !PLAT_TAG_BLACKLIST.includes(t)))
+)];
 const selectedTagSet = new Set();
+let selectedPlat = null;
+
+// 取标题开头括号里的内容：[] 【】 () （） 「」 都算
+function getTitleBracket(title) {
+    const m = String(title || "").match(/^[\s]*[\[【(（「]([^\]】)）」]{1,40})[\]】)）」]/);
+    return m ? m[1] : "";
+}
+
+function matchPlatform(title, plat) {
+    const alias = PLAT_ALIAS[plat] || [];
+    if (!alias.length) return false;
+    const hit = text => alias.some(a => text.indexOf(a.toUpperCase()) >= 0);
+    const seg = getTitleBracket(title).toUpperCase();
+    if (seg) return hit(seg);          // 有括号：只看括号里，不会误伤标题正文
+    return hit(String(title || "").toUpperCase());  // 忘写括号：全文兜底，保证作品不消失
+}
 
 let currentView = "grid";
 let displayMode = "home";
@@ -647,12 +745,22 @@ document.getElementById("btn-fav").addEventListener("click", () => {
     toggleFav(currentDetailGame.id);
 });
 
-function toggleTagDisplay() {
-    const tagWrap = document.getElementById("tags-container");
-    const searchBox = document.getElementById("search-container");
-    const show = displayMode !== "fav" && (searchBox.classList.contains("open") || selectedTagSet.size > 0);
-    tagWrap.classList.toggle("show", show);
+/* 顶部五个入口的高亮状态 */
+function updatePlatTabs() {
+    document.querySelectorAll(".plat-tab").forEach(t => {
+        const key = t.dataset.plat || "";
+        let on = false;
+        if (key === "android" || key === "pc") on = selectedPlat === key;
+        else if (key.indexOf("tag_") === 0) on = selectedTagSet.size === 1 && selectedTagSet.has(key.slice(4));
+        t.classList.toggle("active", on);
+    });
+    // 面板标题带上当前结果数，选的时候能看到变化
+    const sheetTitle = document.querySelector("#more-layer .sheet-title");
+    if (sheetTitle) sheetTitle.textContent = "筛选（" + filteredGames.length + " 部）";
 }
+
+// 老名字保留，别处还在调
+function toggleTagDisplay() { updatePlatTabs(); }
 
 function toggleView() {
     currentView = currentView === "grid" ? "list" : "grid";
@@ -715,13 +823,135 @@ function renderTags() {
         div.onclick = () => {
             if (selectedTagSet.has(tag)) selectedTagSet.delete(tag);
             else selectedTagSet.add(tag);
-            renderTags();
-            filterGames();
-renderGrid();
-toggleTagDisplay();
+            afterFilterChange();
         };
         container.appendChild(div);
     });
+}
+
+/* 筛选条件一变，统一走这里：重算、重画、更新高亮、压历史 */
+function hasFilter() { return !!selectedPlat || selectedTagSet.size > 0; }
+
+function afterFilterChange() {
+    filterGames();
+    renderGrid();
+    updatePlatTabs();
+    renderTags();
+    markFilterHistory();
+}
+
+/* 筛选记一条历史：第一次进入筛选压一条，之后只覆盖这条，
+   这样不管点了几个标签，侧边返回一次就能干净退出筛选 */
+let moreBaseHash = "";
+
+function markFilterHistory() {
+    if (!hasFilter()) return;
+    if (location.hash === "#more") {
+        // 打开面板之前已经有筛选：不动历史，关面板时 back 回那一层就行
+        if (moreBaseHash === "#filter") return;
+        // 打开面板之前没有筛选：把面板这条历史换成筛选态，关面板后筛选还在
+        history.replaceState({ layer: "filter" }, "", "#filter");
+        moreBaseHash = "#filter";
+        return;
+    }
+    if (location.hash !== "#filter") {
+        history.pushState({ layer: "filter" }, "", "#filter");
+    } else {
+        history.replaceState({ layer: "filter" }, "", "#filter");
+    }
+}
+
+function quickFilter(kind, value) {
+    if (kind === "plat") {
+        selectedPlat = (selectedPlat === value) ? null : value;
+        selectedTagSet.clear();
+    } else {
+        const only = selectedTagSet.size === 1 && selectedTagSet.has(value);
+        selectedTagSet.clear();
+        if (!only) selectedTagSet.add(value);
+        selectedPlat = null;
+    }
+    afterFilterChange();
+}
+
+/* ===== 更多面板 ===== */
+function openMore() {
+    const layer = document.getElementById("more-layer");
+    renderTags();
+    moreBaseHash = location.hash;
+    layer.classList.add("show");
+    if (location.hash !== "#more") {
+        history.pushState({ layer: "more" }, "", "#more");
+    }
+}
+
+function closeMore() {
+    const layer = document.getElementById("more-layer");
+    if (location.hash === "#more") { history.back(); return; }
+    layer.classList.remove("show");
+}
+
+/* ===== 今日天选 ===== */
+let destinyGame = null;
+
+function destinyPool() {
+    return (filteredGames && filteredGames.length) ? filteredGames : games;
+}
+
+function pickRandom(pool) {
+    if (!pool || !pool.length) return null;
+    return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function renderDestiny(game) {
+    const img = document.getElementById("destiny-img");
+    img.src = resolveImgSrc(game.img);
+    img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; };
+    document.getElementById("destiny-name").textContent = game.title;
+    document.getElementById("destiny-date").textContent = game.date || "";
+}
+
+function openDestiny() {
+    const pool = destinyPool();
+    destinyGame = pickRandom(pool);
+    if (!destinyGame) { showToast("库里还没有作品"); return; }
+    renderDestiny(destinyGame);
+    document.getElementById("destiny-layer").classList.add("show");
+    if (location.hash !== "#destiny") {
+        history.pushState({ layer: "destiny" }, "", "#destiny");
+    }
+}
+
+function rollDestiny() {
+    const pool = destinyPool();
+    if (!pool.length) return;
+    let next = pickRandom(pool);
+    let guard = 0;
+    while (destinyGame && next && next.id === destinyGame.id && pool.length > 1 && guard++ < 12) {
+        next = pickRandom(pool);
+    }
+    destinyGame = next;
+    if (destinyGame) renderDestiny(destinyGame);
+}
+
+function closeDestiny() {
+    if (location.hash === "#destiny") { history.back(); return; }
+    document.getElementById("destiny-layer").classList.remove("show");
+}
+
+function openDestinyDetail() {
+    if (!destinyGame) return;
+    const game = destinyGame;
+    document.getElementById("destiny-layer").classList.remove("show");
+
+    // 从天选进详情：先把天选这层历史退掉（回到筛选结果/收藏/首页），再开详情。
+    // 这样从详情返回，回的是刚才那一层，不会又弹回天选面板。
+    if (location.hash === "#destiny") {
+        history.back();
+        setTimeout(() => openDetail(game), 180);
+    } else {
+        openDetail(game);
+    }
 }
 
 function filterGames() {
@@ -734,10 +964,11 @@ function filterGames() {
     }
 
     filteredGames = baseList.filter(g => {
-        if (!g.title.toLowerCase().includes(keyword)) return false;
+        if (keyword && !String(g.title || "").toLowerCase().includes(keyword)) return false;
         if (displayMode === "fav") return true;
+        if (selectedPlat && !matchPlatform(g.title, selectedPlat)) return false;
         for (const t of selectedTagSet) {
-            if (!g.tags.includes(t)) return false;
+            if (!(g.tags || []).includes(t)) return false;
         }
         return true;
     });
@@ -761,6 +992,29 @@ const empty = document.createElement("div");
         const span = document.createElement("span");
         span.textContent = tip;
         empty.appendChild(span);
+
+        if (displayMode !== "fav") {
+            const kw = document.getElementById("search-input").value.trim();
+            const hasCondition = !!kw || hasFilter();
+            if (hasCondition) {
+                const btn = document.createElement("div");
+                btn.className = "empty-btn";
+                btn.textContent = "清空条件";
+                btn.onclick = () => {
+                    selectedPlat = null;
+                    selectedTagSet.clear();
+                    const input = document.getElementById("search-input");
+                    input.value = "";
+                    document.getElementById("clear-btn").style.display = "none";
+                    filterGames();
+                    renderGrid();
+                    updatePlatTabs();
+                    renderTags();
+                };
+                empty.appendChild(btn);
+            }
+        }
+
         container.appendChild(empty);
         return;
     }
@@ -825,11 +1079,27 @@ function renderDetailTags(game) {
         span.onclick = () => {
             if (selectedTagSet.has(t)) selectedTagSet.delete(t);
             else selectedTagSet.add(t);
-            span.classList.toggle("active", selectedTagSet.has(t));
-            renderTags();
+
+            // 详情里点标签：先退回列表，再按这个标签筛，别让人点完看不出反应
+            previewLayer.style.display = "none";
+            hideDetailPage();
+            setBodyDetailOpen(false);
+            currentDetailGame = null;
+
             filterGames();
             renderGrid();
-            toggleTagDisplay();
+            updatePlatTabs();
+            renderTags();
+
+            if (location.hash === "#detail" || location.hash === "#image") {
+                if (hasFilter()) {
+                    history.replaceState({ layer: "filter" }, "", "#filter");
+                } else {
+                    history.replaceState(null, "", location.pathname + location.search);
+                }
+            } else {
+                markFilterHistory();
+            }
         };
         wrap.appendChild(span);
     });
@@ -1155,6 +1425,22 @@ window.addEventListener("popstate", e => {
     const hash = location.hash;
 const state = e.state || {};
 
+    /* 弹层跟着历史走：退到哪一层就显示哪一层 */
+    const moreLayer = document.getElementById("more-layer");
+    const destinyLayer = document.getElementById("destiny-layer");
+    if (hash === "#more") {
+        moreLayer.classList.add("show");
+        renderTags();
+        return;
+    }
+    moreLayer.classList.remove("show");
+
+    if (hash === "#destiny") {
+        destinyLayer.classList.add("show");
+        return;
+    }
+    destinyLayer.classList.remove("show");
+
     if (hash === "#fav") {
         displayMode = "fav";
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
@@ -1174,9 +1460,13 @@ renderGrid();
         document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
         const homeBtn = document.querySelector('.nav-item[data-view="home"]');
         if (homeBtn) homeBtn.classList.add("active");
+        // 退回主页这一层：筛选条件清空，且不再往历史里压，避免卡在这层出不去
+        selectedPlat = null;
+        selectedTagSet.clear();
         filterGames();
         renderGrid();
-        toggleTagDisplay();
+        updatePlatTabs();
+        renderTags();
     }
 
     if (hash === "#about") {
@@ -1285,14 +1575,11 @@ function loadTagParam() {
     const t = params.get("tag");
     if (t && allCategories.includes(t)) {
         selectedTagSet.add(t);
-        document.getElementById("search-container").classList.add("open");
-if (location.hash !== "#search") {
-            history.replaceState({ layer: "search" }, "", location.pathname + location.search + "#search");
-        }
     }
 }
 
-if (location.hash === "#detail" || location.hash === "#image" || location.hash === "#about" || location.hash === "#fav") {
+const START_HASHES = ["#detail", "#image", "#about", "#fav", "#filter", "#more", "#destiny"];
+if (START_HASHES.includes(location.hash)) {
     history.replaceState(null, "", location.pathname + location.search);
 }
 
@@ -1300,7 +1587,7 @@ loadTagParam();
 renderTags();
 filterGames();
 renderGrid();
-toggleTagDisplay();
+updatePlatTabs();
 
 /* ===== 启动遮罩淡出 =====
    不等 window.load（封面多时太慢），改成：启动图加载完再停 550ms 就走，
