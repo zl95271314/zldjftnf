@@ -304,56 +304,112 @@ link: "https://pan.xunlei.com/s/VP8rlIxCsxdUlWoTbAJqNqoNA1?pwd=zs6y#"
     },
     {
         id: 19,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏18",
-        date: "2026-12-09",
-        tags: ["SLG"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        img: "zjxsc.webp",
+        title: "[安卓]指尖像素城安卓直装单机版内置GM工具",
+        date: "2026-12-10",
+        tags: ["手游"],
+        content: "《指尖像素城内置GM》是一款以英雄收集、阵容搭配和角色养成为主要玩法的冒险游戏。招募英雄、培养队伍，搭配装备与符文，挑战关卡，逐步提升战力，体验不同阵容带来的成长乐趣。",
+        link: "https://pan.xunlei.com/s/VP8usDApAZZZSGTS7tsV5_xWA1?pwd=aptf#"
     },
     {
         id: 20,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏19",
-        date: "2026-12-09",
-        tags: ["RPG"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        img: "ymzj.webp",
+        title: "[安卓]妖萌战姬单机版安卓直装内置GM工具",
+        date: "2026-12-10",
+        tags: ["手游"],
+        content: "《妖萌战姬》是一款二次元风格的角色收集与阵容养成游戏。玩家可以招募不同角色，搭配出战阵容，通过关卡挑战、角色培养和装备搭配提升队伍实力，体验收集与养成的乐趣。",
+        link: "https://pan.xunlei.com/s/VP8utdIUk9ZxJc33op5QGvehA1?pwd=955j#"
     },
     {
         id: 21,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏20",
-        date: "2026-12-09",
+        img: "xzm.webp",
+        title: "[安卓+PC]星之梦原版+高清重制版+外传雪圈球 原版自带ONS模拟器",
+        date: "2026-12-10",
         tags: ["视觉小说"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        content: "《星之梦》（planetarian ～ちいさなほしのゆめ～）是日本VISUAL ARTS公司旗下游戏子品牌Key（“Key社”）的第四部作品，也是Key“Kinetic Novel”视觉小说系列的首部发行之作。剧本由凉元悠一执笔，他同时也是《Clannad》中一之濑琴美线的作者，在完成本作后便离开了Key社。此外，原作还以原作为核心衍生出小说等丰富的番外内容。\n <img src='xzmxqq.webp'>
+02 剧情介绍：
+故事始于30年前——确切地说，是一万天前，27年4个月18天——那场战争将地球推入满目疮痍的深渊。细菌战过后，一座被遗弃的“封印都市”静静矗立在废墟之中，而我们的主角，便以“废墟猎人”的身份登场。用他自己的话调侃，不过是个“拣破烂的”。饥寒交迫之际，他误入一座空无一人的废弃天象馆，在那里，邂逅了机器人少女“星野梦美”。她是天象馆的导游机器人，外形仿若少女，却带着“小小故障”，喜欢喋喋不休。梦美坚持要为这位特殊的客人献上一场专属的星空展示，可偏偏，那台用于投影的仪器正在罢工。故事便在这般光景中徐徐展开——从绝望中萌生希望，又从希望坠回绝望，一层层剥开真相，直头，等待着的究竟是什么？当世界早已失去未来，天空褪尽蔚蓝，我们又该如何活下去？",
+        link: "https://pan.xunlei.com/s/VP8uudjXk9ZxJc33op5QHjajA1?pwd=3cx5#"
     },
     {
         id: 22,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏21",
-        date: "2026-12-09",
-        tags: ["单机"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        img: "xzzt.webp",
+        title: "[安卓+PC]星之终途 本体+后日谈",
+        date: "2026-12-10",
+        tags: ["视觉小说"],
+        content: "《星之终途》（日语：終のステラ，英文：Stella of The End）是一款由日本视觉小说品牌 Key（隶属于 Visual Arts）制作并发行的末世题材视觉小说（Kinetic Novel），<img src='xzzt1.webp.webp'>首次于 2022年9月30日 在 PC 平台发售，随后于 2023年4月21日 登陆 iOS/Android 平台，并于 2023年9月26日 和 2024年12月5日 分别在全球 PC（含简中/英文）及任天堂 Switch 平台推出。",
+        link: "https://pan.xunlei.com/s/VP8uvYhvKnw5tOZzwBqoCvvjA1?pwd=u4yz#"
     },
     {
         id: 23,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏22",
-        date: "2026-12-09",
-        tags: ["ACT"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        img: "hsslzg.webp",
+        title: "[安卓+PC]海市蜃楼之馆+纯真的安魂曲（前传）+番外",
+        date: "2026-12-10",
+        tags: ["视觉小说"],
+        content: `“你”回过神来，发现自己身处破旧的洋馆当中。
+
+在你眼前，正站着一名翡翠色双瞳，敬仰“你”为老爷的女佣。
+
+但是“你”没有记忆，不清楚自己是什么人。
+
+甚至连自己是否活着也无法确定。
+
+面对如此状态的“你”，女佣打算向你展示曾发生在这座宅邸当中的众多悲剧。
+
+在那当中，或许可能存在着“你”的痕迹……
+
+<img src='hsslzg1.webp'>
+
+最初的门扉通往1603年。
+
+在盛开着高傲蔷薇的美妙时代，关系和睦的罗兹兄妹曾存在于此。
+
+在旁人眼中，无论是任何不安，还是不幸的阴影，他们似乎都不曾有过……
+
+第二扇门扉通往1707年。
+
+在那个时代，洋馆化为荒废。
+
+住在洋馆里的野兽，虽然期盼着安稳的世界，但最终却抑制不住野兽天生的暴力性，走上了虐杀的道路。
+
+第三扇门扉通往1869年。
+
+在这个时代，随着文明的发展，人们的生活变得匆忙。
+
+从事铁路事业的资本家青年，因为过分追求金钱和权力，而忽视了自己的妻子。
+
+第四扇门扉通往1099年。
+
+女佣告诉你，这是最后的一扇门。
+
+位于那个时代的，是向他人宣告自己 “被诅咒”的青年，以及被打上魔女烙印的白发少女“吉泽尔”。
+
+“你”将会见证超越时代和场所的四个悲剧。
+
+到底是要令这些故事走上终结呢，还是要追寻位于前方的未来呢……
+
+全都在于你的选择。但是，会有人这样说吧。
+
+【正因为这是他人的悲剧，所以才能够忍受至今吧】`,
+        link: "https://pan.xunlei.com/s/VP8uxBhbJ5_DwYNxHwJiigYWA1?pwd=z9cj#"
     },
     {
         id: 24,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏23",
-        date: "2026-12-09",
-        tags: ["NTR"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        img: "mt.webp",
+        title: "[安卓]米塔/MiSide steam移植版",
+        date: "2026-12-10",
+        tags: ["RPG", "惊悚"],
+        content: `2d到3d的视角转换
+<img src='mt1.webp'>
+互动性：你可以与米塔以及房间里的物品进行大量的互动
+
+意想不到的剧情：你无法预测到接下来将会发生什么事件
+
+独特的角色设计
+
+原创音乐伴奏
+
+※本游戏包含强烈刺激的内容。心脏脆弱者请勿游玩。`,
+        link: "https://pan.xunlei.com/s/VP8uxs0dxe2e82G8aYZa3wJfA1?pwd=v2gq#"
     }
 ];
