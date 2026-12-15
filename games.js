@@ -117,18 +117,19 @@ const games = [
         id: 12,
         img: "ycyzj.webp",
         title: "[安卓]异次元战姬怀旧单机版",
-        date: "2026-12-09",
+        date: "2026-12-12",
         tags: ["安卓", "手游", "二游"],
-        content: "简介：《异次元战姬》怀旧单机版，老牌都市驱魔ACT手游，完整保留原版剧情、天衣觉醒变身系统，四大主角全部可用，连招打击感原汁原味，离线就能游玩，重温当年这款经典二次元动作游戏。\n\n资源大小317.5MB",
+        content: "简介：\n《异次元战姬》怀旧单机版，老牌都市驱魔ACT手游，完整保留原版剧情、天衣觉醒变身系统，四大主角全部可用，连招打击感原汁原味，离线就能游玩，重温当年这款经典二次元动作游戏。\n\n资源大小317.5MB",
         link: "https://pan.xunlei.com/s/VP8rlIxCsxdUlWoTbAJqNqoNA1?pwd=zs6y#"
     },
     {
         id: 13,
         img: "zwfz.webp",
-        title: "造物法则1+2离线单机版怀旧服",
+        title: "[安卓]造物法则1+2离线单机版怀旧服",
         date:  "2026-12-09",
         tags: ["安卓", "手游", "二游"],
-        content: `简介：《造物法则》系列是基于同名超人气漫画改编的二次元卡牌策略RPG手游，以日系动漫画风、丰富的剧情和角色养成深受玩家喜爱。本次提供的离线单机版整合了初代与二代作品，让你在无需联网的环境下，重温完整的剧情、角色收集与策略战斗体验。
+        content: `简介：
+《造物法则》系列是基于同名超人气漫画改编的二次元卡牌策略RPG手游，以日系动漫画风、丰富的剧情和角色养成深受玩家喜爱。本次提供的离线单机版整合了初代与二代作品，让你在无需联网的环境下，重温完整的剧情、角色收集与策略战斗体验。
 
 核心玩法
 
@@ -141,39 +142,51 @@ const games = [
     },
     {
         id: 14,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏13",
-        date: "2026-12-09",
-        tags: ["海豹社"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        img: "fsn.webp",
+        title: "[安卓+PC]Fate/stay night04版+重制版  安卓吉里吉里模拟器运行",
+        date: "2026-12-12",
+        tags: ["AVG"],
+        content: `简介：
+<img src='fsn3.webp'>故事，围绕着一个能实现任何愿望的“圣杯”展开。每隔若干年，被称为“御主”的魔术师们会召唤出历史上英雄的分身——从者，七组人马在冬木市展开厮杀，只有最后一组能获得圣杯。主角卫宫士郎，本是个立志成为“正义的伙伴”的普通高中生，却在偶然中被卷入了这场残酷的战争，并召唤出了强大的剑士从者Saber（真身为传说中的亚瑟王）。但他很快发现，这场战争远非表面那么简单，而他自己的选择，将导向叁条截然不同的命运之路。游戏通过叁条主线（或称“路线”），层层剥开圣杯战争的黑暗真相。叁条道路，叁种抉择这叁条线分别是Fate线、Unlimited Blade Works线（简称UBW线） 和Heaven’s Feel线（简称HF线） 。你可以把它们理解为在同一个起点，因为主角的不同选择，而展开的平行故事。Fate线 · 梦的延续主线女主角：Saber核心主题：理想与救赎剧情概要：这是最接近王道冒险故事的一条线。士郎与Saber在并肩作战中逐渐理解彼此，他发现Saber高洁外表下，隐藏着作为“不懂人心的王”而毁灭国家的悔恨。Saber的愿望是回到过去，重新选王。士郎在见证了Saber的过去与执着后，选择尊重她的信念，两人在灵魂共鸣后迎来了一个略带伤感又充满希望的离别。结局走向：梦的延续：Saber放下执念，安然回到自己的时代长眠。士郎则继续前行。隐藏结局：在满足特定条件后，会解锁一个圆满结局。多年后，士郎与Saber在理想乡“阿瓦隆”重逢，实现了永恒的相伴。UBW线 · 无限剑制主线女主角：远坂凛核心主题：与理想的自己对决剧情概要：这一条线引入了最核心的冲突——一位自称“英灵卫宫”的从者，他其实是来自未来的、堕落后的卫宫士郎。他见证了坚持理想所带来的无尽痛苦和悔恨，因此回到过去，试图杀死年轻的自己，以终结这悲剧的循环。面对未来的自己血淋淋的控诉，年轻的士郎一度动摇，但最终在凛的支持下，喊出了“我的理想没有错”，并坚定地选择了继续走下去，哪怕前方是地狱。这条线以激烈的理念碰撞和畅快淋漓的战斗着称。结局走向：Sunny Day：在与英灵卫宫对决后，士郎坚定了信念。最终，借助凛的魔力，Saber作为使魔留在了现代，叁人开始了新生活，是一个相对明朗圆满的结局。 HF线 · 天之杯主线女主角：间桐樱核心主题：与世界为敌的爱与救赎剧情概要：这是叁条线中最黑暗、最压抑的一条。故事揭示了间桐樱——这个平日里温柔体贴的学妹——背后所承受的地狱般的折磨，以及她与圣杯战争的根源“圣杯”的本质联系。当樱黑化暴走，成为整个城市的威胁时，士郎面临了他人生最残酷的抉择：是继续当“正义的伙伴”，为了多数人牺牲樱？还是放弃理想，背叛全世界，只做樱一个人的伙伴？ 结局走向：HF线的结局非常深刻，同样有多个分支，但核心都是士郎放弃了“拯救所有人”的愿望，赌上一切去拯救那个唯一的人。<img src='fsn1.webp'><img src='fsn2.webp'><img src='fsn4.webp'><img src='fsn5.webp'>`,
+        link: "https://pan.xunlei.com/s/VP8sOBZLClspCqMT1HkwQebRA1?pwd=vimr#"
     },
     {
         id: 15,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏14",
-        date: "2026-12-09",
-        tags: ["竹子社"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        img: "fha.webp",
+        title: "[安卓+PC]Fate hollow ataraxia 05版+重制版（fsn后日谈）安卓吉里吉里模拟器运行",
+        date: "2026-12-12",
+        tags: ["AVG"],
+        content: `简介：
+`,
+        link: "https://pan.xunlei.com/s/VP8sPx2BlwCI5jsXSefnlJHMA1?pwd=6hut#"
     },
     {
         id: 16,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏15",
-        date: "2026-12-09",
-        tags: ["二游"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        img: "fel.webp",
+        title: "[PC]Fate/EXTELLA LINK《命运/创世 连接》 FEL",
+        date: "2026-12-12",
+        tags: ["RPG", "3D", "动作"],
+        content: `简介：
+`,
+        link: "https://pan.xunlei.com/s/VP8sQ1tjsUwxCaJOEDarYNZLA1?pwd=hqtu#"
     },
     {
         id: 17,
-        img: "https://cdn.jsdelivr.net/gh/zl95271314/zldjftnf@main/images/wzlsy.webp",
-        title: "测试游戏16",
+        img: "yj.webp",
+        title: "[安卓+PC]月姬 / Tsukihime【00版】 手机端需配置ONS模拟器运行",
         date: "2026-12-09",
-        tags: ["动作"],
-        content: "介绍",
-        link: "https://pan.baidu.com/"
+        tags: ["AVG"],
+        content: `简介：故事讲述拥有“直死之魔眼”的高中生远野志贵，与金发真祖吸血鬼爱尔奎特相遇后，卷入一连串猎奇杀人事件的故事。围绕着“魔眼”、“吸血鬼”与“退魔家族”的宿命纠葛，构建了型月世界观的基石。
+
+【版本特色】
+
+· 原汁原味：2000年经典初版，武内崇早期古早画风，最纯粹的阅读体验。
+· 硬核文本：没有废话，奈须蘑菇极其硬核的文本和悬疑氛围，绝对的神作剧情。
+· 极致轻量：体积小巧，完全不占内存，老旧手机也能流畅运行。
+
+附带所需ONS模拟器
+`,
+        link: "https://pan.xunlei.com/s/VP8sRXfrMkI9gmJ3VmTX2VwvA1?pwd=cmvn#"
     },
     {
         id: 18,
